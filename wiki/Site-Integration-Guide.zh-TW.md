@@ -1,6 +1,10 @@
-# 新增站點整合
+# 讓 Tako 支援新的漫畫網站
+
+<a name="新增站點整合"></a>
 
 [English](Site-Integration-Guide) · [日本語](Site-Integration-Guide.ja) · [简体中文](Site-Integration-Guide.zh-CN) · [繁體中文](Site-Integration-Guide.zh-TW) · [한국어](Site-Integration-Guide.ko)
+
+要讓 Tako 支援新的漫畫網站，需要指定可辨識的頁面，並實作讀取章節清單和圖片的方法。
 
 不撰寫程式碼也可以[申請支援新網站](https://github.com/oovz/Tako/issues/new?template=feature_request.md)。開發環境的準備步驟請見[貢獻指南（英文）](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.md)。
 
@@ -17,6 +21,8 @@ pnpm new:site-integration <id> --name "Native Site Name" --english-name "English
 在 `definition.json` 宣告支援的 URL 和所需存取權限。在 `background-runtime.ts` 實作作品資訊與章節清單的載入，在 `offscreen-runtime.ts` 實作章節圖片的載入。可參考[定義結構](https://github.com/oovz/Tako/blob/main/src/site-integrations/definition.schema.json)、[執行階段介面](https://github.com/oovz/Tako/blob/main/src/types/site-integrations.ts)，以及相似的現有整合。
 
 使用 `integrationHttpClient` 發送請求，使用 `fetchImageWithStallDetection` 取得圖片。傳遞取消訊號、速率設定、位元組進度與資源管理參數。每個請求只排程一次。
+
+請保留請求失敗時的 HTTP 狀態碼，讓 Tako 判斷是否需要重試。如果由網站整合自行重試，請使用任務設定的重試次數，並限制每次嘗試。在定義檔中設定 `retryWarningThresholds` 後，若圖片或章節的重試次數超過建議值，選項頁就會顯示提示。
 
 在配置資源或進行特殊權限操作前，先驗證回應大小、圖片尺寸、頁數及網站提供的網址。轉換作業必須預留所需資源，並在成功、失敗或取消時釋放。
 
@@ -45,7 +51,7 @@ pnpm test:unit
 
 在 `customSettings` 宣告具型別的設定。請在全部五種語系目錄中補齊所引用的標籤、說明與選項標籤：`en`、`ja`、`zh_CN`、`zh_TW` 與 `ko`。
 
-更新[支援的網站](Supported-Sites.zh-TW)與[疑難排解](Troubleshooting.zh-TW)，說明會影響下載的存取條件。
+發布新的網站整合時，請把網站加進五種語言的 README 和[支援網站](Supported-Sites.zh-TW)清單。如有影響下載的存取條件或復原步驟，請寫進[疑難排解](Troubleshooting.zh-TW)。
 
 ## 選用能力
 

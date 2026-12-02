@@ -1,17 +1,21 @@
-# Architecture
+# Tako Manga Downloader architecture
+
+<a name="architecture"></a>
 
 [English](Architecture) · [日本語](Architecture.ja) · [简体中文](Architecture.zh-CN) · [繁體中文](Architecture.zh-TW) · [한국어](Architecture.ko)
 
-Tako is a WXT Manifest V3 extension for Chrome 150 or newer. This page helps contributors find the code they need. For download help, see [Quick Start](Quick-Start) and [Troubleshooting](Troubleshooting).
+Tako Manga Downloader uses WXT and Manifest V3 for Chrome 150+ and desktop Firefox 153+. Each build keeps a persistent download queue in the browser profile. Chrome runs the background logic in a service worker and processes chapters in an offscreen document. Firefox uses a background event page with a hidden frame for chapter processing.
+
+For help saving a chapter, see [Quick Start](Quick-Start) and [Troubleshooting](Troubleshooting).
 
 ## Extension components
 
-| Component                 | Responsibility                                                      |
-| ------------------------- | ------------------------------------------------------------------- |
-| Side Panel and Options    | Chapter selection, download progress, history and settings          |
-| Background service worker | Queue management, stored state, permissions and Chrome Downloads    |
-| Offscreen document        | Chapter images, image processing, archives and custom-folder saves  |
-| Site integrations         | Site recognition, series metadata, chapter lists and image handling |
+| Component              | Responsibility                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| Side Panel and Options | Chapter selection, download progress, history and settings                          |
+| Background             | Queue, stored state, permissions and browser downloads                              |
+| Chapter processing     | Fetch and process page images, build archives and write to custom folders in Chrome |
+| Site integrations      | Site recognition, series metadata, chapter lists and image handling                 |
 
 ## Source map
 
@@ -30,7 +34,9 @@ See the [contributor guide](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.
 
 ## References
 
-- [Chrome extensions Manifest V3](https://developer.chrome.com/docs/extensions/mv3/intro/)
+- [Chrome extensions Manifest V3](https://developer.chrome.com/docs/extensions/develop/migrate)
 - [Chrome side panel API](https://developer.chrome.com/docs/extensions/reference/api/sidePanel)
 - [Chrome offscreen API](https://developer.chrome.com/docs/extensions/reference/api/offscreen)
 - [Chrome downloads API](https://developer.chrome.com/docs/extensions/reference/api/downloads)
+- [Firefox background scripts](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Background_scripts)
+- [Firefox sidebars](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/user_interface/Sidebars)

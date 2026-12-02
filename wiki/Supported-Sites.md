@@ -1,32 +1,36 @@
-# Supported Sites
+# Which manga sites does Tako support?
+
+<a name="supported-sites"></a>
 
 [English](Supported-Sites) · [日本語](Supported-Sites.ja) · [简体中文](Supported-Sites.zh-CN) · [繁體中文](Supported-Sites.zh-TW) · [한국어](Supported-Sites.ko)
 
-Tako detects manga on the page types listed below. Open a supported page, then click the Tako icon to choose chapters.
+Tako Manga Downloader supports 19 manga sites. On most sites, open the series page so Tako can show its chapters. On Shonen Jump+ (少年ジャンプ＋), open an episode instead. Choose your site below for its download steps and access requirements.
 
 ## Sites
 
-| Site                                             | Supported page type     | Available by default |
-| ------------------------------------------------ | ----------------------- | -------------------- |
-| MangaDex                                         | Manga title page        | Enable in Options    |
-| pixiv COMIC (pixivコミック)                      | Work page               | Yes                  |
-| Shonen Jump+ (少年ジャンプ＋)                    | Episode page            | Yes                  |
-| ManHuaGui (看漫画/漫画柜)                        | Comic details page      | Yes                  |
-| COMIC nettai (COMIC熱帯)                         | Book page               | Yes                  |
-| MANGA MILLION                                    | Title page              | Yes                  |
-| FUHOUSE (香香腐宅)                               | Book details            | Yes                  |
-| Mangago                                          | Series page             | Yes                  |
-| MangaNato                                        | Series page             | Yes                  |
-| MangaKakalot                                     | Series page             | Yes                  |
-| Coolmic                                          | Website title page      | Yes                  |
-| MANGA Plus by SHUEISHA                           | Website title page      | Yes                  |
-| DM5 (动漫屋)                                     | Series page             | Yes                  |
-| [zaimanhua (再漫画)](https://www.zaimanhua.com/) | Comic details or reader | Yes                  |
-| copy3000 (拷貝漫畫)                              | Series page             | Yes                  |
-| MYCOMIC (我的漫畫)                               | Series page             | Yes                  |
-| mangabz (Māngabz)                                | Series page             | Yes                  |
-| MangaHere                                        | Series page             | Yes                  |
-| aimanhua (我爱漫画)                              | Comic details           | Yes                  |
+MangaDex starts disabled. [Enable it in Options](#enable-an-optional-site) before opening a title page.
+
+| Site                                                        | Supported page type     |
+| ----------------------------------------------------------- | ----------------------- |
+| [MangaDex](Save-From-MangaDex)                              | Manga title page        |
+| [pixiv COMIC (pixivコミック)](Save-From-pixiv-COMIC)        | Work page               |
+| [Shonen Jump+ (少年ジャンプ＋)](Save-From-Shonen-Jump-Plus) | Episode page            |
+| [ManHuaGui (看漫画/漫画柜)](Save-From-ManHuaGui)            | Comic details page      |
+| [COMIC nettai (COMIC熱帯)](Save-From-COMIC-nettai)          | Book page               |
+| [MANGA MILLION](Save-From-MANGA-MILLION)                    | Title page              |
+| [FUHOUSE (香香腐宅)](Save-From-FUHOUSE)                     | Book details            |
+| [Mangago](Save-From-Mangago)                                | Series page             |
+| [MangaNato](Save-From-MangaNato)                            | Series page             |
+| [MangaKakalot](Save-From-MangaKakalot)                      | Series page             |
+| [Coolmic](Save-From-Coolmic)                                | Website title page      |
+| [MANGA Plus by SHUEISHA](Save-From-MANGA-Plus)              | Website title page      |
+| [DM5 (动漫屋)](Save-From-DM5)                               | Series page             |
+| [zaimanhua (再漫画)](Save-From-zaimanhua)                   | Comic details or reader |
+| [copy3000 (拷貝漫畫)](Save-From-copy3000)                   | Series page             |
+| [MYCOMIC (我的漫畫)](Save-From-MYCOMIC)                     | Series page             |
+| [mangabz (Māngabz)](Save-From-mangabz)                      | Series page             |
+| [MangaHere](Save-From-MangaHere)                            | Series page             |
+| [aimanhua (我爱漫画)](Save-From-aimanhua)                   | Comic details           |
 
 ## Domains and chapter history
 
@@ -36,14 +40,14 @@ Tako detects manga on the page types listed below. Open a supported page, then c
 - **MangaNato and MangaKakalot:** each has its own switch in **Options → Site Integrations** and its own chapter history.
 - **ManHuaGui (看漫画/漫画柜):** both `www.manhuagui.com` and `manhuagui.com` are recognized. Open the comic details page to select chapters.
 
-## Enable MangaDex
+## Enable an optional site
 
 1. Open Tako's **Options → Site Integrations**.
-2. Turn on MangaDex and accept Chrome's site-access request.
+2. Turn on MangaDex and grant access to HTTPS sites. In Firefox, also allow Tako to report image download results directly to MangaDex.
 3. Click **Save Changes**.
 4. Return to a MangaDex title page and open Tako.
 
-MangaDex uses image servers with changing addresses, so Chrome asks for access to HTTPS sites. See [Permissions](Permissions) for details. You can leave MangaDex disabled and use the other sites.
+MangaDex uses image servers with changing addresses, so the browser asks for access to HTTPS sites. See [Permissions](Permissions) for details. You can leave MangaDex disabled and use the other sites.
 
 ## Website access and unavailable chapters
 

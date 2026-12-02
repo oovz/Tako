@@ -36,7 +36,7 @@ The temporary installation lasts until you remove Tako or restart Firefox. The p
 
 ### Find files saved by Firefox
 
-Tako saves CBZ archives by default. In **Tako Options → Storage & Files**, choose CBZ, ZIP, or individual images and preview your subfolder and filename templates. Firefox stores the results under the folder shown in **Save files to** in Firefox Settings. For example, the default subfolder template places a chapter archive in `TMD/<series title>` inside that folder. [Find or change your Firefox download folder](https://support.mozilla.org/en-US/kb/where-find-and-manage-downloaded-files-firefox).
+Tako saves CBZ archives by default. In **Tako Options → Storage & Files**, choose CBZ, ZIP, or separate image files and preview your subfolder and filename templates. Firefox stores the results under the folder shown in **Save files to** in Firefox Settings. For example, the default subfolder template places a chapter archive in `TMD/<series title>` inside that folder. [Find or change your Firefox download folder](https://support.mozilla.org/en-US/kb/where-find-and-manage-downloaded-files-firefox).
 
 You can close the sidebar while a chapter downloads. A chapter appears as **Saved** only after Firefox confirms all its files. If Tako reports that a save could not be confirmed, check your downloads folder before retrying to avoid duplicates.
 

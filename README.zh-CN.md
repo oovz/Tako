@@ -2,78 +2,115 @@
 
 <img src="public/icon/128.png" alt="Tako 标志" width="112" />
 
-# Tako 漫画下载器
+# Tako Manga Downloader
 
-**漫画下载，就在浏览器里。**
+**在网页上看漫画，想留哪章就存哪章。**
 
-在 Chrome 侧边栏选好章节，开始下载后可以继续浏览。
+Tako 是一款漫画下载扩展。在浏览器侧边栏选好章节，可以每章存成一个 CBZ 或 ZIP 文件，也可以每页单独存一张图片。
 
 <a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png" alt="将 Tako 添加到 Chrome" width="206" /></a>
 
 [![GitHub release](https://img.shields.io/github/v/release/oovz/Tako?style=flat-square)](https://github.com/oovz/Tako/releases/latest) [![CI](https://img.shields.io/github/actions/workflow/status/oovz/Tako/ci.yml?branch=main&style=flat-square)](https://github.com/oovz/Tako/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-[快速入门](https://github.com/oovz/Tako/wiki/Quick-Start.zh-CN)
+[快速入门](https://github.com/oovz/Tako/wiki/Quick-Start.zh-CN) · [使用指南](https://github.com/oovz/Tako/wiki/Home.zh-CN)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="assets/store/zh_CN/screenshot-01-selection-1280x800.png" alt="在侧边栏选中示例作品的三个章节" width="700" />
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/readme/tako-overview.zh-CN.webp" />
+  <img src="assets/store/zh_CN/screenshot-01-selection-1280x800.png" alt="勾选章节并点击下载后，Tako 自动切到队列，显示下载进度。完成后打开 CBZ 文件，离线看漫画。" />
+</picture>
+
+[观看 Tako 功能演示（MP4）](assets/readme/tako-overview.zh-CN.mp4)
 
 </div>
 
 ## 留下想读的章节
 
-在 Chrome 侧边栏把多部漫画的章节分批加入队列。Tako 下载时可以继续浏览，存好后再离线看。
+看漫画时，可以把不同作品的章节陆续加入 Chrome 侧边栏的队列。下载时继续逛网站，存好后随时离线看。
 
-- 📚 **用喜欢的阅读器看。** 保存为 CBZ、ZIP 或单独的图片。CBZ 还可附上封面和 ComicInfo 元数据，例如网站提供的章节标题和发布日期。
-- 📁 **自动整理书库。** 在**存储与文件**中预览文件夹和文件名。Tako 会按设定的模板整理之后的下载。
-- 🔄 **在侧边栏管理下载。** 在**队列**中调整等待任务的顺序、重试未完成的章节，也可以在**最近**中查看已保存的章节。
+- 📚 **用喜欢的阅读器看。** 想用漫画阅读器看就选 CBZ，想解压后翻看图片就选 ZIP，也可以每页单独存一张。CBZ 里可以附上封面，用 `ComicInfo.xml` 记录网站提供的章节标题、发布日期等信息。
+- 📁 **自动整理书库。** 在“存储与文件”里预览文件夹和文件名。设好模板，新下载的章节就会按这个规则存放。
+- 🔄 **在侧边栏管理下载。** 在“队列”里调整等待任务的顺序，或重试没下完的章节。要找刚存好的章节，打开“最近”。
 
-## 从喜欢的作品开始
+## 批量下载漫画章节
 
-1. [从 Chrome 应用商店安装 Tako](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)。
-2. 在支持的网站打开漫画系列或章节页面，点击 Tako 图标。
-3. 打开侧边栏的**漫画**页，选择章节，点击**下载**。
+1. 使用 Chrome 150 或更高版本，[从 Chrome 应用商店安装 Tako](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)。
+2. 在支持的网站打开漫画。拷贝漫画（copy3000）要打开作品页，其他网站可以查[各站使用指南](https://github.com/oovz/Tako/wiki/Supported-Sites.zh-CN)。请只下载你有权保存、也能在该站网页阅读器里读到的章节。
+3. 点击 Tako 图标，在侧边栏的“漫画”页勾选想要的章节，然后点击“下载”。
+4. 下载时保持 Chrome 运行。在“队列”里看进度，在“最近”里找刚存好的章节。
 
-Tako 默认将章节保存为 CBZ。要更改格式或文件命名规则，请打开**选项 → 存储与文件**。
+默认保存为 CBZ。要换一种格式，先打开“选项 → 存储与文件”，选好格式并点击“保存更改”，再把章节加入队列。
+
+## 在常用的漫画阅读器里看
+
+用 CBZ 整理书库时，每部作品建一个文件夹，每章放一个文件。
+
+- 在 **Komga 或 Kavita** 中，把作品文件夹放进书库目录，再扫描新章节。
+- 使用 **Mihon 或 Tachiyomi** 时，把作品文件夹复制到本地图源目录。
+- 用 **Panels、YACReader 或 CDisplayEx** 直接打开 CBZ。
+
+[为阅读器设置文件夹和文件名](https://github.com/oovz/Tako/wiki/Reader-Libraries.zh-CN)。
 
 ## 支持的网站
 
-[支持的网站](https://github.com/oovz/Tako/wiki/Supported-Sites.zh-CN)列出了各网站应打开的页面，以及哪些网站需要先在选项中启用。
+Tako 支持 19 个网站。每个网站该打开哪一页，可以查[网站使用指南](https://github.com/oovz/Tako/wiki/Supported-Sites.zh-CN)。
 
 <details>
-<summary>查看所有支持的漫画网站</summary>
+<summary>查看全部 19 个支持的网站</summary>
 
-**默认启用**
-
-- pixiv COMIC（pixivコミック）
-- Shonen Jump+（少年ジャンプ＋）
-- ManHuaGui（看漫画/漫画柜）
-- COMIC nettai（COMIC熱帯）
-- MANGA MILLION
-- FUHOUSE（香香腐宅）
-- Mangago
-- MangaNato
-- MangaKakalot
-- Coolmic
-- MANGA Plus by SHUEISHA
-- DM5（动漫屋）
-- zaimanhua（再漫画）
-- copy3000（拷貝漫畫）
-- MYCOMIC（我的漫畫）
-- mangabz（Māngabz）
-- MangaHere
-- aimanhua（我爱漫画）
-
-**按需启用**
-
-MangaDex 默认关闭。请在**选项 → 站点集成**中启用，并同意 Chrome 的网站访问请求。
+| 网站英文名                                                                       | 网站原名               |
+| -------------------------------------------------------------------------------- | ---------------------- |
+| [aimanhua](https://github.com/oovz/Tako/wiki/Save-From-aimanhua#简体中文)        | 我爱漫画               |
+| [COMIC nettai](https://github.com/oovz/Tako/wiki/Save-From-COMIC-nettai)         | COMIC熱帯              |
+| [Coolmic](https://github.com/oovz/Tako/wiki/Save-From-Coolmic)                   | Coolmic                |
+| [copy3000](https://github.com/oovz/Tako/wiki/Save-From-copy3000#简体中文)        | 拷貝漫畫               |
+| [DM5](https://github.com/oovz/Tako/wiki/Save-From-DM5#简体中文)                  | 动漫屋                 |
+| [FUHOUSE](https://github.com/oovz/Tako/wiki/Save-From-FUHOUSE#简体中文)          | 香香腐宅               |
+| [MANGA MILLION](https://github.com/oovz/Tako/wiki/Save-From-MANGA-MILLION)       | MANGA MILLION          |
+| [MANGA Plus by SHUEISHA](https://github.com/oovz/Tako/wiki/Save-From-MANGA-Plus) | MANGA Plus by SHUEISHA |
+| [mangabz](https://github.com/oovz/Tako/wiki/Save-From-mangabz#繁體中文)          | Māngabz                |
+| [MangaDex](https://github.com/oovz/Tako/wiki/Save-From-MangaDex#简体中文)        | MangaDex               |
+| [Mangago](https://github.com/oovz/Tako/wiki/Save-From-Mangago)                   | Mangago                |
+| [MangaHere](https://github.com/oovz/Tako/wiki/Save-From-MangaHere)               | MangaHere              |
+| [MangaKakalot](https://github.com/oovz/Tako/wiki/Save-From-MangaKakalot)         | MangaKakalot           |
+| [MangaNato](https://github.com/oovz/Tako/wiki/Save-From-MangaNato)               | MangaNato              |
+| [ManHuaGui](https://github.com/oovz/Tako/wiki/Save-From-ManHuaGui#简体中文)      | 看漫画/漫画柜          |
+| [MYCOMIC](https://github.com/oovz/Tako/wiki/Save-From-MYCOMIC#繁體中文)          | 我的漫畫               |
+| [pixiv COMIC](https://github.com/oovz/Tako/wiki/Save-From-pixiv-COMIC)           | pixivコミック          |
+| [Shonen Jump+](https://github.com/oovz/Tako/wiki/Save-From-Shonen-Jump-Plus)     | 少年ジャンプ＋         |
+| [zaimanhua](https://github.com/oovz/Tako/wiki/Save-From-zaimanhua#简体中文)      | 再漫画                 |
 
 </details>
 
-界面支持英语、日语、简体中文、繁体中文和韩语。
+## 常见问题
+
+### Chrome 和 Firefox 都能安装 Tako 吗？
+
+Chrome 150 或更高版本可以[从 Chrome 应用商店安装](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)，也可以[手动加载 GitHub Releases 的 Chrome 压缩包](https://github.com/oovz/Tako/wiki/Quick-Start.zh-CN)。桌面版 Firefox 153 或更高版本可以[临时安装测试版](CONTRIBUTING.md#load-tako-in-firefox-for-testing)，试用侧边栏。重启 Firefox 后，需要重新加载扩展。
+
+界面支持简体中文、繁体中文、日语、韩语和英语。
+
+### 打开网站后，为什么看不到“漫画”页？
+
+请在当前标签页打开 Tako 支持的漫画页面。有时“漫画”页已经出现，里面的章节列表还在加载。例如，pixiv COMIC 要打开作品页，少年ジャンプ＋则要点进具体的一话。如果页面没错，再到“选项 → 站点集成”看看这个网站是否已启用。[查看各站该打开哪一页](https://github.com/oovz/Tako/wiki/Supported-Sites.zh-CN)。
+
+### 怎么下载 MangaDex 的章节？
+
+MangaDex 默认关闭。在“选项 → 站点集成”里启用，按提示允许网站访问，再点“保存更改”。Firefox 还需要你同意 Tako 向 MangaDex 报告图片下载结果。设置好以后，打开 MangaDex 的作品页选章节。[MangaDex 设置和章节语言筛选](https://github.com/oovz/Tako/wiki/Save-From-MangaDex#简体中文)。
+
+### 下载的漫画存在哪儿？
+
+默认在浏览器下载目录下，路径是 `TMD/<作品名>/<章节标题>.cbz`。用 Chrome 时，可以在“选项 → 存储与文件”给新任务选一个文件夹。已经排队的任务还会存到原来的文件夹。用 Firefox 时，请在浏览器设置里更改下载目录。
+
+### Tako 会把我的阅读或下载记录发给开发者吗？
+
+不会。设置、队列和下载记录都保存在浏览器里。Tako 没有广告，也不向开发者发送使用统计。下载时会直接连接漫画网站和图片服务器。如果图片由 MangaDex 的图片网络 MangaDex@Home 提供，Tako 会按要求向 MangaDex 报告图片下载结果。[隐私政策（英文）](PRIVACY.md)
 
 ## 需要帮助时
 
 [首次下载](https://github.com/oovz/Tako/wiki/Quick-Start.zh-CN) · [文件夹与文件名](https://github.com/oovz/Tako/wiki/Template-Macros.zh-CN) · [下载问题排查](https://github.com/oovz/Tako/wiki/Troubleshooting.zh-CN) · [权限说明](https://github.com/oovz/Tako/wiki/Permissions.zh-CN) · [隐私政策（英文）](PRIVACY.md)
 
 [报告问题或申请支持新网站](https://github.com/oovz/Tako/issues/new/choose)。本地安装和开发说明请见[贡献指南（英文）](CONTRIBUTING.md)。
+
+[软件许可（MIT）](LICENSE) · 漫画原作 [Give My Regards to Black Jack — SHUHO SATO](https://www.densho810.com/free/)

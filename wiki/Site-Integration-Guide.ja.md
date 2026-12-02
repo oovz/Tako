@@ -1,6 +1,10 @@
-# サイト統合を追加する
+# Tako に対応サイトを追加する
+
+<a name="サイト統合を追加する"></a>
 
 [English](Site-Integration-Guide) · [日本語](Site-Integration-Guide.ja) · [简体中文](Site-Integration-Guide.zh-CN) · [繁體中文](Site-Integration-Guide.zh-TW) · [한국어](Site-Integration-Guide.ko)
+
+サイト統合では、Tako が認識するページと、作品の話一覧や各ページの画像を取得する方法を定義します。
 
 コードを書かずに対応サイトをリクエストする場合は、[機能リクエスト](https://github.com/oovz/Tako/issues/new?template=feature_request.md)を作成してください。開発環境の準備は[貢献ガイド（英語）](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.md)を参照してください。
 
@@ -17,6 +21,8 @@ pnpm new:site-integration <id> --name "Native Site Name" --english-name "English
 `definition.json` に対応 URL と必要なアクセス権限を定義します。作品情報とエピソード一覧の取得は `background-runtime.ts`、エピソード画像の取得は `offscreen-runtime.ts` に実装します。[定義スキーマ](https://github.com/oovz/Tako/blob/main/src/site-integrations/definition.schema.json)、[実行時インターフェース](https://github.com/oovz/Tako/blob/main/src/types/site-integrations.ts)、構成が近い既存の統合機能を参考にしてください。
 
 リクエストには `integrationHttpClient`、画像には `fetchImageWithStallDetection` を使ってください。キャンセル、レート設定、バイト単位の進捗、リソース管理に関する引数を引き継いでください。各リクエストは一度だけスケジュールします。
+
+リクエストが失敗したときは HTTP ステータスを残し、一時的なエラーを Tako が再試行できるようにします。サイト統合のコードで再試行する場合は、タスクに設定された回数を使い、各試行に上限を設けます。画像や話の再試行回数が推奨値を超えたときにオプション画面で知らせるには、定義ファイルの `retryWarningThresholds` を設定します。
 
 リソースの確保や権限を伴う操作の前に、応答サイズ、画像の寸法、ページ数、サイトが発行した URL を検証してください。画像変換に必要なリソースを予約し、成功・失敗・キャンセルのいずれの場合も解放します。
 
@@ -45,7 +51,7 @@ pnpm test:unit
 
 型付きの設定を `customSettings` に定義します。各設定で参照するラベル、説明、選択肢のラベルを、`en`、`ja`、`zh_CN`、`zh_TW`、`ko` の 5 言語すべてのカタログに追加してください。
 
-[対応サイト](Supported-Sites.ja)と[トラブルシューティング](Troubleshooting.ja)を更新し、ダウンロードに影響するアクセス条件も記載してください。
+新しいサイトに対応したら、5 言語の README と[対応サイト](Supported-Sites.ja)の一覧に追加します。アクセス条件や復旧手順があれば、[トラブルシューティング](Troubleshooting.ja)にも記載してください。
 
 ## 任意の機能
 

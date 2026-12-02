@@ -1,19 +1,21 @@
-# アーキテクチャ
+# Tako Manga Downloader の構成
+
+<a name="アーキテクチャ"></a>
 
 [English](Architecture) · [日本語](Architecture.ja) · [简体中文](Architecture.zh-CN) · [繁體中文](Architecture.zh-TW) · [한국어](Architecture.ko)
 
-このページは[英語版](Architecture)から機械翻訳されています。
+Tako Manga Downloader は WXT と Manifest V3 を使い、Chrome 150 以降とデスクトップ版 Firefox 153 以降に対応しています。どちらのビルドもダウンロードキューを保存します。Chrome ではサービスワーカーがキューを管理し、オフスクリーンドキュメントが各話を処理します。Firefox ではバックグラウンドのイベントページがキューを管理し、その中の非表示フレームで各話を処理します。
 
-Tako は WXT で開発した Manifest V3 拡張機能で、Chrome 150 以降に対応しています。このページでは、作業に応じたソースコードの場所を紹介します。ダウンロードについては[クイックスタート](Quick-Start.ja)と[トラブルシューティング](Troubleshooting.ja)をご覧ください。
+ダウンロードの操作は[クイックスタート](Quick-Start.ja)と[トラブルシューティング](Troubleshooting.ja)をご覧ください。
 
 ## 拡張機能の構成
 
-| 構成要素                           | 役割                                                           |
-| ---------------------------------- | -------------------------------------------------------------- |
-| サイドパネルとオプション           | 話の選択、ダウンロードの進捗、履歴、設定                       |
-| バックグラウンドのサービスワーカー | キュー、保存された状態、権限、Chrome のダウンロードの管理      |
-| オフスクリーンドキュメント         | 話の画像の取得・処理、アーカイブ作成、カスタムフォルダへの保存 |
-| サイト統合機能                     | サイトの識別、作品情報、話一覧、画像の取り扱い                 |
+| 構成要素                 | 役割                                                                      |
+| ------------------------ | ------------------------------------------------------------------------- |
+| サイドパネルとオプション | 話の選択、ダウンロードの進捗、履歴、設定                                  |
+| バックグラウンド         | キュー、保存済みの状態、権限、ブラウザのダウンロードを管理                |
+| 各話の処理               | ページ画像の取得と処理、アーカイブの作成、Chrome での指定フォルダへの保存 |
+| サイト統合機能           | サイトの識別、作品情報、話一覧、画像の取り扱い                            |
 
 ## ソースの案内
 
@@ -32,7 +34,11 @@ Tako は WXT で開発した Manifest V3 拡張機能で、Chrome 150 以降に�
 
 ## 参考資料
 
-- [Chrome 拡張機能の Manifest V3](https://developer.chrome.com/docs/extensions/mv3/intro/)
+- [Chrome 拡張機能の Manifest V3](https://developer.chrome.com/docs/extensions/develop/migrate)
 - [Chrome サイドパネル API](https://developer.chrome.com/docs/extensions/reference/api/sidePanel)
 - [Chrome オフスクリーン API](https://developer.chrome.com/docs/extensions/reference/api/offscreen)
 - [Chrome ダウンロード API](https://developer.chrome.com/docs/extensions/reference/api/downloads)
+- [Firefox のバックグラウンドスクリプト](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Background_scripts)
+- [Firefox のサイドバー](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/user_interface/Sidebars)
+
+このページは[英語版](Architecture)から機械翻訳されています。

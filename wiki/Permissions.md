@@ -1,18 +1,18 @@
-# Permissions
+# Why Tako needs site access and download permissions
+
+<a name="permissions"></a>
 
 [English](Permissions) · [日本語](Permissions.ja) · [简体中文](Permissions.zh-CN) · [繁體中文](Permissions.zh-TW) · [한국어](Permissions.ko)
 
-Chrome asks for permissions so Tako can identify a manga, download its images, and save files. This page explains what each permission is used for.
+Tako Manga Downloader uses Chrome’s permissions to find chapters on supported sites, fetch their images and save files to your device. Your settings, queue and download history stay in your browser profile.
 
 ## Website access
 
-Tako needs access to supported sites and their image services to load series information and chapters.
-
-Site access covers supported websites, their APIs and image services, including alternative domains. See [Supported Sites](Supported-Sites) for the pages and domains Tako recognizes.
+To load a series and its pages, Tako accesses the site, its APIs, its image servers and any supported alternative domains. Check [Supported Sites](Supported-Sites) to see which page to open.
 
 When a site requires an existing session, Tako can use the browser-managed cookies from your sign-in on that site.
 
-MangaDex is disabled by default. If you enable it in **Options → Site Integrations**, Chrome asks for access to HTTPS sites because MangaDex uses community image servers whose addresses change. If you decline, MangaDex stays disabled.
+MangaDex is disabled by default. If you enable it in **Options → Site Integrations**, Chrome asks for access to HTTPS sites because MangaDex uses community image servers whose addresses change. If you decline, MangaDex stays disabled. In Firefox, enabling MangaDex also requires permission to send image delivery reports directly to MangaDex.
 
 Optional website access that is no longer needed is removed when you disable the relevant integration. Access included with the extension's fixed site permissions remains declared. You can also review site access in Chrome's extension settings.
 
@@ -33,6 +33,8 @@ Optional website access that is no longer needed is removed when you disable the
 | `declarativeNetRequestWithHostAccess` | Set headers required by supported image servers, such as the referring page                   |
 
 ## Folder access
+
+These steps apply to custom folders in Chrome. In desktop Firefox, Tako uses the folder selected in [Firefox’s download settings](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.md#find-files-saved-by-firefox).
 
 Choose a custom folder in **Options → Storage & Files**, click **Save Changes**, and finish folder setup. Choose **Allow on every visit** when Chrome offers it. **Folder ready** confirms access stays granted after you close Options.
 

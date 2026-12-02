@@ -5,6 +5,7 @@
 - [First download](Quick-Start)
 - [Supported sites](Supported-Sites)
 - [Folders and filenames](Template-Macros)
+- [Reader libraries](Reader-Libraries)
 - [Fix a download](Troubleshooting)
 - [Permissions](Permissions)
 
@@ -17,6 +18,7 @@
 - [はじめてのダウンロード](Quick-Start.ja)
 - [対応サイト](Supported-Sites.ja)
 - [フォルダーとファイル名](Template-Macros.ja)
+- [リーダーで読む](Reader-Libraries.ja)
 - [トラブル対処](Troubleshooting.ja)
 - [権限](Permissions.ja)
 
@@ -29,6 +31,7 @@
 - [下载第一章](Quick-Start.zh-CN)
 - [支持的网站](Supported-Sites.zh-CN)
 - [文件夹与文件名](Template-Macros.zh-CN)
+- [在阅读器里打开 CBZ](Reader-Libraries.zh-CN)
 - [解决下载问题](Troubleshooting.zh-CN)
 - [权限](Permissions.zh-CN)
 
@@ -41,6 +44,7 @@
 - [下載第一章](Quick-Start.zh-TW)
 - [支援網站](Supported-Sites.zh-TW)
 - [資料夾與檔名](Template-Macros.zh-TW)
+- [在閱讀器裡開啟 CBZ](Reader-Libraries.zh-TW)
 - [解決下載問題](Troubleshooting.zh-TW)
 - [權限](Permissions.zh-TW)
 
@@ -53,8 +57,34 @@
 - [첫 다운로드](Quick-Start.ko)
 - [지원 사이트](Supported-Sites.ko)
 - [폴더와 파일 이름](Template-Macros.ko)
+- [리더에 CBZ 추가하기](Reader-Libraries.ko)
 - [다운로드 문제 해결](Troubleshooting.ko)
 - [권한](Permissions.ko)
+
+</details>
+
+<details>
+<summary>Site guides · サイト別 · 各站指南 · 사이트별 안내</summary>
+
+- [aimanhua · 我爱漫画](Save-From-aimanhua)
+- [COMIC nettai · COMIC熱帯](Save-From-COMIC-nettai)
+- [Coolmic](Save-From-Coolmic)
+- [copy3000 · 拷貝漫畫](Save-From-copy3000)
+- [DM5 · 动漫屋](Save-From-DM5)
+- [FUHOUSE · 香香腐宅](Save-From-FUHOUSE)
+- [MANGA MILLION](Save-From-MANGA-MILLION)
+- [MANGA Plus by SHUEISHA](Save-From-MANGA-Plus)
+- [mangabz · Māngabz](Save-From-mangabz)
+- [MangaDex](Save-From-MangaDex)
+- [Mangago](Save-From-Mangago)
+- [MangaHere](Save-From-MangaHere)
+- [MangaKakalot](Save-From-MangaKakalot)
+- [MangaNato](Save-From-MangaNato)
+- [ManHuaGui · 看漫画/漫画柜](Save-From-ManHuaGui)
+- [MYCOMIC · 我的漫畫](Save-From-MYCOMIC)
+- [pixiv COMIC · pixivコミック](Save-From-pixiv-COMIC)
+- [Shonen Jump+ · 少年ジャンプ＋](Save-From-Shonen-Jump-Plus)
+- [zaimanhua · 再漫画](Save-From-zaimanhua)
 
 </details>
 

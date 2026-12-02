@@ -1,8 +1,10 @@
-# Template Macros
+# Organize Tako downloads with folder and filename templates
+
+<a name="template-macros"></a>
 
 [English](Template-Macros) · [日本語](Template-Macros.ja) · [简体中文](Template-Macros.zh-CN) · [繁體中文](Template-Macros.zh-TW) · [한국어](Template-Macros.ko)
 
-Templates choose the folders and names Tako uses for downloaded chapters. A macro is a placeholder such as `<SERIES_TITLE>` that Tako replaces with information about the manga.
+Tako uses templates to name downloaded chapters and their folders. A macro such as `<SERIES_TITLE>` stands for a value from the manga. When you queue a chapter, Tako fills in that value.
 
 ## Start with the defaults
 
@@ -11,7 +13,7 @@ Open **Options → Storage & Files**. The two template fields are:
 | Field                                          | Default              | What it controls                                                      |
 | ---------------------------------------------- | -------------------- | --------------------------------------------------------------------- |
 | **Save subfolder path**                        | `TMD/<SERIES_TITLE>` | Folders beneath your download location                                |
-| **Archive filename** / **Chapter folder name** | `<CHAPTER_TITLE>`    | The chapter archive name, or the chapter folder for individual images |
+| **Archive filename** / **Chapter folder name** | `<CHAPTER_TITLE>`    | The chapter archive name, or the folder name for separate image files |
 
 For a series called _Example Manga_ and a chapter called _Chapter 1_, the defaults produce:
 
@@ -19,7 +21,7 @@ For a series called _Example Manga_ and a chapter called _Chapter 1_, the defaul
 TMD/Example Manga/Chapter 1.cbz
 ```
 
-Choose the format separately. Tako adds `.cbz` or `.zip` automatically. With **No Archive**, the chapter name becomes a folder containing the images.
+Choose the format separately. Tako adds `.cbz` or `.zip` automatically. With **No Archive**, Tako saves one image file per page in a folder named after the chapter.
 
 Use **Files inside each archive** to change image names or include cover and metadata files. With **No Archive**, the same controls appear under **Files inside each chapter folder**.
 
@@ -34,7 +36,7 @@ Use `/` between folders in the directory field. Putting `.cbz` in that field cre
 | Group by month downloaded  | `<YYYY>/<MM>/<SERIES_TITLE>`        | `<CHAPTER_TITLE>`                            |
 | Add chapter numbers        | `TMD/<SERIES_TITLE>`                | `Ch.<CHAPTER_NUMBER_PAD3> - <CHAPTER_TITLE>` |
 
-Numbered names depend on the site providing a chapter number. Use the title-based default if it doesn't.
+Numbered names depend on the site providing a chapter number. Use the title-based default if it doesn't. For a series folder you can import into Komga, Kavita or Mihon, use the [reader library example](Reader-Libraries).
 
 ## Available macros
 
@@ -78,6 +80,6 @@ The preview uses sample data; actual values depend on the site’s metadata.
 
 ## Saving your changes
 
-Click **Save Changes** after editing a template. Your changes apply to new tasks; queued tasks, Retry, and Restart keep their recorded requested paths. Chrome's save dialog or the existing-file setting can still affect the final filename.
+Click **Save Changes** after editing a template. Your changes apply to new tasks; queued tasks, Retry, and Restart keep their recorded requested paths. The browser’s save dialog or the existing-file setting can still affect the final filename.
 
 Tako replaces invalid filename characters with underscores. Unknown macros, empty templates and unusable paths show an error.

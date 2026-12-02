@@ -3,10 +3,10 @@
     "message": "Tako 만화 다운로더"
   },
   "extDescription": {
-    "message": "브라우저에서 바로 만화를 다운로드하세요. Chrome 사이드 패널에서 챕터를 고르고, 다운로드하는 동안 웹을 계속 보세요."
+    "message": "사이드 패널에서 저장할 만화 챕터를 고르세요. 챕터별로 CBZ나 ZIP을 받거나 각 페이지를 개별 이미지 파일로 저장할 수 있습니다."
   },
   "extDescriptionFirefox": {
-    "message": "브라우저에서 바로 만화를 다운로드하세요. Firefox 사이드바에서 챕터를 고르고, 다운로드하는 동안 웹을 계속 보세요."
+    "message": "Firefox 사이드바에서 저장할 만화 챕터를 고르세요. 챕터별로 CBZ나 ZIP을 받거나 각 페이지를 개별 이미지 파일로 저장할 수 있습니다."
   },
   "common_all": {
     "message": "전체"

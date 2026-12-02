@@ -3,10 +3,10 @@
     "message": "Tako 漫畫下載器"
   },
   "extDescription": {
-    "message": "漫畫下載，就在瀏覽器裡。 在 Chrome 側邊面板選好章節，開始下載後就能繼續瀏覽。"
+    "message": "在瀏覽器的側邊面板勾選想看的漫畫章節，下載時可以繼續瀏覽。每章可存成 CBZ 或 ZIP，也可以將每頁存成獨立圖檔。"
   },
   "extDescriptionFirefox": {
-    "message": "漫畫下載，就在瀏覽器裡。在 Firefox 側邊欄選好章節，開始下載後就能繼續瀏覽。"
+    "message": "在 Firefox 側邊欄勾選想看的漫畫章節，下載時可以繼續瀏覽。每章可存成 CBZ 或 ZIP，也可以將每頁存成獨立圖檔。"
   },
   "common_all": {
     "message": "全部"

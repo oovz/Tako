@@ -1,6 +1,10 @@
-# 사이트 통합 추가하기
+# Tako에 새 만화 사이트 추가하기
+
+<a name="사이트-통합-추가하기"></a>
 
 [English](Site-Integration-Guide) · [日本語](Site-Integration-Guide.ja) · [简体中文](Site-Integration-Guide.zh-CN) · [繁體中文](Site-Integration-Guide.zh-TW) · [한국어](Site-Integration-Guide.ko)
+
+사이트 연동은 Tako가 인식할 페이지와 해당 사이트에서 챕터 목록과 이미지를 가져오는 방법을 정의합니다.
 
 코드를 작성하지 않고 사이트 지원을 요청하려면 [기능 요청](https://github.com/oovz/Tako/issues/new?template=feature_request.md)을 등록하세요. 개발 환경 설정은 [기여 가이드(영문)](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.md)를 참고하세요.
 
@@ -17,6 +21,8 @@ pnpm new:site-integration <id> --name "Native Site Name" --english-name "English
 `definition.json`에 지원 URL과 필요한 접근 권한을 선언하세요. 작품 정보와 챕터 목록은 `background-runtime.ts`에서, 챕터 이미지는 `offscreen-runtime.ts`에서 불러오도록 구현하세요. [정의 스키마](https://github.com/oovz/Tako/blob/main/src/site-integrations/definition.schema.json), [런타임 인터페이스](https://github.com/oovz/Tako/blob/main/src/types/site-integrations.ts), 비슷한 기존 통합을 참고하세요.
 
 요청을 보낼 때는 `integrationHttpClient`를, 이미지를 가져올 때는 `fetchImageWithStallDetection`을 사용하세요. 취소 신호, 속도 설정, 바이트 단위 진행 상황, 리소스 사용량 관리에 필요한 인자를 전달하세요. 각 요청은 한 번만 스케줄링하세요.
+
+요청 오류에는 HTTP 상태 코드를 보존하세요. Tako가 일시적인 오류를 재시도하는 데 사용합니다. 사이트 연동에서 재시도를 처리한다면 작업에 설정된 재시도 횟수를 따르고 각 시도에 한도를 두세요. 이미지 또는 챕터의 재시도 횟수가 권장값을 넘을 때 옵션 화면에 경고를 표시하려면 정의 파일에 `retryWarningThresholds`를 설정하세요.
 
 리소스를 할당하거나 권한이 필요한 작업을 수행하기 전에 응답 크기, 이미지의 가로·세로 크기, 페이지 수, 사이트에서 제공한 URL을 검증하세요. 이미지 변환에 필요한 리소스를 예약하고 성공, 실패, 취소 시 모두 해제하세요.
 
@@ -45,7 +51,7 @@ pnpm test:unit
 
 타입이 지정된 설정을 `customSettings`에 선언하세요. 참조하는 설정 이름, 설명, 선택 항목 이름을 `en`, `ja`, `zh_CN`, `zh_TW`, `ko`의 다섯 언어 카탈로그 모두에 추가하세요.
 
-[지원 사이트](Supported-Sites.ko)와 [문제 해결](Troubleshooting.ko)을 업데이트하고, 다운로드에 영향을 주는 접근 조건을 설명하세요.
+새 사이트 연동을 배포할 때는 다섯 언어의 README와 [지원 사이트](Supported-Sites.ko) 목록에 추가하세요. 접근 조건이나 복구 절차가 있으면 [문제 해결](Troubleshooting.ko)에도 기록하세요.
 
 ## 선택 기능
 

@@ -3,10 +3,10 @@
     "message": "Tako Manga Downloader"
   },
   "extDescription": {
-    "message": "Manga downloads, right in your browser. Queue chapters from Chrome’s side panel and keep browsing while they download."
+    "message": "Manga downloader for the side panel. Queue chapters and save them as CBZ, ZIP, or separate image files while you browse."
   },
   "extDescriptionFirefox": {
-    "message": "Manga downloads, right in your browser. Queue chapters from Firefox’s sidebar and keep browsing while they download."
+    "message": "Queue manga chapters in the Firefox sidebar and keep browsing while Tako saves them as CBZ, ZIP, or separate image files."
   },
   "common_all": {
     "message": "All"
