@@ -1,4 +1,4 @@
-import React, { useCallback } from "react"
+import { useCallback } from "react"
 
 import type { ExtensionSettings } from "@/src/domain/settings/types"
 import { tBrowser } from "@/src/runtime/browser-i18n"

@@ -4,4 +4,4 @@ allowBuilds:
   spawn-sync: true
 
 overrides:
-  "@vitejs/plugin-react": ^6.2.1
+  "@vitejs/plugin-react": ^6.3.0

@@ -1,6 +1,5 @@
 import { NumberStepper } from "../components/primitives/NumberStepper"
 import { NetworkPacingPreview } from "../components/NetworkPacingPreview"
-import React from "react"
 
 import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"

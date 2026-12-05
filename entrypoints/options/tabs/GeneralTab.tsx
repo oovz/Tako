@@ -1,5 +1,4 @@
 import { SettingsChoices } from "../components/primitives/SettingsChoices"
-import React from "react"
 
 import {
   Select,
