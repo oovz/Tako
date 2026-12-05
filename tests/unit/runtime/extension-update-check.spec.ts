@@ -44,7 +44,7 @@ describe("checkForChromeWebStoreUpdate", () => {
     expect(runtime.requestUpdateCheck).toHaveBeenCalledTimes(1)
   })
 
-  it("reports update_available with the Chrome Web Store version", async () => {
+  it("reports update_available with the version reported by the browser", async () => {
     const runtime = makeRuntime({
       requestUpdateCheck: vi.fn(async () =>
         updateResult("update_available", "1.2.8")
@@ -62,7 +62,7 @@ describe("checkForChromeWebStoreUpdate", () => {
     })
   })
 
-  it("surfaces Chrome throttling without retry loops", async () => {
+  it("surfaces browser throttling without retry loops", async () => {
     const runtime = makeRuntime({
       requestUpdateCheck: vi.fn(async () => updateResult("throttled")),
     })
@@ -91,12 +91,11 @@ describe("checkForChromeWebStoreUpdate", () => {
       status: "unsupported",
       currentVersion: "1.2.7",
       checkedAt: 1213,
-      error:
-        "Chrome Web Store update checks are only available in Chromium extension runtimes.",
+      error: "This browser does not support manual extension update checks.",
     })
   })
 
-  it("returns an error result when Chrome rejects the update check", async () => {
+  it("returns an error result when the browser rejects the update check", async () => {
     const runtime = makeRuntime({
       requestUpdateCheck: vi.fn(async () => {
         throw new Error("Updates are not available for unpacked extensions")
@@ -128,7 +127,7 @@ describe("getChromeWebStoreUpdateStatusCopy", () => {
       tone: "neutral",
       title: "No Update Available",
       description:
-        "Chrome did not return an installable update for version 1.2.7. This does not compare unpacked or locally modified builds against the public Web Store listing.",
+        "The browser did not return an installable update for version 1.2.7. Update checks rely on the installed extension’s update service.",
     })
 
     expect(
@@ -156,7 +155,8 @@ describe("getChromeWebStoreUpdateStatusCopy", () => {
     ).toEqual({
       tone: "warning",
       title: "Check Throttled",
-      description: "Chrome limited repeated update checks. Try again later.",
+      description:
+        "The browser limited repeated update checks. Try again later.",
     })
   })
 })

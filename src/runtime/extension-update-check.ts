@@ -53,7 +53,7 @@ interface CheckForUpdateOptions {
 
 const UNKNOWN_VERSION = "unknown"
 const UNSUPPORTED_ERROR =
-  "Chrome Web Store update checks are only available in Chromium extension runtimes."
+  "This browser does not support manual extension update checks."
 
 export function getDefaultExtensionUpdateRuntime():
   ExtensionUpdateRuntime | undefined {
@@ -121,7 +121,7 @@ export async function checkForChromeWebStoreUpdate({
       error:
         error instanceof Error
           ? error.message
-          : "Chrome could not complete the update check.",
+          : "The browser could not complete the update check.",
     }
   }
 }

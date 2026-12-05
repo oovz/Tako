@@ -98,8 +98,8 @@ describe("captured task destination presentation", () => {
     expect(load).not.toHaveBeenCalled()
     expect(
       container.querySelector("[data-task-destination]")?.textContent
-    ).toContain("Chrome Downloads/Captured/Chapter.cbz")
-    expect(container.textContent).toContain("Switched to Chrome Downloads")
+    ).toContain("Browser Downloads/Captured/Chapter.cbz")
+    expect(container.textContent).toContain("Switched to Browser Downloads")
     expect(container.textContent).not.toContain("Grant access")
   })
   it("explains an unrecoverable historical target and keeps removal available", async () => {

@@ -102,7 +102,7 @@
     "message": "無法開啟資料夾操作。"
   },
   "sidepanel_checkDownloadsFailed": {
-    "message": "無法開啟 Chrome 下載內容。"
+    "message": "無法開啟瀏覽器下載頁面。"
   },
   "sidepanel_openDownloadsFolderFailed": {
     "message": "無法開啟下載資料夾。"
@@ -281,7 +281,7 @@
     "message": "要取消這個 Tako 工作嗎？"
   },
   "sidepanel_cancelProgressWarning": {
-    "message": "停止這個工作剩餘的處理。Chrome 已接受的下載會繼續，請在 Chrome 下載頁面管理。"
+    "message": "停止這個工作剩餘的處理。瀏覽器已接受的下載會繼續，可在瀏覽器下載頁面管理。"
   },
   "sidepanel_firefoxCancelProgressWarning": {
     "message": "停止這個工作剩餘的處理。Firefox 已接受的下載會繼續，請在 Firefox 下載頁面管理。"
@@ -388,7 +388,7 @@
     "message": "排隊中"
   },
   "status_waitingBrowserDownload": {
-    "message": "等待 Chrome 下載完成"
+    "message": "等待瀏覽器下載完成"
   },
   "status_waitingProviderPolicy": {
     "message": "等待網站存取策略"
@@ -442,7 +442,7 @@
     "message": "磁碟空間不足。"
   },
   "downloadError_browserDownloadInterrupted": {
-    "message": "Chrome 未能完成檔案儲存。"
+    "message": "瀏覽器未能完成檔案儲存。"
   },
   "downloadError_firefoxDownloadInterrupted": {
     "message": "Firefox 未能完成檔案儲存。"
@@ -534,7 +534,7 @@
     "message": "禁止另存新檔對話框"
   },
   "options_suppressSaveAsDesc": {
-    "message": "儲存到已設定的瀏覽器下載路徑，不開啟 Chrome 的檔案選擇器"
+    "message": "儲存到瀏覽器設定的下載路徑，無須開啟檔案選擇器"
   },
   "options_fileNaming": {
     "message": "檔案命名"
@@ -602,7 +602,7 @@
     "message": "不封存 + 預設下載會使下載列雜亂"
   },
   "options_noArchiveWarningDesc": {
-    "message": "使用\"不封存\"格式配合預設下載位置會為每張圖片建立單獨的 Chrome 下載項目。建議啟用自訂下載資料夾以避免下載列雜亂。"
+    "message": "在預設下載位置使用「不封存」時，每張圖片都會在瀏覽器下載清單中建立一筆記錄。選擇自訂資料夾可集中儲存圖片，無須新增下載記錄。"
   },
   "options_performance": {
     "message": "效能"
@@ -678,7 +678,7 @@
     "message": "語言"
   },
   "options_uiLanguageDesc": {
-    "message": "套用於 Tako 的側邊欄和設定。擴充功能名稱仍由 Chrome 本地化。"
+    "message": "套用於 Tako 的側邊欄和設定。擴充功能名稱遵循瀏覽器語言設定。"
   },
   "options_firefoxUiLanguageDesc": {
     "message": "套用於 Tako 的側邊欄和設定。擴充功能名稱仍由 Firefox 本地化。"
@@ -723,7 +723,7 @@
     "message": "完成資料夾設定"
   },
   "options_folderSetupInstructions": {
-    "message": "下載到此資料夾前，請先完成設定。這個分頁會短暫切換至其他頁面，再自動返回。Chrome 顯示 $CHOICE$ 時，請選擇它。如果只顯示「允許」，請選擇它，等選項頁返回後再開啟權限提示。",
+    "message": "下載到此資料夾前，請先完成設定。這個分頁會短暫切換至其他頁面，再自動返回。瀏覽器顯示 $CHOICE$ 時，請選擇它。如果只顯示「允許」，請選擇它，等選項頁返回後再開啟權限提示。",
     "placeholders": {
       "choice": {
         "content": "$1"
@@ -740,7 +740,7 @@
     "message": "繼續設定"
   },
   "options_folderSetupRequestAccess": {
-    "message": "開啟 Chrome 權限提示"
+    "message": "開啟瀏覽器權限提示"
   },
   "options_folderSetupSaveChanges": {
     "message": "請先儲存或捨棄其他變更，再繼續。"
@@ -755,10 +755,10 @@
     "message": "無法驗證資料夾的持續存取權限。請再試一次。"
   },
   "options_folderSetupTemporary": {
-    "message": "Chrome 授予了暫時存取權限。"
+    "message": "瀏覽器授予了暫時存取權限。"
   },
   "options_folderSetupRestartTip": {
-    "message": "如果 Chrome 一直只提供暫時存取權限，請完全結束 Chrome 後重新開啟。回到「選項 → 儲存與檔案」，再次點擊「開啟 Chrome 權限提示」。"
+    "message": "如果瀏覽器一直只提供暫時存取權限，請完全結束後重新開啟。回到「選項 → 儲存與檔案」，再次點擊「開啟瀏覽器權限提示」。"
   },
   "options_fsaNoFolderSelectedTitle": {
     "message": "未選擇下載資料夾"
@@ -1271,10 +1271,10 @@
     "message": "除錯"
   },
   "options_chromeWebStoreUpdates": {
-    "message": "Chrome 線上應用程式商店更新"
+    "message": "擴充功能更新"
   },
   "options_webStoreUpdateDesc": {
-    "message": "透過 Chrome 的擴充功能更新服務手動檢查更新。"
+    "message": "透過瀏覽器的擴充功能更新服務檢查更新。"
   },
   "options_installedVersion": {
     "message": "已安裝版本 $VERSION$",
@@ -1294,10 +1294,10 @@
     "message": "套用更新"
   },
   "options_openStoreListing": {
-    "message": "開啟商店頁面"
+    "message": "開啟 Chrome 線上應用程式商店頁面"
   },
   "options_autoUpdateNote": {
-    "message": "Chrome 也會每隔幾小時自動檢查已安裝擴充功能的更新。"
+    "message": "瀏覽器會自動檢查已安裝擴充功能的更新。"
   },
   "updateCheck_unavailable": {
     "message": "更新檢查不可用"
@@ -1331,13 +1331,13 @@
     "message": "檢查被限流"
   },
   "updateCheck_throttledDesc": {
-    "message": "Chrome 限制了重複的更新檢查。請稍後再試。"
+    "message": "瀏覽器限制了頻繁的更新檢查。請稍後再試。"
   },
   "updateCheck_noUpdate": {
     "message": "無可用更新"
   },
   "updateCheck_noUpdateDesc": {
-    "message": "Chrome 未傳回版本 $VERSION$ 的可安裝更新。這不會將未打包或本機修改的建置與公開的 Web 商店頁面進行比較。",
+    "message": "瀏覽器未找到版本 $VERSION$ 的可安裝更新。更新檢查仰賴已安裝擴充功能的更新服務。",
     "placeholders": {
       "version": {
         "content": "$1"
@@ -1479,7 +1479,7 @@
     "message": "開啟漫畫系列頁面開始下載。"
   },
   "options_chromeWebStoreUpdatesDesc": {
-    "message": "透過 Chrome 的擴充功能更新服務手動檢查更新。"
+    "message": "透過瀏覽器的擴充功能更新服務檢查更新。"
   },
   "options_updateCheckUnavailable": {
     "message": "更新檢查不可用"
@@ -1513,13 +1513,13 @@
     "message": "檢查被限流"
   },
   "options_checkThrottledDesc": {
-    "message": "Chrome 限制了頻繁的更新檢查。請稍後再試。"
+    "message": "瀏覽器限制了頻繁的更新檢查。請稍後再試。"
   },
   "options_noUpdateAvailable": {
     "message": "無可用更新"
   },
   "options_noUpdateAvailableDesc": {
-    "message": "Chrome 未回傳版本 $VERSION$ 的可安裝更新。此檢查不會將解壓縮或本地修改的建置與公共 Web Store 列表進行比較。",
+    "message": "瀏覽器未找到版本 $VERSION$ 的可安裝更新。更新檢查仰賴已安裝擴充功能的更新服務。",
     "placeholders": {
       "version": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     "message": "網站拒絕存取。請確認能在網站上開啟這部漫畫，然後重試。"
   },
   "sidepanel_seriesHostPermissionRequired": {
-    "message": "請在 Chrome 的擴充功能設定中允許 Tako 存取 $HOST$，然後重試。",
+    "message": "請在瀏覽器的擴充功能設定中允許 Tako 存取 $HOST$，然後重試。",
     "placeholders": {
       "host": { "content": "$1" }
     }
@@ -1934,7 +1934,7 @@
     "message": "先前已處理"
   },
   "progressStage_sendingToChrome": {
-    "message": "正在傳送至 Chrome"
+    "message": "正在傳送至瀏覽器下載"
   },
   "progressStage_sendingToFirefox": {
     "message": "正在傳送至 Firefox"
@@ -1979,7 +1979,7 @@
     }
   },
   "destination_taskChrome": {
-    "message": "Chrome 下載"
+    "message": "瀏覽器下載"
   },
   "destination_taskFirefox": {
     "message": "Firefox 下載"
@@ -1988,7 +1988,7 @@
     "message": "所選資料夾"
   },
   "downloadError_browserOutputUnconfirmed": {
-    "message": "無法確認 Chrome 是否已儲存檔案。重試可能會產生重複檔案。"
+    "message": "無法確認瀏覽器是否已儲存檔案。重試可能會產生重複檔案。"
   },
   "downloadError_firefoxOutputUnconfirmed": {
     "message": "無法確認 Firefox 是否已儲存檔案。重試可能會產生重複檔案。"
@@ -2015,13 +2015,13 @@
     "message": "已略過"
   },
   "options_allowChromeFallback": {
-    "message": "資料夾無法使用時使用 Chrome 下載"
+    "message": "資料夾無法使用時使用瀏覽器下載"
   },
   "options_allowChromeFallbackHelp": {
     "message": "適用於新工作。僅在工作首次嘗試寫入所選資料夾之前自動切換。"
   },
   "destination_chromeFallback": {
-    "message": "已切換至 Chrome 下載"
+    "message": "已切換至瀏覽器下載"
   },
   "sidepanel_tab_queue": {
     "message": "佇列"
@@ -2123,7 +2123,7 @@
     "message": "取消此工作？"
   },
   "sidepanel_cancelTaskNote": {
-    "message": "已儲存的檔案會保留，已交給 Chrome 的傳輸會繼續。"
+    "message": "已儲存的檔案會保留，已交給瀏覽器的下載會繼續。"
   },
   "sidepanel_firefoxCancelTaskNote": {
     "message": "已儲存的檔案會保留，已交給 Firefox 的傳輸會繼續。"
@@ -2174,7 +2174,7 @@
     "message": "所選資料夾"
   },
   "sidepanel_chromeDownloads": {
-    "message": "Chrome 下載"
+    "message": "瀏覽器下載"
   },
   "sidepanel_justNow": {
     "message": "剛剛"

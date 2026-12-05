@@ -102,7 +102,7 @@
     "message": "无法打开文件夹操作。"
   },
   "sidepanel_checkDownloadsFailed": {
-    "message": "无法打开 Chrome 下载内容。"
+    "message": "无法打开浏览器下载页面。"
   },
   "sidepanel_openDownloadsFolderFailed": {
     "message": "无法打开下载文件夹。"
@@ -281,7 +281,7 @@
     "message": "取消此 Tako 任务？"
   },
   "sidepanel_cancelProgressWarning": {
-    "message": "停止此任务剩余的处理。Chrome 已接受的下载会继续，请在 Chrome 下载页面管理。"
+    "message": "停止此任务剩余的处理。浏览器已接受的下载会继续，可在浏览器下载页面管理。"
   },
   "sidepanel_firefoxCancelProgressWarning": {
     "message": "停止此任务剩余的处理。Firefox 已接受的下载会继续，请在 Firefox 下载页面管理。"
@@ -388,7 +388,7 @@
     "message": "排队中"
   },
   "status_waitingBrowserDownload": {
-    "message": "等待 Chrome 下载完成"
+    "message": "等待浏览器下载完成"
   },
   "status_waitingProviderPolicy": {
     "message": "等待站点访问策略"
@@ -442,7 +442,7 @@
     "message": "磁盘空间不足。"
   },
   "downloadError_browserDownloadInterrupted": {
-    "message": "Chrome 未能完成文件保存。"
+    "message": "浏览器未能完成文件保存。"
   },
   "downloadError_firefoxDownloadInterrupted": {
     "message": "Firefox 未能完成文件保存。"
@@ -534,7 +534,7 @@
     "message": "禁止另存为对话框"
   },
   "options_suppressSaveAsDesc": {
-    "message": "保存到已配置的浏览器下载路径，不打开 Chrome 的文件选择器"
+    "message": "保存到浏览器设置的下载路径，无需打开文件选择器"
   },
   "options_fileNaming": {
     "message": "文件命名"
@@ -602,7 +602,7 @@
     "message": "不归档 + 默认下载会使下载栏杂乱"
   },
   "options_noArchiveWarningDesc": {
-    "message": "使用\"不归档\"格式配合默认下载位置会为每张图片创建单独的 Chrome 下载条目。建议启用自定义下载文件夹以避免下载栏杂乱。"
+    "message": "在默认下载位置使用「不归档」时，每张图片都会在浏览器下载列表中产生一条记录。选择自定义文件夹可集中保存图片，无需添加下载记录。"
   },
   "options_performance": {
     "message": "性能"
@@ -678,7 +678,7 @@
     "message": "语言"
   },
   "options_uiLanguageDesc": {
-    "message": "应用于 Tako 的侧边栏和设置。扩展名称仍由 Chrome 本地化。"
+    "message": "应用于 Tako 的侧边栏和设置。扩展名称遵循浏览器语言设置。"
   },
   "options_firefoxUiLanguageDesc": {
     "message": "应用于 Tako 的侧栏和设置。扩展名称仍由 Firefox 本地化。"
@@ -723,7 +723,7 @@
     "message": "完成文件夹设置"
   },
   "options_folderSetupInstructions": {
-    "message": "下载到此文件夹前，请先完成设置。此标签页将短暂切换到其他页面，然后自动返回。Chrome 显示 $CHOICE$ 时，请选择它。如果只显示「允许」，请选择它，等选项页返回后再打开权限提示。",
+    "message": "下载到此文件夹前，请先完成设置。此标签页将短暂切换到其他页面，然后自动返回。浏览器显示 $CHOICE$ 时，请选择它。如果只显示「允许」，请选择它，等选项页返回后再打开权限提示。",
     "placeholders": {
       "choice": {
         "content": "$1"
@@ -740,7 +740,7 @@
     "message": "继续设置"
   },
   "options_folderSetupRequestAccess": {
-    "message": "打开 Chrome 权限提示"
+    "message": "打开浏览器权限提示"
   },
   "options_folderSetupSaveChanges": {
     "message": "请先保存或放弃其他更改，再继续。"
@@ -755,10 +755,10 @@
     "message": "无法验证文件夹的持续访问权限。请重试。"
   },
   "options_folderSetupTemporary": {
-    "message": "Chrome 授予了临时访问权限。"
+    "message": "浏览器授予了临时访问权限。"
   },
   "options_folderSetupRestartTip": {
-    "message": "如果 Chrome 一直只提供临时访问权限，请完全退出 Chrome 后重新打开。回到「选项 → 存储与文件」，再次点击「打开 Chrome 权限提示」。"
+    "message": "如果浏览器一直只提供临时访问权限，请完全退出后重新打开。回到「选项 → 存储与文件」，再次点击「打开浏览器权限提示」。"
   },
   "options_fsaNoFolderSelectedTitle": {
     "message": "未选择下载文件夹"
@@ -1271,10 +1271,10 @@
     "message": "调试"
   },
   "options_chromeWebStoreUpdates": {
-    "message": "Chrome 应用商店更新"
+    "message": "扩展更新"
   },
   "options_webStoreUpdateDesc": {
-    "message": "通过 Chrome 的扩展更新服务手动检查更新。"
+    "message": "通过浏览器的扩展更新服务检查更新。"
   },
   "options_installedVersion": {
     "message": "已安装版本 $VERSION$",
@@ -1294,10 +1294,10 @@
     "message": "应用更新"
   },
   "options_openStoreListing": {
-    "message": "打开商店页面"
+    "message": "打开 Chrome 应用商店页面"
   },
   "options_autoUpdateNote": {
-    "message": "Chrome 也会每隔几小时自动检查已安装扩展的更新。"
+    "message": "浏览器会自动检查已安装扩展的更新。"
   },
   "updateCheck_unavailable": {
     "message": "更新检查不可用"
@@ -1331,13 +1331,13 @@
     "message": "检查被限流"
   },
   "updateCheck_throttledDesc": {
-    "message": "Chrome 限制了重复的更新检查。请稍后再试。"
+    "message": "浏览器限制了频繁的更新检查。请稍后再试。"
   },
   "updateCheck_noUpdate": {
     "message": "无可用更新"
   },
   "updateCheck_noUpdateDesc": {
-    "message": "Chrome 未返回版本 $VERSION$ 的可安装更新。这不会将未打包或本地修改的构建与公开的 Web 商店页面进行比较。",
+    "message": "浏览器未找到版本 $VERSION$ 的可安装更新。更新检查依赖已安装扩展的更新服务。",
     "placeholders": {
       "version": {
         "content": "$1"
@@ -1479,7 +1479,7 @@
     "message": "打开漫画系列页面开始下载。"
   },
   "options_chromeWebStoreUpdatesDesc": {
-    "message": "通过 Chrome 的扩展更新服务手动检查更新。"
+    "message": "通过浏览器的扩展更新服务检查更新。"
   },
   "options_updateCheckUnavailable": {
     "message": "更新检查不可用"
@@ -1513,13 +1513,13 @@
     "message": "检查被限流"
   },
   "options_checkThrottledDesc": {
-    "message": "Chrome 限制了频繁的更新检查。请稍后再试。"
+    "message": "浏览器限制了频繁的更新检查。请稍后再试。"
   },
   "options_noUpdateAvailable": {
     "message": "无可用更新"
   },
   "options_noUpdateAvailableDesc": {
-    "message": "Chrome 未返回版本 $VERSION$ 的可安装更新。此检查不会将解包或本地修改的构建与公共 Web Store 列表进行比较。",
+    "message": "浏览器未找到版本 $VERSION$ 的可安装更新。更新检查依赖已安装扩展的更新服务。",
     "placeholders": {
       "version": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     "message": "网站拒绝了访问。请确认能在网站上打开该漫画，然后重试。"
   },
   "sidepanel_seriesHostPermissionRequired": {
-    "message": "请在 Chrome 的扩展程序设置中允许 Tako 访问 $HOST$，然后重试。",
+    "message": "请在浏览器的扩展程序设置中允许 Tako 访问 $HOST$，然后重试。",
     "placeholders": {
       "host": { "content": "$1" }
     }
@@ -1934,7 +1934,7 @@
     "message": "此前已处理"
   },
   "progressStage_sendingToChrome": {
-    "message": "正在发送到 Chrome"
+    "message": "正在发送到浏览器下载"
   },
   "progressStage_sendingToFirefox": {
     "message": "正在发送到 Firefox"
@@ -1979,7 +1979,7 @@
     }
   },
   "destination_taskChrome": {
-    "message": "Chrome 下载"
+    "message": "浏览器下载"
   },
   "destination_taskFirefox": {
     "message": "Firefox 下载"
@@ -1988,7 +1988,7 @@
     "message": "所选文件夹"
   },
   "downloadError_browserOutputUnconfirmed": {
-    "message": "无法确认 Chrome 是否已保存文件。重试可能会产生重复文件。"
+    "message": "无法确认浏览器是否已保存文件。重试可能会产生重复文件。"
   },
   "downloadError_firefoxOutputUnconfirmed": {
     "message": "无法确认 Firefox 是否已保存文件。重试可能会产生重复文件。"
@@ -2015,13 +2015,13 @@
     "message": "已跳过"
   },
   "options_allowChromeFallback": {
-    "message": "文件夹不可用时使用 Chrome 下载"
+    "message": "文件夹不可用时使用浏览器下载"
   },
   "options_allowChromeFallbackHelp": {
     "message": "适用于新任务。仅在任务首次尝试写入所选文件夹之前自动切换。"
   },
   "destination_chromeFallback": {
-    "message": "已切换到 Chrome 下载"
+    "message": "已切换到浏览器下载"
   },
   "sidepanel_tab_queue": {
     "message": "队列"
@@ -2123,7 +2123,7 @@
     "message": "取消此任务？"
   },
   "sidepanel_cancelTaskNote": {
-    "message": "已保存的文件将保留，已交给 Chrome 的传输将继续。"
+    "message": "已保存的文件将保留，已交给浏览器的下载会继续。"
   },
   "sidepanel_firefoxCancelTaskNote": {
     "message": "已保存的文件将保留，已交给 Firefox 的传输将继续。"
@@ -2174,7 +2174,7 @@
     "message": "所选文件夹"
   },
   "sidepanel_chromeDownloads": {
-    "message": "Chrome 下载"
+    "message": "浏览器下载"
   },
   "sidepanel_justNow": {
     "message": "刚刚"

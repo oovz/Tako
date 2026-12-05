@@ -154,7 +154,7 @@ test.describe("MangaDex downloads", () => {
         .getByRole("button", { name: "Activity & History", exact: true })
         .click()
       await expect(
-        options.getByText("Switched to Chrome Downloads", { exact: false })
+        options.getByText("Switched to Browser Downloads", { exact: false })
       ).toBeVisible()
       await expect(
         options.getByText("Saved", { exact: true }).first()

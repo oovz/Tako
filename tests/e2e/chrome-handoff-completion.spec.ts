@@ -201,7 +201,7 @@ for (const outcome of ["complete", "interrupted"] as const) {
         expect(await savedRecord()).toBeUndefined()
         await expect(
           options
-            .getByText("Chrome could not finish saving the output.", {
+            .getByText("The browser could not finish saving the output.", {
               exact: false,
             })
             .first()

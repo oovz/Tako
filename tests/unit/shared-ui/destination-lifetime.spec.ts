@@ -84,10 +84,10 @@ describe("task destination caption lifetime", () => {
     await render({ kind: "downloads-api" }, true)
     expect(load).not.toHaveBeenCalled()
     expect(container.textContent).toBe(
-      "Chrome Downloads/Series/Chapter.cbz · Switched to Chrome Downloads"
+      "Browser Downloads/Series/Chapter.cbz · Switched to Browser Downloads"
     )
     expect(container.querySelector("p")?.title).toBe(
-      "Chrome Downloads/Series/Chapter.cbz"
+      "Browser Downloads/Series/Chapter.cbz"
     )
   })
 })

@@ -102,7 +102,7 @@
     "message": "Could not open folder actions."
   },
   "sidepanel_checkDownloadsFailed": {
-    "message": "Could not open Chrome Downloads."
+    "message": "Could not open Browser Downloads."
   },
   "sidepanel_openDownloadsFolderFailed": {
     "message": "Could not open the downloads folder."
@@ -281,7 +281,7 @@
     "message": "Cancel this Tako task?"
   },
   "sidepanel_cancelProgressWarning": {
-    "message": "Stops this task’s remaining work. Downloads already accepted by Chrome continue; manage them in Chrome Downloads."
+    "message": "Stops this task’s remaining work. Downloads already accepted by the browser continue. Manage them in Browser Downloads."
   },
   "sidepanel_firefoxCancelProgressWarning": {
     "message": "Stops this task’s remaining work. Downloads already accepted by Firefox continue; manage them in Firefox Downloads."
@@ -388,7 +388,7 @@
     "message": "Queued"
   },
   "status_waitingBrowserDownload": {
-    "message": "Waiting for Chrome Downloads"
+    "message": "Waiting for Browser Downloads"
   },
   "status_waitingProviderPolicy": {
     "message": "Waiting for provider access"
@@ -442,7 +442,7 @@
     "message": "There is not enough disk space."
   },
   "downloadError_browserDownloadInterrupted": {
-    "message": "Chrome could not finish saving the output."
+    "message": "The browser could not finish saving the output."
   },
   "downloadError_firefoxDownloadInterrupted": {
     "message": "Firefox could not finish saving the output."
@@ -534,7 +534,7 @@
     "message": "Suppress Save As Dialog"
   },
   "options_suppressSaveAsDesc": {
-    "message": "Save to the configured browser download path without opening Chrome's file chooser"
+    "message": "Save to the browser’s configured download path without opening the file chooser"
   },
   "options_fileNaming": {
     "message": "File naming"
@@ -602,7 +602,7 @@
     "message": "No archive + default downloads can clutter the download shelf"
   },
   "options_noArchiveWarningDesc": {
-    "message": "Using \"No archive\" format with the default download location will create a separate Chrome download entry for every image. Consider enabling a custom download folder to avoid download shelf clutter."
+    "message": "Using \"No archive\" with the default download location creates a separate entry in Browser Downloads for every image. Choose a custom folder to keep those images together without adding entries."
   },
   "options_performance": {
     "message": "Performance"
@@ -678,7 +678,7 @@
     "message": "Language"
   },
   "options_uiLanguageDesc": {
-    "message": "Applies to Tako's side panel and settings. Chrome continues to localize the extension name."
+    "message": "Applies to Tako’s side panel and settings. The extension name follows the browser language."
   },
   "options_firefoxUiLanguageDesc": {
     "message": "Applies to Tako's sidebar and settings. Firefox continues to localize the extension name."
@@ -723,7 +723,7 @@
     "message": "Finish folder setup"
   },
   "options_folderSetupInstructions": {
-    "message": "Finish setup before downloading to this folder. This tab will briefly switch pages and return automatically. Choose $CHOICE$ when Chrome offers it. If Chrome only offers Allow, choose it and open the prompt again when Options returns.",
+    "message": "Finish setup before downloading to this folder. This tab will briefly switch pages and return automatically. Choose $CHOICE$ when your browser offers it. If you only see Allow, choose it and open the prompt again when Options returns.",
     "placeholders": {
       "choice": {
         "content": "$1"
@@ -740,7 +740,7 @@
     "message": "Continue setup"
   },
   "options_folderSetupRequestAccess": {
-    "message": "Open Chrome permission prompt"
+    "message": "Open browser permission prompt"
   },
   "options_folderSetupSaveChanges": {
     "message": "Save or discard your other changes before continuing."
@@ -755,10 +755,10 @@
     "message": "Could not verify persistent folder access. Try again."
   },
   "options_folderSetupTemporary": {
-    "message": "Chrome granted temporary access."
+    "message": "The browser granted temporary access."
   },
   "options_folderSetupRestartTip": {
-    "message": "If Chrome keeps offering temporary access, quit Chrome completely and reopen it. Return to Options → Storage & Files and click Open Chrome permission prompt again."
+    "message": "If your browser keeps offering temporary access, quit it completely and reopen it. Return to Options → Storage & Files and click Open browser permission prompt again."
   },
   "options_fsaNoFolderSelectedTitle": {
     "message": "No download folder selected"
@@ -1271,10 +1271,10 @@
     "message": "Debug"
   },
   "options_chromeWebStoreUpdates": {
-    "message": "Chrome Web Store Updates"
+    "message": "Extension Updates"
   },
   "options_webStoreUpdateDesc": {
-    "message": "Manual update check through Chrome's extension update service."
+    "message": "Check for updates through your browser’s extension update service."
   },
   "options_installedVersion": {
     "message": "Installed version $VERSION$",
@@ -1294,10 +1294,10 @@
     "message": "Apply Update"
   },
   "options_openStoreListing": {
-    "message": "Open Store Listing"
+    "message": "Open Chrome Web Store Listing"
   },
   "options_autoUpdateNote": {
-    "message": "Chrome also checks installed extensions automatically every few hours."
+    "message": "Your browser checks installed extensions for updates automatically."
   },
   "updateCheck_unavailable": {
     "message": "Update Check Unavailable"
@@ -1331,13 +1331,13 @@
     "message": "Check Throttled"
   },
   "updateCheck_throttledDesc": {
-    "message": "Chrome limited repeated update checks. Try again later."
+    "message": "The browser limited repeated update checks. Try again later."
   },
   "updateCheck_noUpdate": {
     "message": "No Update Available"
   },
   "updateCheck_noUpdateDesc": {
-    "message": "Chrome did not return an installable update for version $VERSION$. This does not compare unpacked or locally modified builds against the public Web Store listing.",
+    "message": "The browser did not return an installable update for version $VERSION$. Update checks rely on the installed extension’s update service.",
     "placeholders": {
       "version": {
         "content": "$1"
@@ -1479,7 +1479,7 @@
     "message": "Open a manga series page to start downloading."
   },
   "options_chromeWebStoreUpdatesDesc": {
-    "message": "Manual update check through Chrome's extension update service."
+    "message": "Check for updates through your browser’s extension update service."
   },
   "options_updateCheckUnavailable": {
     "message": "Update Check Unavailable"
@@ -1513,13 +1513,13 @@
     "message": "Check Throttled"
   },
   "options_checkThrottledDesc": {
-    "message": "Chrome limited repeated update checks. Try again later."
+    "message": "The browser limited repeated update checks. Try again later."
   },
   "options_noUpdateAvailable": {
     "message": "No Update Available"
   },
   "options_noUpdateAvailableDesc": {
-    "message": "Chrome did not return an installable update for version $VERSION$. This does not compare unpacked or locally modified builds against the public Web Store listing.",
+    "message": "The browser did not return an installable update for version $VERSION$. Update checks rely on the installed extension’s update service.",
     "placeholders": {
       "version": {
         "content": "$1"
@@ -1869,7 +1869,7 @@
     "message": "The site denied access. Check that you can open the series on the site, then retry."
   },
   "sidepanel_seriesHostPermissionRequired": {
-    "message": "Allow Tako to access $HOST$ in Chrome’s extension settings, then retry.",
+    "message": "Allow Tako to access $HOST$ in your browser’s extension settings, then retry.",
     "placeholders": {
       "host": { "content": "$1" }
     }
@@ -1937,7 +1937,7 @@
     "message": "Previously processed"
   },
   "progressStage_sendingToChrome": {
-    "message": "Sending to Chrome"
+    "message": "Sending to Browser Downloads"
   },
   "progressStage_sendingToFirefox": {
     "message": "Sending to Firefox"
@@ -1991,7 +1991,7 @@
     }
   },
   "destination_taskChrome": {
-    "message": "Chrome Downloads"
+    "message": "Browser Downloads"
   },
   "destination_taskFirefox": {
     "message": "Firefox Downloads"
@@ -2000,7 +2000,7 @@
     "message": "Selected folder"
   },
   "downloadError_browserOutputUnconfirmed": {
-    "message": "Chrome file saving could not be confirmed. Retrying may create duplicate files."
+    "message": "The browser’s file save could not be confirmed. Retrying may create duplicate files."
   },
   "downloadError_firefoxOutputUnconfirmed": {
     "message": "Firefox file saving could not be confirmed. Retrying may create duplicate files."
@@ -2027,13 +2027,13 @@
     "message": "Skipped"
   },
   "options_allowChromeFallback": {
-    "message": "Use Chrome Downloads if the folder is unavailable"
+    "message": "Use Browser Downloads if the folder is unavailable"
   },
   "options_allowChromeFallbackHelp": {
     "message": "Applies to new tasks. Switches automatically only before the task first attempts to write to its selected folder."
   },
   "destination_chromeFallback": {
-    "message": "Switched to Chrome Downloads"
+    "message": "Switched to Browser Downloads"
   },
   "sidepanel_tab_queue": {
     "message": "Queue"
@@ -2135,7 +2135,7 @@
     "message": "Cancel this task?"
   },
   "sidepanel_cancelTaskNote": {
-    "message": "Saved files stay. Transfers already in Chrome Downloads continue."
+    "message": "Saved files stay. Transfers already in Browser Downloads continue."
   },
   "sidepanel_firefoxCancelTaskNote": {
     "message": "Saved files stay. Transfers already in Firefox Downloads continue."
@@ -2186,7 +2186,7 @@
     "message": "Selected folder"
   },
   "sidepanel_chromeDownloads": {
-    "message": "Chrome Downloads"
+    "message": "Browser Downloads"
   },
   "sidepanel_justNow": {
     "message": "Just now"

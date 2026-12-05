@@ -187,7 +187,7 @@ test.describe("Options Page", () => {
     expect(overflow.main).toBe("auto")
   })
 
-  test("shows Chrome Web Store update controls in General", async ({
+  test("shows extension update controls in General", async ({
     page,
     extensionId,
   }) => {
@@ -198,7 +198,7 @@ test.describe("Options Page", () => {
 
     await expect(page.locator("#root")).toBeVisible({ timeout: 10000 })
     await expect(
-      page.getByRole("heading", { name: "Chrome Web Store Updates" })
+      page.getByRole("heading", { name: "Extension Updates" })
     ).toBeVisible()
     const installedVersion = await page.evaluate(
       () => chrome.runtime.getManifest().version
@@ -233,7 +233,7 @@ test("keeps the current section visible and settings readable at 320 pixels", as
   await expect(page).toHaveURL(/\?tab=general$/)
 
   const language = page.locator("#ui-language")
-  const help = page.getByText(/Chrome continues to localize/)
+  const help = page.getByText(/The extension name follows the browser language/)
   await expect(language).toBeInViewport({ ratio: 1 })
   await expect(help).toBeInViewport({ ratio: 1 })
   const triggerBox = (await language.boundingBox())!

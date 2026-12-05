@@ -1,7 +1,7 @@
 {
   "name": "tako-manga-downloader",
   "version": "2.4.1",
-  "description": "Manga downloads, right in your browser. Queue chapters from Chrome’s side panel and keep browsing while they download.",
+  "description": "Queue manga chapters in your browser’s side panel or sidebar and save them as CBZ, ZIP, or individual images.",
   "type": "module",
   "engines": {
     "node": "^22.13.0 || ^24.0.0 || >=26.0.0"

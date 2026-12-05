@@ -102,7 +102,7 @@
     "message": "フォルダーの操作を開けませんでした。"
   },
   "sidepanel_checkDownloadsFailed": {
-    "message": "Chrome のダウンロードを開けませんでした。"
+    "message": "ブラウザーのダウンロードを開けませんでした。"
   },
   "sidepanel_openDownloadsFolderFailed": {
     "message": "ダウンロードフォルダーを開けませんでした。"
@@ -281,7 +281,7 @@
     "message": "この Tako タスクをキャンセルしますか？"
   },
   "sidepanel_cancelProgressWarning": {
-    "message": "このタスクの残りの処理を停止します。Chrome がすでに受け付けたダウンロードは続行されます。Chrome のダウンロードで管理してください。"
+    "message": "このタスクの残りの処理を停止します。ブラウザーがすでに受け付けたダウンロードは続行されます。ブラウザーのダウンロード画面で管理できます。"
   },
   "sidepanel_firefoxCancelProgressWarning": {
     "message": "このタスクの残りの処理を停止します。Firefox がすでに受け付けたダウンロードは続行されます。Firefox のダウンロードで管理してください。"
@@ -388,7 +388,7 @@
     "message": "待機中"
   },
   "status_waitingBrowserDownload": {
-    "message": "Chrome のダウンロード完了待ち"
+    "message": "ブラウザーのダウンロード完了待ち"
   },
   "status_waitingProviderPolicy": {
     "message": "サイトアクセスの準備待ち"
@@ -442,7 +442,7 @@
     "message": "ディスクの空き容量が不足しています。"
   },
   "downloadError_browserDownloadInterrupted": {
-    "message": "Chrome で出力ファイルを保存できませんでした。"
+    "message": "ブラウザーで出力ファイルを保存できませんでした。"
   },
   "downloadError_firefoxDownloadInterrupted": {
     "message": "Firefox で出力ファイルを保存できませんでした。"
@@ -534,7 +534,7 @@
     "message": "名前を付けて保存ダイアログを抑制"
   },
   "options_suppressSaveAsDesc": {
-    "message": "Chrome のファイル選択ダイアログを開かず、設定済みのダウンロードパスに保存"
+    "message": "ファイル選択ダイアログを開かず、ブラウザーで設定したダウンロード先に保存"
   },
   "options_fileNaming": {
     "message": "ファイル名の設定"
@@ -602,7 +602,7 @@
     "message": "アーカイブなし + デフォルトダウンロードはダウンロードバーが煩雑になります"
   },
   "options_noArchiveWarningDesc": {
-    "message": "「アーカイブなし」形式をデフォルトのダウンロード先で使用すると、画像ごとに個別の Chrome ダウンロードエントリが作成されます。ダウンロードバーの雑雑さを避けるため、カスタムダウンロードフォルダの有効化を検討してください。"
+    "message": "デフォルトのダウンロード先で「アーカイブなし」を選ぶと、画像ごとにブラウザーのダウンロード履歴に項目が追加されます。カスタムフォルダーを選ぶと、履歴に項目を追加せずに画像をまとめて保存できます。"
   },
   "options_performance": {
     "message": "パフォーマンス"
@@ -678,7 +678,7 @@
     "message": "言語"
   },
   "options_uiLanguageDesc": {
-    "message": "Takoのサイドパネルと設定に適用されます。拡張機能名の言語はChromeの設定に従います。"
+    "message": "Tako のサイドパネルと設定に適用されます。拡張機能名はブラウザーの言語設定に従います。"
   },
   "options_firefoxUiLanguageDesc": {
     "message": "Takoのサイドバーと設定に適用されます。拡張機能名の言語はFirefoxの設定に従います。"
@@ -723,7 +723,7 @@
     "message": "フォルダーの設定を完了"
   },
   "options_folderSetupInstructions": {
-    "message": "このフォルダへのダウンロードを始める前に設定を完了してください。このタブは一時的に別のページに切り替わり、自動で戻ります。Chrome に $CHOICE$ が表示されたら選んでください。「許可」しか表示されない場合は、許可してからオプションに戻り、確認をもう一度開いてください。",
+    "message": "このフォルダーへのダウンロードを始める前に設定を完了してください。このタブは一時的に別のページに切り替わり、自動で戻ります。ブラウザーに $CHOICE$ が表示されたら選んでください。「許可」だけが表示された場合は選択し、オプションに戻ってから権限確認をもう一度開いてください。",
     "placeholders": {
       "choice": {
         "content": "$1"
@@ -740,7 +740,7 @@
     "message": "設定を続ける"
   },
   "options_folderSetupRequestAccess": {
-    "message": "Chrome の権限確認を開く"
+    "message": "ブラウザーの権限確認を開く"
   },
   "options_folderSetupSaveChanges": {
     "message": "続行するには、他の変更を保存するか破棄してください。"
@@ -755,10 +755,10 @@
     "message": "フォルダーへの継続的なアクセスを確認できませんでした。もう一度お試しください。"
   },
   "options_folderSetupTemporary": {
-    "message": "Chrome で一時的なアクセスが許可されました。"
+    "message": "ブラウザーで一時的なアクセスが許可されました。"
   },
   "options_folderSetupRestartTip": {
-    "message": "Chrome で一時的なアクセスしか許可されない場合は、Chrome を完全に終了してから開き直してください。オプションの「ストレージとファイル」に戻り、「Chrome の権限確認を開く」をもう一度クリックしてください。"
+    "message": "一時的なアクセスだけが許可される場合は、ブラウザーを完全に終了してから開き直してください。オプションの「ストレージとファイル」に戻り、「ブラウザーの権限確認を開く」をもう一度クリックしてください。"
   },
   "options_fsaNoFolderSelectedTitle": {
     "message": "ダウンロードフォルダーが選択されていません"
@@ -1271,10 +1271,10 @@
     "message": "デバッグ"
   },
   "options_chromeWebStoreUpdates": {
-    "message": "Chrome ウェブストア更新"
+    "message": "拡張機能の更新"
   },
   "options_webStoreUpdateDesc": {
-    "message": "Chrome の拡張機能更新サービスで手動更新チェック。"
+    "message": "ブラウザーの拡張機能更新サービスで更新を確認します。"
   },
   "options_installedVersion": {
     "message": "インストール済みバージョン $VERSION$",
@@ -1294,10 +1294,10 @@
     "message": "更新を適用"
   },
   "options_openStoreListing": {
-    "message": "ストアページを開く"
+    "message": "Chrome ウェブストアの掲載ページを開く"
   },
   "options_autoUpdateNote": {
-    "message": "Chrome は数時間ごとにインストール済み拡張機能の更新を自動確認します。"
+    "message": "ブラウザーはインストール済みの拡張機能の更新を自動で確認します。"
   },
   "updateCheck_unavailable": {
     "message": "更新確認不可"
@@ -1331,13 +1331,13 @@
     "message": "確認が制限されました"
   },
   "updateCheck_throttledDesc": {
-    "message": "Chrome が繰り返しの更新確認を制限しました。後でもう一度お試しください。"
+    "message": "ブラウザーが頻繁な更新確認を制限しました。後でもう一度お試しください。"
   },
   "updateCheck_noUpdate": {
     "message": "利用可能な更新なし"
   },
   "updateCheck_noUpdateDesc": {
-    "message": "Chrome はバージョン $VERSION$ のインストール可能な更新を返しませんでした。これは未パッケージまたはローカル変更ビルドと公開ウェブストアのリストを比較するものではありません。",
+    "message": "ブラウザーからバージョン $VERSION$ のインストール可能な更新は見つかりませんでした。更新の確認には、インストール済み拡張機能の更新サービスが使われます。",
     "placeholders": {
       "version": {
         "content": "$1"
@@ -1479,7 +1479,7 @@
     "message": "漫画シリーズのページを開いてダウンロードを開始してください。"
   },
   "options_chromeWebStoreUpdatesDesc": {
-    "message": "Chromeの拡張機能更新サービスを通じて手動で更新確認を行います。"
+    "message": "ブラウザーの拡張機能更新サービスで更新を確認します。"
   },
   "options_updateCheckUnavailable": {
     "message": "更新確認が利用不可"
@@ -1513,13 +1513,13 @@
     "message": "確認が制限されました"
   },
   "options_checkThrottledDesc": {
-    "message": "Chromeが頻繁な更新確認を制限しました。後でもう一度お試しください。"
+    "message": "ブラウザーが頻繁な更新確認を制限しました。後でもう一度お試しください。"
   },
   "options_noUpdateAvailable": {
     "message": "利用可能な更新はありません"
   },
   "options_noUpdateAvailableDesc": {
-    "message": "Chromeはバージョン $VERSION$ のインストール可能な更新を返しませんでした。これは展開済みまたはローカルで変更されたビルドと公開Web Storeリストを比較するものではありません。",
+    "message": "ブラウザーからバージョン $VERSION$ のインストール可能な更新は見つかりませんでした。更新の確認には、インストール済み拡張機能の更新サービスが使われます。",
     "placeholders": {
       "version": {
         "content": "$1"
@@ -1866,7 +1866,7 @@
     "message": "サイトへのアクセスが拒否されました。サイトでシリーズを開けることを確認してから、再試行してください。"
   },
   "sidepanel_seriesHostPermissionRequired": {
-    "message": "Chrome の拡張機能設定で Tako に $HOST$ へのアクセスを許可してから、再試行してください。",
+    "message": "ブラウザーの拡張機能設定で Tako に $HOST$ へのアクセスを許可してから、再試行してください。",
     "placeholders": {
       "host": { "content": "$1" }
     }
@@ -1934,7 +1934,7 @@
     "message": "以前に処理済み"
   },
   "progressStage_sendingToChrome": {
-    "message": "Chrome に送信中"
+    "message": "ブラウザーのダウンロードに送信中"
   },
   "progressStage_sendingToFirefox": {
     "message": "Firefox に送信中"
@@ -1979,7 +1979,7 @@
     }
   },
   "destination_taskChrome": {
-    "message": "Chrome のダウンロード"
+    "message": "ブラウザーのダウンロード"
   },
   "destination_taskFirefox": {
     "message": "Firefox のダウンロード"
@@ -1988,7 +1988,7 @@
     "message": "選択したフォルダー"
   },
   "downloadError_browserOutputUnconfirmed": {
-    "message": "Chrome でのファイル保存を確認できませんでした。再試行するとファイルが重複する可能性があります。"
+    "message": "ブラウザーでのファイル保存を確認できませんでした。再試行するとファイルが重複する可能性があります。"
   },
   "downloadError_firefoxOutputUnconfirmed": {
     "message": "Firefox でのファイル保存を確認できませんでした。再試行するとファイルが重複する可能性があります。"
@@ -2015,13 +2015,13 @@
     "message": "スキップ済み"
   },
   "options_allowChromeFallback": {
-    "message": "フォルダーが使用できない場合は Chrome ダウンロードを使う"
+    "message": "フォルダーが使用できない場合はブラウザーのダウンロードを使う"
   },
   "options_allowChromeFallbackHelp": {
     "message": "新しいタスクに適用されます。選択したフォルダーへの最初の書き込みを試みる前に限り、自動で切り替わります。"
   },
   "destination_chromeFallback": {
-    "message": "Chrome ダウンロードに切り替え済み"
+    "message": "ブラウザーのダウンロードに切り替え済み"
   },
   "sidepanel_tab_queue": {
     "message": "キュー"
@@ -2123,7 +2123,7 @@
     "message": "このタスクをキャンセルしますか？"
   },
   "sidepanel_cancelTaskNote": {
-    "message": "保存済みファイルは残ります。Chrome に渡した転送は続行します。"
+    "message": "保存済みファイルは残ります。ブラウザーに渡したダウンロードは続行します。"
   },
   "sidepanel_firefoxCancelTaskNote": {
     "message": "保存済みファイルは残ります。Firefox に渡した転送は続行します。"
@@ -2174,7 +2174,7 @@
     "message": "選択したフォルダー"
   },
   "sidepanel_chromeDownloads": {
-    "message": "Chrome のダウンロード"
+    "message": "ブラウザーのダウンロード"
   },
   "sidepanel_justNow": {
     "message": "たった今"

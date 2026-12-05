@@ -71,7 +71,7 @@ describe("ActiveTaskProgress", () => {
   })
 
   it.each([
-    ["downloads-api", "Sending to Chrome"],
+    ["downloads-api", "Sending to Browser Downloads"],
     ["fsa", "Saving to folder"],
     [undefined, "Saving output"],
   ] as const)(

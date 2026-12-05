@@ -55,7 +55,7 @@ test("offers an interrupted handoff retry with a duplicate warning and fresh acc
   ])
   await page.goto(`chrome-extension://${extensionId}/options.html?tab=activity`)
   const warning =
-    "Chrome file saving could not be confirmed. Retrying may create duplicate files."
+    "The browser’s file save could not be confirmed. Retrying may create duplicate files."
   await expect(page.getByText(warning, { exact: false })).toBeVisible()
   await expect(
     page.getByText("Tako could not create the archive.", { exact: false })
