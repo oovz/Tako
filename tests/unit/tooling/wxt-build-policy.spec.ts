@@ -92,6 +92,7 @@ describe("WXT configuration consumers", () => {
         test.redirects
       )
       expect(resolved.build.modulePreload).toBe(false)
+      expect(manifest.permissions).not.toContain("cookies")
       const required = [...siteIntegrationWxtPermissions.requiredOrigins]
       const optional = [...siteIntegrationWxtPermissions.optionalOrigins]
       expect(manifest.host_permissions).toEqual(
