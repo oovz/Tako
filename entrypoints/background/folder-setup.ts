@@ -14,7 +14,12 @@ import type { QueueRepository } from "@/src/storage/queue-repository"
 import type { SettingsRepository } from "@/src/storage/settings-repository"
 import { runDestinationAccessExclusive } from "./destination-access"
 
-const neutralPage = "chrome://new-tab-page/"
+// Edge rewrites this browser-internal page to its own scheme.
+const neutralPage = "chrome://about/"
+
+function isNeutralPage(url: string | undefined): boolean {
+  return url === neutralPage || url === "edge://about/"
+}
 
 type SetupResult = RuntimeMessageResponse<"VERIFY_FOLDER_SETUP">
 type UnavailableReason = "other_tabs" | "downloads_active" | "unavailable"
@@ -37,8 +42,8 @@ function optionsPage(url: string | undefined): boolean {
 
 function isNeutralTab(tab: chrome.tabs.Tab): boolean {
   return (
-    tab.url === neutralPage &&
-    (tab.pendingUrl === undefined || tab.pendingUrl === neutralPage)
+    isNeutralPage(tab.url) &&
+    (tab.pendingUrl === undefined || isNeutralPage(tab.pendingUrl))
   )
 }
 
@@ -55,7 +60,7 @@ async function waitForNeutralPage(tabId: number): Promise<boolean> {
   for (let attempt = 0; attempt < 25; attempt++) {
     const tab = await chrome.tabs.get(tabId)
     if (isNeutralTab(tab)) return true
-    if (!optionsPage(tab.url) && tab.pendingUrl !== neutralPage) return false
+    if (!optionsPage(tab.url) && !isNeutralPage(tab.pendingUrl)) return false
     await pause(80)
   }
   return false
@@ -67,7 +72,7 @@ async function returnToStorage(
   outcome: FolderSetupOutcome | undefined
 ): Promise<void> {
   const tab = await chrome.tabs.get(tabId)
-  if (!isNeutralTab(tab) && tab.pendingUrl !== neutralPage) return
+  if (!isNeutralTab(tab) && !isNeutralPage(tab.pendingUrl)) return
   const query = new URLSearchParams({ tab: "storage" })
   if (outcome) query.set("folder-setup", outcome)
   if (outcome === "ready") query.set("folder-setup-handle", handleId)
@@ -84,7 +89,7 @@ async function verifyFromNeutralPage(
   }: RuntimeMessageRequest<"VERIFY_FOLDER_SETUP">["payload"]
 ): Promise<FolderSetupOutcome | undefined> {
   if (!(await waitForNeutralPage(tabId))) return "unavailable"
-  // Chrome clears temporary grants asynchronously after the last page leaves.
+  // The browser clears temporary grants asynchronously after the last page leaves.
   // Give that browser-side cleanup time to run before querying the saved handle.
   await pause(500)
   if (!isNeutralTab(await chrome.tabs.get(tabId))) return "unavailable"
@@ -97,9 +102,8 @@ async function verifyFromNeutralPage(
     await completeFolderSetup(handleId)
     return "ready"
   }
-  // After a fresh install or reinstall, Chrome may offer temporary access
-  // even after all extension pages close. Restarting Chrome can restore the
-  // persistent choice. Keep setup pending while write access returns to prompt.
+  // After reinstalling, the browser may continue offering temporary access.
+  // Leave setup pending until write access stays granted.
   if (permission === "prompt") return afterApproval ? "temporary" : undefined
   return "unavailable"
 }

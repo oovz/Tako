@@ -18,23 +18,30 @@ vi.mock("@/src/storage/fs-access", () => ({
 
 const origin = "chrome-extension://tako/"
 const originUrl = `${origin}options.html?tab=storage`
-const neutralUrl = "chrome://new-tab-page/"
+const neutralUrl = "chrome://about/"
 const folderId = "saved-handle"
 
-function setup() {
+function setup(browser: "chrome" | "edge" = "chrome") {
   vi.useFakeTimers()
   vi.mocked(readFolderSetupRequired).mockResolvedValue(true)
   vi.mocked(loadDownloadRootHandle).mockResolvedValue({
     name: "Downloads",
   } as FileSystemDirectoryHandle)
-  let tabUrl = originUrl
+  let tab = { url: originUrl, pendingUrl: undefined as string | undefined }
   const update = vi.fn(async (_tabId: number, next: { url: string }) => {
-    tabUrl = next.url
+    const url =
+      browser === "edge"
+        ? next.url.replace(/^chrome:\/\//, "edge://")
+        : next.url
+    tab = { ...tab, pendingUrl: url }
+    setTimeout(() => {
+      tab = { url, pendingUrl: undefined }
+    }, 40)
   })
-  const query = vi.fn(async () => [{ id: 5, url: tabUrl }])
+  const query = vi.fn(async () => [{ id: 5, ...tab }])
   vi.stubGlobal("chrome", {
     runtime: { getURL: (path: string) => origin + path },
-    tabs: { update, query, get: async () => ({ url: tabUrl }) },
+    tabs: { update, query, get: async () => tab },
   })
   const deps = {
     queueRepository: {
@@ -64,7 +71,7 @@ afterEach(() => {
 })
 
 describe("persistent folder setup", () => {
-  it("keeps the folder pending when Chrome asks for access after the first visit", async () => {
+  it("keeps the folder pending when the browser asks for access after the first visit", async () => {
     const { deps, sender, update } = setup()
     vi.mocked(queryFsaPermission).mockResolvedValue("prompt")
     const result = verifyFolderSetup(deps, { handleId: folderId }, sender)
@@ -96,6 +103,18 @@ describe("persistent folder setup", () => {
     })
   })
 
+  it("finishes setup after Edge rewrites the browser-internal neutral URL", async () => {
+    const { deps, sender, update } = setup("edge")
+    vi.mocked(queryFsaPermission).mockResolvedValue("granted")
+    const result = verifyFolderSetup(deps, { handleId: folderId }, sender)
+    await vi.runAllTimersAsync()
+    await expect(result).resolves.toEqual({ success: true })
+    expect(completeFolderSetup).toHaveBeenCalledWith(folderId)
+    expect(update).toHaveBeenLastCalledWith(5, {
+      url: `${originUrl}&folder-setup=ready&folder-setup-handle=${folderId}`,
+    })
+  })
+
   it("invites another approval when the user selected a temporary grant", async () => {
     const { deps, sender, update } = setup()
     vi.mocked(queryFsaPermission).mockResolvedValue("prompt")
@@ -114,7 +133,7 @@ describe("persistent folder setup", () => {
 
   it("does not end the visit while another Tako tab is open", async () => {
     const { deps, sender, update, query } = setup()
-    query.mockResolvedValue([{ id: 6, url: originUrl }])
+    query.mockResolvedValue([{ id: 6, url: originUrl, pendingUrl: undefined }])
     await expect(
       verifyFolderSetup(deps, { handleId: folderId }, sender)
     ).resolves.toEqual({ success: false, reason: "other_tabs" })
