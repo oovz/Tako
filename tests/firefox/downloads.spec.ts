@@ -3,7 +3,7 @@ import { setTimeout as delay } from "node:timers/promises"
 import { unzipSync } from "fflate"
 import { MOCK_PLAIN_WEBP_BUFFER } from "../e2e/fixtures/mock-data/site-integrations/mangamillion/image-fixtures"
 import { expect, test } from "./extension"
-import { mangaMillionSeries } from "./mangamillion-fixture"
+import { mangaMillionSeries } from "../shared/mangamillion-fixture"
 
 async function inspectChapterArchive(path: string) {
   const archive = unzipSync(await readFile(path))

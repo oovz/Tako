@@ -5,7 +5,7 @@ import packageJson from "../../package.json" with { type: "json" }
 import {
   mangaMillionSeries,
   startMangaMillionFixture,
-} from "./mangamillion-fixture"
+} from "../shared/mangamillion-fixture"
 import { startFirefox } from "./webdriver"
 
 type Firefox = Awaited<ReturnType<typeof startFirefox>>

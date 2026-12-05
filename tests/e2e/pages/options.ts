@@ -168,16 +168,8 @@ export class OptionsPageObject {
 
   async saveSettings(): Promise<void> {
     const saveButton = this.page.getByRole("button", { name: "Save Changes" })
-    if (await saveButton.isVisible().catch(() => false)) {
-      await saveButton.click()
-      await this.waitForSaveSuccess()
-    }
-  }
-
-  async waitForSaveSuccess(): Promise<void> {
-    await expect(
-      this.page.getByRole("button", { name: "Save Changes" })
-    ).toBeHidden({ timeout: 5000 })
+    await saveButton.click()
+    await expect(saveButton).toBeHidden()
   }
 
   async setDirectoryTemplate(pathTemplate: string): Promise<void> {

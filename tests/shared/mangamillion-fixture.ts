@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process"
-import { X509Certificate } from "node:crypto"
+import { createHash, X509Certificate } from "node:crypto"
 import { readFile, writeFile } from "node:fs/promises"
 import { createServer } from "node:http"
 import { connect } from "node:net"
@@ -50,7 +50,7 @@ export async function startMangaMillionFixture(directory: string) {
     "-days",
     "1",
     "-subj",
-    "/CN=Tako Firefox fixture CA",
+    "/CN=Tako browser fixture CA",
     "-addext",
     "basicConstraints=critical,CA:TRUE",
     "-addext",
@@ -66,7 +66,7 @@ export async function startMangaMillionFixture(directory: string) {
     "rsa:2048",
     "-nodes",
     "-subj",
-    "/CN=Tako Firefox fixture",
+    "/CN=Tako browser fixture",
     "-keyout",
     keyPath,
     "-out",
@@ -138,12 +138,21 @@ export async function startMangaMillionFixture(directory: string) {
     proxy.listen(0, "127.0.0.1", () => {
       const address = proxy.address()
       if (address && typeof address !== "string") resolve(address.port)
-      else reject(new Error("Unable to determine the Firefox proxy port"))
+      else
+        reject(new Error("Unable to determine the browser fixture proxy port"))
     })
   })
   return {
     port,
     certificate: new X509Certificate(rootCert).raw.toString("base64"),
+    certificateSpki: createHash("sha256")
+      .update(
+        new X509Certificate(cert).publicKey.export({
+          type: "spki",
+          format: "der",
+        })
+      )
+      .digest("base64"),
     get pageRequests() {
       return pageRequests
     },

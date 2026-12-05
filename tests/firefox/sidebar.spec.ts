@@ -1,7 +1,7 @@
 import { readdir } from "node:fs/promises"
 import type { RuntimeMessageRequest } from "../../src/runtime/runtime-message-contracts"
 import { expect, test } from "./extension"
-import { mangaMillionSeries } from "./mangamillion-fixture"
+import { mangaMillionSeries } from "../shared/mangamillion-fixture"
 
 test("opens the active series from the toolbar and blocks named container tabs", async ({
   extension,
