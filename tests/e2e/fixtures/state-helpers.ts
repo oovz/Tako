@@ -125,18 +125,15 @@ export async function openSidepanelViaChromeApi(
   context: BrowserContext,
   extensionId: string,
   tabId: number
-): Promise<{ supported: boolean; error: string | null }> {
+): Promise<void> {
   const controller = await context.newPage()
   try {
     await controller.goto(`chrome-extension://${extensionId}/options.html`, {
       waitUntil: "domcontentloaded",
     })
-    const supported = await controller.evaluate(
-      () => typeof chrome.sidePanel?.open === "function"
-    )
-    if (!supported) return { supported: false, error: null }
-
     await controller.evaluate((targetTabId: number) => {
+      if (typeof chrome.sidePanel?.open !== "function")
+        throw new Error("The browser does not expose chrome.sidePanel.open")
       const button = document.createElement("button")
       button.id = "playwright-open-side-panel"
       button.textContent = "Open side panel"
@@ -161,10 +158,7 @@ export async function openSidepanelViaChromeApi(
     const result = await controller.evaluate(
       () => document.body.dataset.sidePanelResult ?? "Unknown result"
     )
-    return {
-      supported: true,
-      error: result === "opened" ? null : result,
-    }
+    expect(result).toBe("opened")
   } finally {
     await controller.close()
   }

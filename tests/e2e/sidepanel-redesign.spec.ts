@@ -1,5 +1,4 @@
 import { test, expect } from "./fixtures/extension"
-import { mkdir } from "node:fs/promises"
 import {
   openSidepanelHarness,
   reloadSidepanelHarness,
@@ -24,14 +23,12 @@ const author =
   "Aya Mori and Haruka Kazehaya-Matsumoto, with illustrations by the Observatory Studio"
 const chapterTitle =
   "A Storm in Blue and the Letter the Lighthouse Keeper Never Sent"
-const output = ".scratch/sidepanel-redesign-2026-11-08/screenshots"
 
-test("approved panel: durable queue controls, conditional Manga, selection review, and Recent at supported widths", async ({
+test("manages queued tasks, chapter selection, and history at supported panel widths", async ({
   context,
   extensionId,
   page,
 }) => {
-  await mkdir(output, { recursive: true })
   await page.goto(buildExampleUrl("/"), { waitUntil: "domcontentloaded" })
   const now = Date.now()
   const active = makeTask({
@@ -79,11 +76,9 @@ test("approved panel: durable queue controls, conditional Manga, selection revie
   await activeRow.locator(".queue-task-toggle").click()
   await expect(activeRow.locator(".task-details")).toContainText(chapterTitle)
   await activeRow.locator(".task-ring").click()
-  await sp.screenshot({ path: output + "/cancel-before-focus.png" })
   await expect(
     activeRow.getByRole("button", { name: "Keep downloading" })
   ).toBeFocused()
-  await sp.screenshot({ path: output + "/cancel-360.png" })
   await activeRow.getByRole("button", { name: "Keep downloading" }).click()
   await expect(activeRow.locator(".task-ring")).toBeFocused()
   await activeRow.locator(".queue-task-toggle").click()
@@ -162,7 +157,6 @@ test("approved panel: durable queue controls, conditional Manga, selection revie
         )
       )
       .toBe(0)
-    await sp.screenshot({ path: output + "/queue-" + width + ".png" })
   }
   const mangaUrl = buildMangadexUrl(
     "/title/" + MANGADEX_ORDER_TEST_SERIES_ID + "/review"
@@ -222,7 +216,6 @@ test("approved panel: durable queue controls, conditional Manga, selection revie
         )
       )
       .toBe(0)
-    await sp.screenshot({ path: output + "/manga-" + width + ".png" })
     if (width === 200) {
       await sp.getByRole("button", { name: "More details" }).click()
       await expect(sp.getByText(author, { exact: true })).toBeVisible()
@@ -281,7 +274,6 @@ test("approved panel: durable queue controls, conditional Manga, selection revie
     element.scrollTop = 0
   })
   await expect(chapter).toBeChecked()
-  await sp.screenshot({ path: output + "/selection-review-360.png" })
   await sheet.getByRole("button", { name: "Close review", exact: true }).click()
   await expect(
     sp.getByRole("button", { name: "Review selection" })
@@ -331,7 +323,6 @@ test("approved panel: durable queue controls, conditional Manga, selection revie
       )
     )
     .toBe(0)
-  await sp.screenshot({ path: output + "/recent-360.png" })
   const optionsOpened = context.waitForEvent("page")
   await sp.getByRole("button", { name: "View history in Options" }).click()
   const options = await optionsOpened

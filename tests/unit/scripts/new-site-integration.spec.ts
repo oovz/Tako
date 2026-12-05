@@ -1,44 +1,63 @@
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, beforeEach, describe, expect, it } from "vitest"
 import fs from "node:fs"
 import path from "node:path"
 import process from "node:process"
 import os from "node:os"
-import { execSync, execFileSync, spawnSync } from "node:child_process"
+import { execFileSync, spawnSync } from "node:child_process"
+import { ESLint } from "eslint"
 import { fromJSONSchema } from "zod"
 
 const root = process.cwd()
 const integrationsDir = path.join(root, "src/site-integrations")
 const schemaPath = path.join(integrationsDir, "definition.schema.json")
 const testIntegrationId = "scaffold-test-site"
-const testIntegrationDir = path.join(
-  root,
-  "tests/unit/scripts/scaffold-test-site"
-)
-const testFixturesDir = path.join(
-  root,
-  "tests/unit/scripts/scaffold-test-fixtures"
-)
-function cleanupTestIntegration() {
-  fs.rmSync(testFixturesDir, { recursive: true, force: true })
-  if (fs.existsSync(testIntegrationDir)) {
-    fs.rmSync(testIntegrationDir, { recursive: true, force: true })
-  }
+const scaffold = path.join(root, "scripts/new-site-integration.mjs")
+let workspace: string
+let testIntegrationDir: string
+let testFixturesDir: string
+
+beforeEach(() => {
+  workspace = fs.realpathSync(
+    fs.mkdtempSync(path.join(os.tmpdir(), "tako-scaffold-"))
+  )
+  testIntegrationDir = path.join(
+    workspace,
+    "src/site-integrations/scaffold-test-output"
+  )
+  testFixturesDir = path.join(workspace, "fixtures")
+})
+
+afterEach(() => fs.rmSync(workspace, { recursive: true, force: true }))
+
+function runScaffold(args: string[]) {
+  return execFileSync(process.execPath, [scaffold, ...args], {
+    encoding: "utf8",
+    cwd: workspace,
+    stdio: "pipe",
+  })
+}
+
+function scaffoldTestIntegration(...args: string[]) {
+  return runScaffold([
+    testIntegrationId,
+    "--out-dir",
+    testIntegrationDir,
+    "--fixtures-dir",
+    testFixturesDir,
+    ...args,
+  ])
 }
 
 describe("new-site-integration script", () => {
-  afterEach(() => {
-    cleanupTestIntegration()
-  })
-
   it(
     "scaffolds a valid site integration that passes schema and lint checks in isolation",
     { timeout: 60_000 },
-    () => {
-      cleanupTestIntegration()
-
-      const output = execSync(
-        `node scripts/new-site-integration.mjs ${testIntegrationId} --name "Scaffold Test Site" --contributor "Tester" --out-dir "${testIntegrationDir}" --fixtures-dir "${testFixturesDir}"`,
-        { encoding: "utf8", cwd: root }
+    async () => {
+      const output = scaffoldTestIntegration(
+        "--name",
+        "Scaffold Test Site",
+        "--contributor",
+        "Tester"
       )
 
       expect(output).toContain("Successfully created site integration scaffold")
@@ -91,16 +110,29 @@ describe("new-site-integration script", () => {
         data: {},
       })
 
-      // The generated TypeScript stubs must lint cleanly
-      expect(() => {
-        execSync(
-          `pnpm exec eslint tests/unit/scripts/scaffold-test-site --config eslint.config.mjs --max-warnings=0`,
-          {
-            encoding: "utf8",
-            cwd: root,
-          }
-        )
-      }).not.toThrow()
+      const lintProject = path.join(workspace, "tsconfig.json")
+      fs.writeFileSync(
+        lintProject,
+        JSON.stringify({
+          extends: path.join(root, "tsconfig.json"),
+          include: ["src/**/*.ts"],
+        })
+      )
+      const eslint = new ESLint({
+        cwd: workspace,
+        overrideConfigFile: path.join(root, "eslint.config.mjs"),
+        overrideConfig: {
+          languageOptions: {
+            parserOptions: {
+              project: [lintProject],
+              tsconfigRootDir: workspace,
+            },
+          },
+        },
+      })
+      const results = await eslint.lintFiles("src/**/*.ts")
+      expect(results).toHaveLength(3)
+      expect(results.flatMap(({ messages }) => messages)).toEqual([])
     }
   )
 
@@ -154,19 +186,15 @@ describe("new-site-integration script", () => {
   })
 
   it("rejects invalid site integration IDs", () => {
-    expect(() => {
-      execSync("node scripts/new-site-integration.mjs Invalid_ID", {
-        encoding: "utf8",
-        cwd: root,
-        stdio: "pipe",
-      })
-    }).toThrow()
+    expect(() => runScaffold(["Invalid_ID"])).toThrow()
   })
 
   it("keeps native and English site names in the generated definition", () => {
-    execSync(
-      `node scripts/new-site-integration.mjs ${testIntegrationId} --name "漫画サイト" --english-name "Example Manga" --out-dir "${testIntegrationDir}" --fixtures-dir "${testFixturesDir}"`,
-      { encoding: "utf8", cwd: root, stdio: "pipe" }
+    scaffoldTestIntegration(
+      "--name",
+      "漫画サイト",
+      "--english-name",
+      "Example Manga"
     )
 
     const definition = JSON.parse(
@@ -185,36 +213,15 @@ describe("new-site-integration script", () => {
   })
 
   it("rejects duplicate site integration creation", () => {
-    cleanupTestIntegration()
-    execSync(
-      `node scripts/new-site-integration.mjs ${testIntegrationId} --out-dir "${testIntegrationDir}" --fixtures-dir "${testFixturesDir}"`,
-      {
-        encoding: "utf8",
-        cwd: root,
-      }
-    )
-    expect(() => {
-      execSync(
-        `node scripts/new-site-integration.mjs ${testIntegrationId} --out-dir "${testIntegrationDir}" --fixtures-dir "${testFixturesDir}"`,
-        {
-          encoding: "utf8",
-          cwd: root,
-          stdio: "pipe",
-        }
-      )
-    }).toThrow()
+    scaffoldTestIntegration()
+    expect(() => scaffoldTestIntegration()).toThrow()
   })
 
   it("keeps the source directory absent when the fixture destination already exists", () => {
     fs.mkdirSync(testFixturesDir, { recursive: true })
     fs.writeFileSync(path.join(testFixturesDir, "existing.json"), "retained")
 
-    expect(() => {
-      execSync(
-        `node scripts/new-site-integration.mjs ${testIntegrationId} --out-dir "${testIntegrationDir}" --fixtures-dir "${testFixturesDir}"`,
-        { encoding: "utf8", cwd: root, stdio: "pipe" }
-      )
-    }).toThrow()
+    expect(() => scaffoldTestIntegration()).toThrow()
 
     expect(fs.existsSync(testIntegrationDir)).toBe(false)
     expect(
@@ -369,28 +376,10 @@ describe("new-site-integration script", () => {
   }
 
   it("rejects unknown options", () => {
-    expect(() => {
-      execSync(
-        `node scripts/new-site-integration.mjs ${testIntegrationId} --unknown-option`,
-        {
-          encoding: "utf8",
-          cwd: root,
-          stdio: "pipe",
-        }
-      )
-    }).toThrow()
+    expect(() => runScaffold([testIntegrationId, "--unknown-option"])).toThrow()
   })
 
   it("rejects missing option values", () => {
-    expect(() => {
-      execSync(
-        `node scripts/new-site-integration.mjs ${testIntegrationId} --name`,
-        {
-          encoding: "utf8",
-          cwd: root,
-          stdio: "pipe",
-        }
-      )
-    }).toThrow()
+    expect(() => runScaffold([testIntegrationId, "--name"])).toThrow()
   })
 })
