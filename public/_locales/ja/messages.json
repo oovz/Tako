@@ -111,7 +111,7 @@
     "message": "ダウンロードが完了する前に停止しました。"
   },
   "sidepanel_taskDetailsLoadFailed": {
-    "message": "話の結果を読み込めませんでした。"
+    "message": "チャプター結果の読み込みに失敗しました。"
   },
   "sidepanel_settingsNeedAttention": {
     "message": "設定の確認が必要です"
@@ -126,10 +126,10 @@
     "message": "シリーズが検出されません"
   },
   "sidepanel_openSupportedPage": {
-    "message": "対応している漫画シリーズページを開いて始めてください。"
+    "message": "対応している漫画の作品ページを開くと始められます。"
   },
   "sidepanel_pageNotRecognized": {
-    "message": "このページは漫画シリーズとして認識されません"
+    "message": "このページは漫画作品として認識されませんでした"
   },
   "sidepanel_selectChapters": {
     "message": "章を選択"
@@ -169,7 +169,7 @@
     }
   },
   "sidepanel_volumeToggleAria": {
-    "message": "巻 $TITLE$ を切り替え",
+    "message": "$TITLE$ を開閉",
     "placeholders": {
       "title": {
         "content": "$1"
@@ -177,7 +177,7 @@
     }
   },
   "sidepanel_volumeSelectAllAria": {
-    "message": "巻 $TITLE$ の $COUNT$ 章をすべて選択",
+    "message": "$TITLE$ の全 $COUNT$ 話を選択",
     "placeholders": {
       "title": {
         "content": "$1"
@@ -242,7 +242,7 @@
     "message": "すべて表示"
   },
   "sidepanel_emptyQueue": {
-    "message": "ダウンロードなし。対応しているシリーズタブからダウンロードを開始するとここに表示されます。"
+    "message": "ダウンロードはまだありません。対応している漫画ページからダウンロードを始めるとここに表示されます。"
   },
   "sidepanel_cancelDownload": {
     "message": "ダウンロードをキャンセル"
@@ -287,13 +287,10 @@
     "message": "このタスクの残りの処理を停止します。Firefox がすでに受け付けたダウンロードは続行されます。Firefox のダウンロードで管理してください。"
   },
   "sidepanel_chapterDownloading": {
-    "message": "$COUNT$ $UNIT$ ダウンロード中",
+    "message": "$COUNT$ 話をダウンロード中",
     "placeholders": {
       "count": {
         "content": "$1"
-      },
-      "unit": {
-        "content": "$2"
       }
     }
   },
@@ -343,7 +340,7 @@
     "message": "出力を保存中"
   },
   "sidepanel_tabNotSupported": {
-    "message": "このタブは対応していません（ブラウザ/拡張機能の内部ページやポリシーでブロックされたページなど）。"
+    "message": "このタブは対応していません（ブラウザーや拡張機能の内部ページ、またはポリシーで制限されたページなど）。"
   },
   "sidepanel_noMangaFound": {
     "message": "このページに漫画は見つかりませんでした。"
@@ -534,7 +531,7 @@
     "message": "名前を付けて保存ダイアログを抑制"
   },
   "options_suppressSaveAsDesc": {
-    "message": "ファイル選択ダイアログを開かず、ブラウザーで設定したダウンロード先に保存"
+    "message": "ファイル選択ダイアログを開かず、ブラウザーで設定したダウンロード先に直接保存します。"
   },
   "options_fileNaming": {
     "message": "ファイル名の設定"
@@ -590,7 +587,7 @@
     "message": "ZIP アーカイブ"
   },
   "options_zipArchiveDesc": {
-    "message": "標準圧縮フォルダ"
+    "message": "標準の圧縮ファイル"
   },
   "options_noArchive": {
     "message": "アーカイブなし"
@@ -599,7 +596,7 @@
     "message": "個別画像ファイル"
   },
   "options_noArchiveWarningTitle": {
-    "message": "アーカイブなし + デフォルトダウンロードはダウンロードバーが煩雑になります"
+    "message": "「アーカイブなし」とデフォルトのダウンロード先の組み合わせはダウンロード一覧が煩雑になります"
   },
   "options_noArchiveWarningDesc": {
     "message": "デフォルトのダウンロード先で「アーカイブなし」を選ぶと、画像ごとにブラウザーのダウンロード履歴に項目が追加されます。カスタムフォルダーを選ぶと、履歴に項目を追加せずに画像をまとめて保存できます。"
@@ -617,19 +614,19 @@
     "message": "ストリーム"
   },
   "options_imageConcurrencyDesc": {
-    "message": "章あたりの並行画像リクエスト数。"
+    "message": "1 話あたりの並行画像リクエスト数です。"
   },
   "options_imageRequestDelay": {
     "message": "画像リクエスト遅延 (ms)"
   },
   "options_imageRequestDelayDesc": {
-    "message": "画像リクエスト間の待機時間。"
+    "message": "画像リクエスト間の待機時間です。"
   },
   "options_chapterDelay": {
     "message": "章遅延 (ms)"
   },
   "options_chapterDelayDesc": {
-    "message": "章ディスパッチ間の待機時間。"
+    "message": "次の話を開始するまでの待機時間です。"
   },
   "options_retrySettings": {
     "message": "再試行設定"
@@ -640,8 +637,12 @@
   "options_retryProviderWarning": {
     "message": "$PROVIDER$ の推奨再試行回数（$LIMIT$ 回）を超えています。",
     "placeholders": {
-      "provider": { "content": "$1" },
-      "limit": { "content": "$2" }
+      "provider": {
+        "content": "$1"
+      },
+      "limit": {
+        "content": "$2"
+      }
     }
   },
   "options_imageRetries": {
@@ -660,19 +661,19 @@
     "message": "通知"
   },
   "options_notificationsDesc": {
-    "message": "ブラウザ通知の動作を制御。"
+    "message": "ブラウザー通知の動作を設定します。"
   },
   "options_enableNotifications": {
     "message": "通知を有効化"
   },
   "options_enableNotificationsDesc": {
-    "message": "ダウンロード完了時とエラー時にブラウザ通知を表示。"
+    "message": "ダウンロード完了時やエラー発生時にブラウザー通知を表示します。"
   },
   "options_interfacePreferences": {
     "message": "インターフェース"
   },
   "options_interfacePreferencesDesc": {
-    "message": "Takoの拡張機能ページで使用する言語とモーションを選択します。"
+    "message": "Tako の拡張機能ページで使用する言語とモーションを設定します。"
   },
   "options_uiLanguage": {
     "message": "言語"
@@ -681,10 +682,10 @@
     "message": "Tako のサイドパネルと設定に適用されます。拡張機能名はブラウザーの言語設定に従います。"
   },
   "options_firefoxUiLanguageDesc": {
-    "message": "Takoのサイドバーと設定に適用されます。拡張機能名の言語はFirefoxの設定に従います。"
+    "message": "Tako のサイドバーと設定に適用されます。拡張機能名の言語は Firefox の設定に従います。"
   },
   "options_languageAutomatic": {
-    "message": "自動（ブラウザの言語）"
+    "message": "自動（ブラウザーの言語）"
   },
   "options_motionPreference": {
     "message": "モーション"
@@ -731,7 +732,7 @@
     }
   },
   "options_folderSetupReady": {
-    "message": "フォルダの設定が完了しました。オプションを閉じてもダウンロードを続けられます。"
+    "message": "フォルダーの設定が完了しました。オプションを閉じてもダウンロードを続けられます。"
   },
   "options_folderSetupAlwaysAllow": {
     "message": "サイトアクセス時は常に許可"
@@ -779,7 +780,7 @@
     "message": "この設定はブラウザーのダウンロードとカスタムフォルダーの両方に適用されます。"
   },
   "options_currentFolder": {
-    "message": "現在のフォルダ：$NAME$",
+    "message": "現在のフォルダー：$NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
@@ -787,19 +788,19 @@
     }
   },
   "options_noCustomFolder": {
-    "message": "カスタムフォルダ未選択。デフォルトのブラウザダウンロードを使用。"
+    "message": "カスタムフォルダーが未選択のため、ブラウザーのデフォルトダウンロード先を使用します。"
   },
   "options_noFolderSelected": {
-    "message": "フォルダー未選択。"
+    "message": "フォルダーが選択されていません。"
   },
   "options_changeFolder": {
-    "message": "フォルダを変更"
+    "message": "フォルダーを変更"
   },
   "options_selectFolder": {
-    "message": "フォルダを選択"
+    "message": "フォルダーを選択"
   },
   "options_useBrowserDownloads": {
-    "message": "ブラウザダウンロードを使用"
+    "message": "ブラウザーのダウンロードを使う"
   },
   "options_historyStorageUsage": {
     "message": "履歴ストレージ使用量（概算）：$SIZE$",
@@ -810,7 +811,7 @@
     }
   },
   "options_activeDownloads": {
-    "message": "アクティブダウンロード"
+    "message": "進行中のダウンロード"
   },
   "options_queued": {
     "message": "待機中"
@@ -819,7 +820,7 @@
     "message": "完了"
   },
   "options_failedPartial": {
-    "message": "失敗 / 一部"
+    "message": "失敗 / 一部成功"
   },
   "options_canceled": {
     "message": "キャンセル済み"
@@ -1191,7 +1192,7 @@
     }
   },
   "options_usingValue": {
-    "message": " • 使用中：$VALUE$",
+    "message": " • 現在値：$VALUE$",
     "placeholders": {
       "value": {
         "content": "$1"
@@ -1207,7 +1208,7 @@
     }
   },
   "options_usingMs": {
-    "message": " • 使用中：$VALUE$ms",
+    "message": " • 現在値：$VALUE$ms",
     "placeholders": {
       "value": {
         "content": "$1"
@@ -1437,7 +1438,7 @@
     }
   },
   "options_toastSetFolderFailed": {
-    "message": "ダウンロードフォルダの設定に失敗しました"
+    "message": "ダウンロードフォルダーの設定に失敗しました"
   },
   "options_toastSeriesHistoryCleared": {
     "message": "シリーズのチャプター履歴を消去しました"
@@ -1452,7 +1453,7 @@
     "message": "シリーズカバーを含める"
   },
   "options_includeCoverDesc": {
-    "message": "利用可能な場合。"
+    "message": "作品にカバー画像がある場合に含めます。"
   },
   "options_pathTemplateMacros": {
     "message": "マクロを使用：<SERIES_TITLE>、<CHAPTER_NUMBER>、<CHAPTER_TITLE>、<VOLUME_NUMBER>"
@@ -1464,16 +1465,16 @@
     "message": "自動（画像総数に基づく）"
   },
   "options_padding2": {
-    "message": "2桁（01-99）"
+    "message": "2 桁（01-99）"
   },
   "options_padding3": {
-    "message": "3桁（001-999）"
+    "message": "3 桁（001-999）"
   },
   "options_padding4": {
-    "message": "4桁（0001-9999）"
+    "message": "4 桁（0001-9999）"
   },
   "options_padding5": {
-    "message": "5桁（00001-99999）"
+    "message": "5 桁（00001-99999）"
   },
   "options_openMangaToDownload": {
     "message": "漫画シリーズのページを開いてダウンロードを開始してください。"
@@ -1542,7 +1543,7 @@
     "message": "エラー"
   },
   "options_partial": {
-    "message": "部分"
+    "message": "一部成功"
   },
   "options_taskCompleted": {
     "message": "完了（$TOTAL$ 章）",
@@ -1575,7 +1576,7 @@
     }
   },
   "options_taskQueued": {
-    "message": "$TOTAL$ 章がキューに入りました",
+    "message": "$TOTAL$ 章が待機中",
     "placeholders": {
       "total": {
         "content": "$1"
@@ -1594,7 +1595,7 @@
     }
   },
   "options_taskPartial": {
-    "message": "部分的（$COMPLETED$/$TOTAL$ 章処理済み）",
+    "message": "一部成功（$COMPLETED$/$TOTAL$ 章処理済み）",
     "placeholders": {
       "completed": {
         "content": "$1"
@@ -1743,13 +1744,13 @@
     "message": "カンマ区切りの値"
   },
   "options_activeThisForm": {
-    "message": "アクティブ（このフォーム）"
+    "message": "有効（このフォーム）"
   },
   "options_global": {
     "message": "グローバル"
   },
   "options_msDelay": {
-    "message": "$DELAY$ミリ秒遅延",
+    "message": "$DELAY$ms 遅延",
     "placeholders": {
       "delay": {
         "content": "$1"
@@ -1797,7 +1798,7 @@
     "message": "選択した話が無効になっています。選び直してもう一度お試しください。"
   },
   "startDownloadError_integrationDisabled": {
-    "message": "このサイト連携は無効です。オプションで有効にしてからお試しください。"
+    "message": "このサイト統合は無効になっています。オプションで有効にしてから再試行してください。"
   },
   "startDownloadError_hostPermissionRequired": {
     "message": "このサイトへのアクセス権限がありません。権限を許可してもう一度お試しください。"
@@ -1842,13 +1843,13 @@
     "message": "MangaDexのサイト設定を自動で読み取る"
   },
   "mangadexSetting_autoReadMangaDexSettingsDescription": {
-    "message": "利用可能な場合、MangaDexのサイト設定を使用します。"
+    "message": "利用可能な場合は MangaDex のサイト設定を自動で読み込みます。"
   },
   "sidepanel_loadingManga": {
     "message": "マンガ情報を読み込み中…"
   },
   "sidepanel_loadingChapters": {
-    "message": "エピソードを読み込み中…"
+    "message": "話の一覧を読み込み中…"
   },
   "sidepanel_retryingSeries": {
     "message": "再試行中…"
@@ -1868,7 +1869,9 @@
   "sidepanel_seriesHostPermissionRequired": {
     "message": "ブラウザーの拡張機能設定で Tako に $HOST$ へのアクセスを許可してから、再試行してください。",
     "placeholders": {
-      "host": { "content": "$1" }
+      "host": {
+        "content": "$1"
+      }
     }
   },
   "sidepanel_firefoxSeriesHostPermissionRequired": {
@@ -2039,7 +2042,7 @@
     "message": "進行中"
   },
   "sidepanel_upNext": {
-    "message": "待機中"
+    "message": "次のタスク"
   },
   "sidepanel_noActiveDownloads": {
     "message": "ダウンロード中のタスクはありません。"
@@ -2048,7 +2051,7 @@
     "message": "保存済みの話はありません。"
   },
   "sidepanel_viewHistoryOptions": {
-    "message": "設定で履歴を見る"
+    "message": "オプションで履歴を見る"
   },
   "sidepanel_savedCount": {
     "message": "$value1$/$value2$ 保存済み",
@@ -2126,7 +2129,7 @@
     "message": "保存済みファイルは残ります。ブラウザーに渡したダウンロードは続行します。"
   },
   "sidepanel_firefoxCancelTaskNote": {
-    "message": "保存済みファイルは残ります。Firefox に渡した転送は続行します。"
+    "message": "保存済みファイルは残ります。Firefox に渡したダウンロードは続行します。"
   },
   "sidepanel_keepDownloading": {
     "message": "ダウンロードを続ける"
@@ -2186,7 +2189,7 @@
     "message": "再実行するとファイルが重複する可能性があります。先にブラウザーのダウンロードを確認してください。"
   },
   "sidepanel_restartAnyway": {
-    "message": "再実行する"
+    "message": "そのまま再実行"
   },
   "common_close": {
     "message": "閉じる"
@@ -2216,7 +2219,7 @@
     "message": "これらの話を再試行しますか？"
   },
   "sidepanel_retryAnyway": {
-    "message": "再試行する"
+    "message": "そのまま再試行"
   },
   "sidepanel_historyReadFailed": {
     "message": "履歴を読み込めませんでした。"
@@ -2297,7 +2300,7 @@
     "message": "ダウンロードフォルダーを開く"
   },
   "sidepanel_chapterResults": {
-    "message": "チャプターの結果"
+    "message": "チャプター結果"
   },
   "options_decreaseValue": {
     "message": "$label$を減らす",
@@ -2472,10 +2475,42 @@
   "diagnostics_sharing": {
     "message": "共有する前にレポートの内容を確認してください。"
   },
+  "notification_downloadPartialTitle": {
+    "message": "一部ダウンロード完了"
+  },
+  "notification_downloadFailedTitle": {
+    "message": "ダウンロードに失敗しました"
+  },
+  "notification_chaptersFailed": {
+    "message": "$FAILED$/$TOTAL$ 章のダウンロードに失敗しました",
+    "placeholders": {
+      "failed": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_updateCheckUnsupportedDesc": {
+    "message": "このブラウザーでは手動の拡張機能アップデート確認に対応していません。"
+  },
+  "options_updateCheckUnknownErrorDesc": {
+    "message": "ブラウザーでアップデート確認を完了できませんでした。"
+  },
   "diagnostics_firefoxSidebar": {
     "message": "サイドバー"
   },
   "diagnostics_firefoxBackgroundFrame": {
     "message": "バックグラウンドフレーム"
+  },
+  "options_imageScope": {
+    "message": "画像"
+  },
+  "options_imageScopeLower": {
+    "message": "画像"
+  },
+  "options_chapterScopeLower": {
+    "message": "章"
   }
 }

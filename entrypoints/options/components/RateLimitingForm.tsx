@@ -63,14 +63,18 @@ function NumericPolicyField({
     globalValue?.[field],
     definition.fallback
   )
-  const localizedScope =
-    scope === "image" ? t("options_images") : t("options_chapter")
+  const labelScope =
+    scope === "image" ? t("options_imageScope") : t("options_chapter")
+  const descriptionScope =
+    scope === "image"
+      ? t("options_imageScopeLower")
+      : t("options_chapterScopeLower")
   const id = `${integrationId}-${scope}-${definition.id}`
   return (
     <div className="flex flex-col gap-2">
       <SettingSourceLabel
         id={id}
-        label={t(definition.label, [localizedScope])}
+        label={t(definition.label, [labelScope])}
         source={showHierarchy ? effective.source : undefined}
       />
       <Input
@@ -99,7 +103,7 @@ function NumericPolicyField({
         disabled={disabled}
       />
       <p className="text-xs text-muted-foreground">
-        {t(definition.description, [localizedScope])}
+        {t(definition.description, [descriptionScope])}
         {showHierarchy &&
           value[field] == null &&
           t(definition.inherited, [String(effective.value)])}
@@ -149,7 +153,7 @@ function PolicyHierarchy({
       <ul className="flex flex-col gap-1 text-xs text-muted-foreground">
         {hasOverride && (
           <li>
-            <strong>{t("options_override")}</strong>:{" "}
+            • <strong>{t("options_override")}</strong>:{" "}
             {t("options_activeThisForm")}
           </li>
         )}

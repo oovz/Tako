@@ -150,14 +150,19 @@ export class NotificationService {
         chapter.status === "failed" || chapter.status === "partial_success"
     ).length
 
+    const failedSummary = t("notification_chaptersFailed", [
+      String(failedCount),
+      String(task.chapters.length),
+    ])
+
     await chrome.notifications.create(notificationId, {
       type: "basic",
       iconUrl: getIconUrl(),
       title:
         task.status === "partial_success"
-          ? "Download partially complete"
-          : "Download failed",
-      message: `${task.seriesTitle}: ${failedCount}/${task.chapters.length} chapters failed`,
+          ? t("notification_downloadPartialTitle")
+          : t("notification_downloadFailedTitle"),
+      message: `${task.seriesTitle}: ${failedSummary}`,
       contextMessage: getDisplayName(task.siteIntegrationId),
       priority: 2,
       ...(!import.meta.env.FIREFOX && { requireInteraction: false }),

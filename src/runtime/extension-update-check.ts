@@ -52,8 +52,6 @@ interface CheckForUpdateOptions {
 }
 
 const UNKNOWN_VERSION = "unknown"
-const UNSUPPORTED_ERROR =
-  "This browser does not support manual extension update checks."
 
 export function getDefaultExtensionUpdateRuntime():
   ExtensionUpdateRuntime | undefined {
@@ -81,7 +79,7 @@ export async function checkForChromeWebStoreUpdate({
       status: "unsupported",
       currentVersion,
       checkedAt,
-      error: UNSUPPORTED_ERROR,
+      error: t("options_updateCheckUnsupportedDesc"),
     }
   }
 
@@ -121,7 +119,7 @@ export async function checkForChromeWebStoreUpdate({
       error:
         error instanceof Error
           ? error.message
-          : "The browser could not complete the update check.",
+          : t("options_updateCheckUnknownErrorDesc"),
     }
   }
 }

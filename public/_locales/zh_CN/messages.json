@@ -96,7 +96,7 @@
     "message": "无法打开下载记录"
   },
   "sidepanel_reloadExtension": {
-    "message": "重新加载扩展程序"
+    "message": "重新加载扩展"
   },
   "taskFolder_openActionsFailed": {
     "message": "无法打开文件夹操作。"
@@ -108,13 +108,13 @@
     "message": "无法打开下载文件夹。"
   },
   "sidepanel_taskStoppedEarly": {
-    "message": "下载在完成前停止。"
+    "message": "下载尚未完成便已停止。"
   },
   "sidepanel_taskDetailsLoadFailed": {
-    "message": "无法加载章节结果。"
+    "message": "无法加载章节下载详情。"
   },
   "sidepanel_settingsNeedAttention": {
-    "message": "设置需要关注"
+    "message": "设置需要检查"
   },
   "sidepanel_openOptionsAdvanced": {
     "message": "打开选项（高级设置）"
@@ -126,10 +126,10 @@
     "message": "未检测到漫画"
   },
   "sidepanel_openSupportedPage": {
-    "message": "打开一个受支持的漫画系列页面以开始使用。"
+    "message": "打开支持的漫画页面即可开始使用。"
   },
   "sidepanel_pageNotRecognized": {
-    "message": "此页面未被识别为漫画系列"
+    "message": "未将此页面识别为漫画作品"
   },
   "sidepanel_selectChapters": {
     "message": "选择章节"
@@ -144,7 +144,7 @@
     "message": "未找到章节"
   },
   "sidepanel_adultConsentRequired": {
-    "message": "请先接受 看漫画 的成人内容提示，然后重新加载此页面。"
+    "message": "请先在看漫画页面确认成人内容提示，再刷新页面。"
   },
   "sidepanel_selectedChaptersUnavailable": {
     "message": "所选章节已不可用。"
@@ -169,7 +169,7 @@
     }
   },
   "sidepanel_volumeToggleAria": {
-    "message": "切换卷 $TITLE$",
+    "message": "展开或收起 $TITLE$",
     "placeholders": {
       "title": {
         "content": "$1"
@@ -177,7 +177,7 @@
     }
   },
   "sidepanel_volumeSelectAllAria": {
-    "message": "选择卷 $TITLE$ 的全部 $COUNT$ 章",
+    "message": "选择 $TITLE$ 的全部 $COUNT$ 章",
     "placeholders": {
       "title": {
         "content": "$1"
@@ -242,7 +242,7 @@
     "message": "查看全部"
   },
   "sidepanel_emptyQueue": {
-    "message": "暂无下载。从任意受支持的漫画标签页开始下载即可在此查看。"
+    "message": "暂无下载。在支持的漫画页面开始下载后，任务会显示在这里。"
   },
   "sidepanel_cancelDownload": {
     "message": "取消下载"
@@ -251,7 +251,7 @@
     "message": "正在取消下载"
   },
   "sidepanel_retryFailed": {
-    "message": "重试失败"
+    "message": "重试失败章节"
   },
   "sidepanel_retryFailedChapters": {
     "message": "重试失败章节"
@@ -281,19 +281,16 @@
     "message": "取消此 Tako 任务？"
   },
   "sidepanel_cancelProgressWarning": {
-    "message": "停止此任务剩余的处理。浏览器已接受的下载会继续，可在浏览器下载页面管理。"
+    "message": "将停止此任务尚未开始的部分。已交给浏览器的下载会继续，可在浏览器下载页面管理。"
   },
   "sidepanel_firefoxCancelProgressWarning": {
-    "message": "停止此任务剩余的处理。Firefox 已接受的下载会继续，请在 Firefox 下载页面管理。"
+    "message": "将停止此任务尚未开始的部分。已交给 Firefox 的下载会继续，可在 Firefox 下载页面管理。"
   },
   "sidepanel_chapterDownloading": {
-    "message": "$COUNT$ $UNIT$ 正在下载",
+    "message": "正在下载 $COUNT$ 章",
     "placeholders": {
       "count": {
         "content": "$1"
-      },
-      "unit": {
-        "content": "$2"
       }
     }
   },
@@ -355,31 +352,31 @@
     "message": "扩展初始化失败"
   },
   "sidepanel_toastRetryFailed": {
-    "message": "重试失败章节失败"
+    "message": "无法重试失败的章节"
   },
   "sidepanel_toastRestartFailed": {
-    "message": "重新开始任务失败"
+    "message": "无法重新开始任务"
   },
   "sidepanel_toastMoveTopFailed": {
-    "message": "移至顶部失败"
+    "message": "无法将任务移至顶部"
   },
   "sidepanel_toastCancelFailed": {
-    "message": "取消任务失败"
+    "message": "无法取消任务"
   },
   "sidepanel_toastRemoveFailed": {
-    "message": "移除任务失败"
+    "message": "无法移除任务"
   },
   "options_toastCancelFailed": {
-    "message": "取消任务失败"
+    "message": "无法取消任务"
   },
   "options_toastRetryFailed": {
-    "message": "重试失败章节失败"
+    "message": "无法重试失败的章节"
   },
   "options_toastRestartFailed": {
-    "message": "重新开始任务失败"
+    "message": "无法重新开始任务"
   },
   "options_toastRemoveFailed": {
-    "message": "移除任务失败"
+    "message": "无法移除任务"
   },
   "status_downloading": {
     "message": "下载中"
@@ -391,7 +388,7 @@
     "message": "等待浏览器下载完成"
   },
   "status_waitingProviderPolicy": {
-    "message": "等待站点访问策略"
+    "message": "等待站点访问授权"
   },
   "status_providerActionRequired": {
     "message": "需要站点访问权限"
@@ -403,7 +400,7 @@
     "message": "部分成功"
   },
   "status_failed": {
-    "message": "已失败"
+    "message": "失败"
   },
   "status_canceled": {
     "message": "已取消"
@@ -418,13 +415,13 @@
     "message": "网络连接不可用。"
   },
   "downloadError_providerRateLimited": {
-    "message": "该站点正在限制请求，请稍后重试。"
+    "message": "该网站正在限制请求，请稍后重试。"
   },
   "downloadError_providerAccessDenied": {
-    "message": "网站拒绝了访问。请确认能在网站上打开该章节，然后重试。"
+    "message": "该网站拒绝了访问。请确认能在网页上打开该章节，然后重试。"
   },
   "downloadError_providerChanged": {
-    "message": "该站点可能已发生变化。"
+    "message": "该网站的页面结构可能已调整。"
   },
   "downloadError_chapterUnavailable": {
     "message": "该章节已不可用。"
@@ -531,10 +528,10 @@
     "message": "替换原始图片文件名。"
   },
   "options_suppressSaveAs": {
-    "message": "禁止另存为对话框"
+    "message": "跳过“另存为”对话框"
   },
   "options_suppressSaveAsDesc": {
-    "message": "保存到浏览器设置的下载路径，无需打开文件选择器"
+    "message": "直接保存到浏览器设置的下载路径，不弹出文件选择器。"
   },
   "options_fileNaming": {
     "message": "文件命名"
@@ -543,7 +540,7 @@
     "message": "保存子文件夹路径"
   },
   "options_directoryPathTemplateDesc": {
-    "message": "在下载位置内创建的文件夹。"
+    "message": "下载位置内创建的子文件夹路径。"
   },
   "options_filenameTemplate": {
     "message": "压缩包文件名"
@@ -590,7 +587,7 @@
     "message": "ZIP 归档"
   },
   "options_zipArchiveDesc": {
-    "message": "标准压缩文件夹"
+    "message": "标准压缩包"
   },
   "options_noArchive": {
     "message": "不归档"
@@ -599,10 +596,10 @@
     "message": "单独的图片文件"
   },
   "options_noArchiveWarningTitle": {
-    "message": "不归档 + 默认下载会使下载栏杂乱"
+    "message": "“不归档”配合默认下载会使下载列表产生大量条目"
   },
   "options_noArchiveWarningDesc": {
-    "message": "在默认下载位置使用「不归档」时，每张图片都会在浏览器下载列表中产生一条记录。选择自定义文件夹可集中保存图片，无需添加下载记录。"
+    "message": "在默认下载位置使用“不归档”时，每张图片都会在浏览器下载列表中生成一条记录。选择自定义文件夹可集中保存图片，不占用下载列表。"
   },
   "options_performance": {
     "message": "性能"
@@ -629,7 +626,7 @@
     "message": "章节延迟 (ms)"
   },
   "options_chapterDelayDesc": {
-    "message": "章节调度之间的等待时间。"
+    "message": "开始下一章前的等待时间。"
   },
   "options_retrySettings": {
     "message": "重试设置"
@@ -640,8 +637,12 @@
   "options_retryProviderWarning": {
     "message": "此设置超过了适用于 $PROVIDER$ 的建议上限（$LIMIT$ 次重试）。",
     "placeholders": {
-      "provider": { "content": "$1" },
-      "limit": { "content": "$2" }
+      "provider": {
+        "content": "$1"
+      },
+      "limit": {
+        "content": "$2"
+      }
     }
   },
   "options_imageRetries": {
@@ -702,7 +703,7 @@
     "message": "下载"
   },
   "options_downloadsDesc": {
-    "message": "管理下载目标和监控活跃任务。"
+    "message": "管理下载位置并查看进行中的任务。"
   },
   "options_downloadDestination": {
     "message": "新任务的默认保存位置"
@@ -723,7 +724,7 @@
     "message": "完成文件夹设置"
   },
   "options_folderSetupInstructions": {
-    "message": "下载到此文件夹前，请先完成设置。此标签页将短暂切换到其他页面，然后自动返回。浏览器显示 $CHOICE$ 时，请选择它。如果只显示「允许」，请选择它，等选项页返回后再打开权限提示。",
+    "message": "下载到此文件夹前，请先完成设置。此标签页会短暂跳转并自动返回。当浏览器提示 $CHOICE$ 时点击确认；如果只出现“允许”，先点击它，待选项页返回后再重新打开权限提示。",
     "placeholders": {
       "choice": {
         "content": "$1"
@@ -758,7 +759,7 @@
     "message": "浏览器授予了临时访问权限。"
   },
   "options_folderSetupRestartTip": {
-    "message": "如果浏览器一直只提供临时访问权限，请完全退出后重新打开。回到「选项 → 存储与文件」，再次点击「打开浏览器权限提示」。"
+    "message": "如果浏览器始终只提供临时访问权限，请完全退出后重新打开，回到“选项 → 存储与文件”，再次点击“打开浏览器权限提示”。"
   },
   "options_fsaNoFolderSelectedTitle": {
     "message": "未选择下载文件夹"
@@ -767,10 +768,10 @@
     "message": "保存这些设置前，请先选择文件夹。"
   },
   "options_conflictPolicy": {
-    "message": "现有文件"
+    "message": "同名文件处理"
   },
   "options_conflictOverwrite": {
-    "message": "覆盖现有文件"
+    "message": "覆盖已有文件"
   },
   "options_conflictUniquify": {
     "message": "保留两个文件"
@@ -810,7 +811,7 @@
     }
   },
   "options_activeDownloads": {
-    "message": "活跃下载"
+    "message": "进行中的下载"
   },
   "options_queued": {
     "message": "排队中"
@@ -819,7 +820,7 @@
     "message": "已完成"
   },
   "options_failedPartial": {
-    "message": "失败 / 部分"
+    "message": "失败 / 部分成功"
   },
   "options_canceled": {
     "message": "已取消"
@@ -1191,7 +1192,7 @@
     }
   },
   "options_usingValue": {
-    "message": " • 使用中：$VALUE$",
+    "message": " • 当前值：$VALUE$",
     "placeholders": {
       "value": {
         "content": "$1"
@@ -1207,7 +1208,7 @@
     }
   },
   "options_usingMs": {
-    "message": " • 使用中：$VALUE$ms",
+    "message": " • 当前值：$VALUE$ms",
     "placeholders": {
       "value": {
         "content": "$1"
@@ -1345,13 +1346,13 @@
     }
   },
   "options_unsavedChanges": {
-    "message": "您有未保存的更改"
+    "message": "有未保存的更改"
   },
   "options_externalChangesTitle": {
     "message": "设置已在其他位置更改"
   },
   "options_externalChangesDescription": {
-    "message": "此草稿打开期间，另一个扩展程序页面更新了设置。您可以重新加载已保存的值，或保留编辑并将其合并到最新设置中。"
+    "message": "在编辑当前设置期间，另一个扩展页面更新了设置。可以重新加载已保存的值，或保留当前编辑并与最新设置合并。"
   },
   "options_externalChangesReload": {
     "message": "重新加载设置"
@@ -1366,7 +1367,7 @@
     "message": "处理期间设置再次发生变化。请查看提示后重试。"
   },
   "options_externalChangesKept": {
-    "message": "您的编辑已与最新设置合并。"
+    "message": "你的编辑已与最新设置合并。"
   },
   "options_externalChangesReloaded": {
     "message": "已重新加载最新设置。"
@@ -1399,7 +1400,7 @@
     "message": "请求节奏"
   },
   "options_pacingPreviewDesc": {
-    "message": "动画时间经过缩放。请求会等待空闲位置。"
+    "message": "动画时长已按比例缩放。请求会等待空闲并发位。"
   },
   "options_noDownloadTasks": {
     "message": "没有下载任务"
@@ -1426,7 +1427,7 @@
     "message": "不支持文件系统访问 API"
   },
   "options_toastPermissionDenied": {
-    "message": "权限被拒绝"
+    "message": "未授予权限"
   },
   "options_toastCustomFolderSet": {
     "message": "已选择文件夹：$NAME$。保存更改后，新任务将使用此文件夹。",
@@ -1464,16 +1465,16 @@
     "message": "自动（根据图片总数）"
   },
   "options_padding2": {
-    "message": "2位数（01-99）"
+    "message": "2 位数（01-99）"
   },
   "options_padding3": {
-    "message": "3位数（001-999）"
+    "message": "3 位数（001-999）"
   },
   "options_padding4": {
-    "message": "4位数（0001-9999）"
+    "message": "4 位数（0001-9999）"
   },
   "options_padding5": {
-    "message": "5位数（00001-99999）"
+    "message": "5 位数（00001-99999）"
   },
   "options_openMangaToDownload": {
     "message": "打开漫画系列页面开始下载。"
@@ -1502,7 +1503,7 @@
     "message": "更新就绪"
   },
   "options_updateReadyDesc": {
-    "message": "$VERSION$ 已下载。在当前扩展工作可以中断时应用更新。",
+    "message": "$VERSION$ 已下载完成，可在不影响当前下载时应用更新。",
     "placeholders": {
       "version": {
         "content": "$1"
@@ -1510,7 +1511,7 @@
     }
   },
   "options_checkThrottled": {
-    "message": "检查被限流"
+    "message": "更新检查过于频繁"
   },
   "options_checkThrottledDesc": {
     "message": "浏览器限制了频繁的更新检查。请稍后再试。"
@@ -1542,7 +1543,7 @@
     "message": "错误"
   },
   "options_partial": {
-    "message": "部分"
+    "message": "部分成功"
   },
   "options_taskCompleted": {
     "message": "已完成（$TOTAL$ 章）",
@@ -1675,13 +1676,13 @@
     "message": "按名称或域名搜索站点集成..."
   },
   "options_cbzFull": {
-    "message": "CBZ（漫画存档）"
+    "message": "CBZ（漫画归档）"
   },
   "options_zip": {
     "message": "ZIP"
   },
   "options_noArchiveFull": {
-    "message": "不压缩（单独文件）"
+    "message": "不归档（单独图片）"
   },
   "options_useMacros": {
     "message": "使用宏如 <SERIES_TITLE>、<CHAPTER_NUMBER>"
@@ -1743,13 +1744,13 @@
     "message": "逗号分隔的值"
   },
   "options_activeThisForm": {
-    "message": "活跃（此表单）"
+    "message": "当前生效（此表单）"
   },
   "options_global": {
     "message": "全局"
   },
   "options_msDelay": {
-    "message": "$DELAY$ 毫秒延迟",
+    "message": "$DELAY$ms 延迟",
     "placeholders": {
       "delay": {
         "content": "$1"
@@ -1768,7 +1769,7 @@
     "message": "自定义下载模式需要先选择文件夹。"
   },
   "settings_customFolderPermissionDenied": {
-    "message": "所选文件夹的访问权限被拒绝。请选择其他文件夹或授予权限。"
+    "message": "未获得所选文件夹的访问权限。请选择其他文件夹或重新授权。"
   },
   "settings_customFolderNotFound": {
     "message": "所选的下载文件夹不存在或已被删除。请选择有效文件夹。"
@@ -1791,19 +1792,19 @@
     "message": "无法将设置同步到状态"
   },
   "startDownloadError_staleSeriesContext": {
-    "message": "系列上下文已过期。请刷新页面后重试。"
+    "message": "漫画页面信息已过期，请刷新页面后重试。"
   },
   "startDownloadError_invalidChapterSelection": {
     "message": "所选章节已失效。请重新选择后重试。"
   },
   "startDownloadError_integrationDisabled": {
-    "message": "此站点集成已禁用。请在选项中启用后重试。"
+    "message": "此站点集成已禁用。请在“选项 → 站点集成”中启用后重试。"
   },
   "startDownloadError_hostPermissionRequired": {
     "message": "缺少此站点的访问权限。请授予权限后重试。"
   },
   "startDownloadError_folderSetupRequired": {
-    "message": "请在选项 → 存储与文件中完成下载文件夹的设置。"
+    "message": "请在“选项 → 存储与文件”中完成下载文件夹设置。"
   },
   "startDownloadError_durableStateFailure": {
     "message": "无法将下载保存到队列。请重试。"
@@ -1842,7 +1843,7 @@
     "message": "自动读取 MangaDex 网站设置"
   },
   "mangadexSetting_autoReadMangaDexSettingsDescription": {
-    "message": "可用时使用 MangaDex 网站本地设置。"
+    "message": "如可读取，则自动采用 MangaDex 网站中的本地设置。"
   },
   "sidepanel_loadingManga": {
     "message": "正在加载漫画信息…"
@@ -1866,9 +1867,11 @@
     "message": "网站拒绝了访问。请确认能在网站上打开该漫画，然后重试。"
   },
   "sidepanel_seriesHostPermissionRequired": {
-    "message": "请在浏览器的扩展程序设置中允许 Tako 访问 $HOST$，然后重试。",
+    "message": "请在浏览器的扩展设置中允许 Tako 访问 $HOST$，然后重试。",
     "placeholders": {
-      "host": { "content": "$1" }
+      "host": {
+        "content": "$1"
+      }
     }
   },
   "sidepanel_firefoxSeriesHostPermissionRequired": {
@@ -2033,13 +2036,13 @@
     "message": "最近"
   },
   "sidepanel_navigation": {
-    "message": "侧栏导航"
+    "message": "侧边栏导航"
   },
   "sidepanel_inProgress": {
     "message": "进行中"
   },
   "sidepanel_upNext": {
-    "message": "接下来"
+    "message": "等待下载"
   },
   "sidepanel_noActiveDownloads": {
     "message": "暂无正在下载的任务。"
@@ -2126,7 +2129,7 @@
     "message": "已保存的文件将保留，已交给浏览器的下载会继续。"
   },
   "sidepanel_firefoxCancelTaskNote": {
-    "message": "已保存的文件将保留，已交给 Firefox 的传输将继续。"
+    "message": "已保存的文件将保留，已交给 Firefox 的下载会继续。"
   },
   "sidepanel_keepDownloading": {
     "message": "继续下载"
@@ -2153,7 +2156,7 @@
     "message": "收起详情"
   },
   "sidepanel_reviewSelection": {
-    "message": "检查所选章节"
+    "message": "查看已选章节"
   },
   "sidepanel_clearSelection": {
     "message": "清空选择"
@@ -2236,10 +2239,10 @@
     "message": "章节"
   },
   "sidepanel_closeReview": {
-    "message": "关闭检查"
+    "message": "关闭已选列表"
   },
   "sidepanel_hideReview": {
-    "message": "收起检查"
+    "message": "收起已选列表"
   },
   "sidepanel_stageDownloading": {
     "message": "下载中"
@@ -2297,7 +2300,7 @@
     "message": "打开下载文件夹"
   },
   "sidepanel_chapterResults": {
-    "message": "章节结果"
+    "message": "章节下载详情"
   },
   "options_decreaseValue": {
     "message": "减少$label$",
@@ -2472,10 +2475,42 @@
   "diagnostics_sharing": {
     "message": "分享前请检查报告内容。"
   },
+  "notification_downloadPartialTitle": {
+    "message": "下载部分完成"
+  },
+  "notification_downloadFailedTitle": {
+    "message": "下载失败"
+  },
+  "notification_chaptersFailed": {
+    "message": "$FAILED$/$TOTAL$ 章下载失败",
+    "placeholders": {
+      "failed": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_updateCheckUnsupportedDesc": {
+    "message": "当前浏览器不支持手动检查扩展更新。"
+  },
+  "options_updateCheckUnknownErrorDesc": {
+    "message": "浏览器未能完成更新检查。"
+  },
   "diagnostics_firefoxSidebar": {
     "message": "侧栏"
   },
   "diagnostics_firefoxBackgroundFrame": {
     "message": "后台处理框架"
+  },
+  "options_imageScope": {
+    "message": "图片"
+  },
+  "options_imageScopeLower": {
+    "message": "图片"
+  },
+  "options_chapterScopeLower": {
+    "message": "章节"
   }
 }

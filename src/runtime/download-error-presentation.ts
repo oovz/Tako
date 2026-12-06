@@ -46,9 +46,11 @@ export function getDownloadFailureMessage(
   if (!outputUncertain || category === "browser_output_unconfirmed") {
     return message
   }
-  return [message, getDownloadErrorMessage("browser_output_unconfirmed")]
-    .filter(Boolean)
-    .join(" ")
+  const unconfirmed = getDownloadErrorMessage("browser_output_unconfirmed")
+  if (!message) return unconfirmed
+  return message.endsWith("。")
+    ? `${message}${unconfirmed}`
+    : `${message} ${unconfirmed}`
 }
 
 export interface DownloadCancelPresentation {

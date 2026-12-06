@@ -101,7 +101,7 @@ describe("mounted series selection", () => {
     const disclosure = container.querySelector<HTMLButtonElement>(
       ".manga-volume-toggle"
     )!
-    const volumeCheckbox = checkbox("Select all 2 chapters in volume Volume 1")
+    const volumeCheckbox = checkbox("Select all 2 chapters in Volume 1")
     expect(volumeCheckbox.getAttribute("aria-checked")).toBe("false")
     await click(volumeCheckbox)
     expect(disclosure.getAttribute("aria-expanded")).toBe("true")
@@ -290,9 +290,7 @@ describe("mounted series selection", () => {
     const disclosure = container.querySelector<HTMLButtonElement>(
       ".manga-volume-toggle"
     )!
-    const selectVolume = checkbox(
-      "Select all 1 chapters in volume Single chapter"
-    )
+    const selectVolume = checkbox("Select all 1 chapters in Single chapter")
     expect(disclosure.getAttribute("aria-expanded")).toBe("true")
     expect(checkbox("Chapter one").disabled).toBe(false)
     expect(selectVolume.getAttribute("aria-checked")).toBe("false")
@@ -332,9 +330,7 @@ describe("mounted series selection", () => {
     )
     const selectAll =
       container.querySelector<HTMLButtonElement>("#select-all-ctx")!
-    const selectVolume = checkbox(
-      "Select all 0 chapters in volume Empty volume"
-    )
+    const selectVolume = checkbox("Select all 0 chapters in Empty volume")
     for (const control of [selectAll, selectVolume]) {
       expect(control.disabled).toBe(true)
       expect(control.getAttribute("aria-checked")).toBe("false")

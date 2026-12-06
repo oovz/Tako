@@ -93,7 +93,7 @@
     "message": "無法開啟設定"
   },
   "sidepanel_historyOpenFailed": {
-    "message": "無法開啟下載記錄"
+    "message": "無法開啟下載紀錄"
   },
   "sidepanel_reloadExtension": {
     "message": "重新載入擴充功能"
@@ -108,13 +108,13 @@
     "message": "無法開啟下載資料夾。"
   },
   "sidepanel_taskStoppedEarly": {
-    "message": "下載在完成前停止。"
+    "message": "下載尚未完成就已停止。"
   },
   "sidepanel_taskDetailsLoadFailed": {
-    "message": "無法載入章節結果。"
+    "message": "無法載入章節下載詳情。"
   },
   "sidepanel_settingsNeedAttention": {
-    "message": "設定需要關注"
+    "message": "設定需要檢查"
   },
   "sidepanel_openOptionsAdvanced": {
     "message": "開啟選項（進階設定）"
@@ -126,10 +126,10 @@
     "message": "未偵測到漫畫"
   },
   "sidepanel_openSupportedPage": {
-    "message": "開啟一個受支援的漫畫系列頁面以開始使用。"
+    "message": "開啟支援的漫畫頁面即可開始使用。"
   },
   "sidepanel_pageNotRecognized": {
-    "message": "此頁面未被識別為漫畫系列"
+    "message": "未將此頁面識別為漫畫作品"
   },
   "sidepanel_selectChapters": {
     "message": "選擇章節"
@@ -144,7 +144,7 @@
     "message": "未找到章節"
   },
   "sidepanel_adultConsentRequired": {
-    "message": "請先接受 看漫画 的成人內容提示，然後重新載入此頁面。"
+    "message": "請先在看漫画頁面確認成人內容提示，再重新整理頁面。"
   },
   "sidepanel_selectedChaptersUnavailable": {
     "message": "所選章節已無法使用。"
@@ -169,7 +169,7 @@
     }
   },
   "sidepanel_volumeToggleAria": {
-    "message": "切換卷 $TITLE$",
+    "message": "展開或收合 $TITLE$",
     "placeholders": {
       "title": {
         "content": "$1"
@@ -177,7 +177,7 @@
     }
   },
   "sidepanel_volumeSelectAllAria": {
-    "message": "選取卷 $TITLE$ 的全部 $COUNT$ 章",
+    "message": "選取 $TITLE$ 的全部 $COUNT$ 章",
     "placeholders": {
       "title": {
         "content": "$1"
@@ -227,7 +227,7 @@
     }
   },
   "sidepanel_selectChaptersHint": {
-    "message": "在上方選擇章節並點擊下載以加入佇列"
+    "message": "在上方選取章節，再點選「下載」加入佇列"
   },
   "sidepanel_noDownloadsYet": {
     "message": "暫無下載"
@@ -242,7 +242,7 @@
     "message": "檢視全部"
   },
   "sidepanel_emptyQueue": {
-    "message": "暫無下載。從任意受支援的漫畫分頁開始下載即可在此檢視。"
+    "message": "尚無下載。在支援的漫畫頁面開始下載後，任務會顯示在這裡。"
   },
   "sidepanel_cancelDownload": {
     "message": "取消下載"
@@ -251,7 +251,7 @@
     "message": "正在取消下載"
   },
   "sidepanel_retryFailed": {
-    "message": "重試失敗"
+    "message": "重試失敗章節"
   },
   "sidepanel_retryFailedChapters": {
     "message": "重試失敗章節"
@@ -269,31 +269,28 @@
     "message": "將任務移至頂部"
   },
   "sidepanel_taskRemovedFromQueue": {
-    "message": "已從佇列中移除工作"
+    "message": "已從佇列中移除任務"
   },
   "sidepanel_historyRemoved": {
-    "message": "已從歷史記錄中移除"
+    "message": "已從歷史紀錄中移除"
   },
   "sidepanel_undoFailed": {
     "message": "無法復原此操作"
   },
   "sidepanel_cancelThisDownload": {
-    "message": "要取消這個 Tako 工作嗎？"
+    "message": "要取消這個 Tako 任務嗎？"
   },
   "sidepanel_cancelProgressWarning": {
-    "message": "停止這個工作剩餘的處理。瀏覽器已接受的下載會繼續，可在瀏覽器下載頁面管理。"
+    "message": "將停止此任務尚未開始的部分。已交給瀏覽器的下載會繼續，可在瀏覽器下載頁面管理。"
   },
   "sidepanel_firefoxCancelProgressWarning": {
-    "message": "停止這個工作剩餘的處理。Firefox 已接受的下載會繼續，請在 Firefox 下載頁面管理。"
+    "message": "將停止此任務尚未開始的部分。已交給 Firefox 的下載會繼續，可在 Firefox 下載頁面管理。"
   },
   "sidepanel_chapterDownloading": {
-    "message": "$COUNT$ $UNIT$ 正在下載",
+    "message": "正在下載 $COUNT$ 章",
     "placeholders": {
       "count": {
         "content": "$1"
-      },
-      "unit": {
-        "content": "$2"
       }
     }
   },
@@ -355,31 +352,31 @@
     "message": "擴充功能初始化失敗"
   },
   "sidepanel_toastRetryFailed": {
-    "message": "重試失敗章節失敗"
+    "message": "無法重試失敗的章節"
   },
   "sidepanel_toastRestartFailed": {
-    "message": "重新開始任務失敗"
+    "message": "無法重新開始任務"
   },
   "sidepanel_toastMoveTopFailed": {
-    "message": "移至頂部失敗"
+    "message": "無法將任務移至頂部"
   },
   "sidepanel_toastCancelFailed": {
-    "message": "取消任務失敗"
+    "message": "無法取消任務"
   },
   "sidepanel_toastRemoveFailed": {
-    "message": "移除任務失敗"
+    "message": "無法移除任務"
   },
   "options_toastCancelFailed": {
-    "message": "取消任務失敗"
+    "message": "無法取消任務"
   },
   "options_toastRetryFailed": {
-    "message": "重試失敗章節失敗"
+    "message": "無法重試失敗的章節"
   },
   "options_toastRestartFailed": {
-    "message": "重新開始任務失敗"
+    "message": "無法重新開始任務"
   },
   "options_toastRemoveFailed": {
-    "message": "移除任務失敗"
+    "message": "無法移除任務"
   },
   "status_downloading": {
     "message": "下載中"
@@ -391,7 +388,7 @@
     "message": "等待瀏覽器下載完成"
   },
   "status_waitingProviderPolicy": {
-    "message": "等待網站存取策略"
+    "message": "等待網站存取授權"
   },
   "status_providerActionRequired": {
     "message": "需要網站存取權限"
@@ -403,7 +400,7 @@
     "message": "部分成功"
   },
   "status_failed": {
-    "message": "已失敗"
+    "message": "失敗"
   },
   "status_canceled": {
     "message": "已取消"
@@ -424,7 +421,7 @@
     "message": "網站拒絕存取。請確認能在網站上開啟該章節，然後重試。"
   },
   "downloadError_providerChanged": {
-    "message": "該網站可能已發生變更。"
+    "message": "該網站的頁面結構可能已調整。"
   },
   "downloadError_chapterUnavailable": {
     "message": "該章節已無法使用。"
@@ -492,7 +489,7 @@
     "message": "網站整合"
   },
   "options_activity": {
-    "message": "活動與記錄"
+    "message": "活動與紀錄"
   },
   "options_loadingSettings": {
     "message": "正在載入設定..."
@@ -531,10 +528,10 @@
     "message": "取代原始圖片檔名。"
   },
   "options_suppressSaveAs": {
-    "message": "禁止另存新檔對話框"
+    "message": "略過「另存新檔」對話框"
   },
   "options_suppressSaveAsDesc": {
-    "message": "儲存到瀏覽器設定的下載路徑，無須開啟檔案選擇器"
+    "message": "直接儲存到瀏覽器設定的下載路徑，不開啟檔案選擇器。"
   },
   "options_fileNaming": {
     "message": "檔案命名"
@@ -543,7 +540,7 @@
     "message": "儲存子資料夾路徑"
   },
   "options_directoryPathTemplateDesc": {
-    "message": "在下載位置內建立的資料夾。"
+    "message": "在下載位置內建立的子資料夾路徑。"
   },
   "options_filenameTemplate": {
     "message": "壓縮檔檔名"
@@ -557,7 +554,7 @@
     }
   },
   "options_imageFilenamePadding": {
-    "message": "圖片檔案名補零"
+    "message": "圖片檔名補零"
   },
   "options_imagePaddingAuto": {
     "message": "自動（基於圖片總數）"
@@ -590,7 +587,7 @@
     "message": "ZIP 封存"
   },
   "options_zipArchiveDesc": {
-    "message": "標準壓縮資料夾"
+    "message": "標準壓縮檔"
   },
   "options_noArchive": {
     "message": "不封存"
@@ -599,10 +596,10 @@
     "message": "單獨的圖片檔案"
   },
   "options_noArchiveWarningTitle": {
-    "message": "不封存 + 預設下載會使下載列雜亂"
+    "message": "「不封存」搭配預設下載會讓下載清單產生大量項目"
   },
   "options_noArchiveWarningDesc": {
-    "message": "在預設下載位置使用「不封存」時，每張圖片都會在瀏覽器下載清單中建立一筆記錄。選擇自訂資料夾可集中儲存圖片，無須新增下載記錄。"
+    "message": "在預設下載位置使用「不封存」時，每張圖片都會在瀏覽器下載清單中建立一筆紀錄。選擇自訂資料夾可集中儲存圖片，不佔用下載清單。"
   },
   "options_performance": {
     "message": "效能"
@@ -629,7 +626,7 @@
     "message": "章節延遲 (ms)"
   },
   "options_chapterDelayDesc": {
-    "message": "章節排程之間的等待時間。"
+    "message": "開始下一章前的等待時間。"
   },
   "options_retrySettings": {
     "message": "重試設定"
@@ -640,8 +637,12 @@
   "options_retryProviderWarning": {
     "message": "這項設定超過了適用於 $PROVIDER$ 的建議上限（$LIMIT$ 次重試）。",
     "placeholders": {
-      "provider": { "content": "$1" },
-      "limit": { "content": "$2" }
+      "provider": {
+        "content": "$1"
+      },
+      "limit": {
+        "content": "$2"
+      }
     }
   },
   "options_imageRetries": {
@@ -678,10 +679,10 @@
     "message": "語言"
   },
   "options_uiLanguageDesc": {
-    "message": "套用於 Tako 的側邊欄和設定。擴充功能名稱遵循瀏覽器語言設定。"
+    "message": "套用於 Tako 的側邊面板與設定。擴充功能名稱遵循瀏覽器語言設定。"
   },
   "options_firefoxUiLanguageDesc": {
-    "message": "套用於 Tako 的側邊欄和設定。擴充功能名稱仍由 Firefox 本地化。"
+    "message": "套用於 Tako 的側邊欄與設定。擴充功能名稱仍由 Firefox 在地化。"
   },
   "options_languageAutomatic": {
     "message": "自動（瀏覽器語言）"
@@ -702,7 +703,7 @@
     "message": "下載"
   },
   "options_downloadsDesc": {
-    "message": "管理下載目標和監控活躍任務。"
+    "message": "管理下載位置並查看進行中的任務。"
   },
   "options_downloadDestination": {
     "message": "新任務的預設儲存位置"
@@ -723,7 +724,7 @@
     "message": "完成資料夾設定"
   },
   "options_folderSetupInstructions": {
-    "message": "下載到此資料夾前，請先完成設定。這個分頁會短暫切換至其他頁面，再自動返回。瀏覽器顯示 $CHOICE$ 時，請選擇它。如果只顯示「允許」，請選擇它，等選項頁返回後再開啟權限提示。",
+    "message": "下載到此資料夾前，請先完成設定。這個分頁會短暫跳轉並自動返回。當瀏覽器顯示 $CHOICE$ 時請選擇它；若只顯示「允許」，請先允許，待選項頁返回後再重新開啟權限提示。",
     "placeholders": {
       "choice": {
         "content": "$1"
@@ -743,7 +744,7 @@
     "message": "開啟瀏覽器權限提示"
   },
   "options_folderSetupSaveChanges": {
-    "message": "請先儲存或捨棄其他變更，再繼續。"
+    "message": "請先儲存或放棄其他變更，再繼續。"
   },
   "options_folderSetupOtherTabs": {
     "message": "請關閉其他 Tako 分頁，再試一次。"
@@ -758,7 +759,7 @@
     "message": "瀏覽器授予了暫時存取權限。"
   },
   "options_folderSetupRestartTip": {
-    "message": "如果瀏覽器一直只提供暫時存取權限，請完全結束後重新開啟。回到「選項 → 儲存與檔案」，再次點擊「開啟瀏覽器權限提示」。"
+    "message": "如果瀏覽器一直只提供暫時存取權限，請完全結束後重新開啟，回到「選項 → 儲存與檔案」，再次點選「開啟瀏覽器權限提示」。"
   },
   "options_fsaNoFolderSelectedTitle": {
     "message": "未選擇下載資料夾"
@@ -767,7 +768,7 @@
     "message": "儲存這些設定前，請先選擇資料夾。"
   },
   "options_conflictPolicy": {
-    "message": "現有檔案"
+    "message": "同名檔案處理"
   },
   "options_conflictOverwrite": {
     "message": "覆寫現有檔案"
@@ -810,7 +811,7 @@
     }
   },
   "options_activeDownloads": {
-    "message": "活躍下載"
+    "message": "進行中的下載"
   },
   "options_queued": {
     "message": "排隊中"
@@ -819,7 +820,7 @@
     "message": "已完成"
   },
   "options_failedPartial": {
-    "message": "失敗 / 部分"
+    "message": "失敗 / 部分成功"
   },
   "options_canceled": {
     "message": "已取消"
@@ -1191,7 +1192,7 @@
     }
   },
   "options_usingValue": {
-    "message": " • 使用中：$VALUE$",
+    "message": " • 目前值：$VALUE$",
     "placeholders": {
       "value": {
         "content": "$1"
@@ -1207,7 +1208,7 @@
     }
   },
   "options_usingMs": {
-    "message": " • 使用中：$VALUE$ms",
+    "message": " • 目前值：$VALUE$ms",
     "placeholders": {
       "value": {
         "content": "$1"
@@ -1309,7 +1310,7 @@
     "message": "更新就緒"
   },
   "updateCheck_readyDesc": {
-    "message": "$VERSION$ 已下載。在目前擴充功能工作可以中斷時套用更新。",
+    "message": "$VERSION$ 已下載完成，可在不影響目前下載時套用更新。",
     "placeholders": {
       "version": {
         "content": "$1"
@@ -1328,7 +1329,7 @@
     "message": "一個更新"
   },
   "updateCheck_throttled": {
-    "message": "檢查被限流"
+    "message": "更新檢查過於頻繁"
   },
   "updateCheck_throttledDesc": {
     "message": "瀏覽器限制了頻繁的更新檢查。請稍後再試。"
@@ -1351,7 +1352,7 @@
     "message": "設定已在其他位置變更"
   },
   "options_externalChangesDescription": {
-    "message": "此草稿開啟期間，另一個擴充功能頁面更新了設定。您可以重新載入已儲存的值，或保留編輯並將其合併到最新設定中。"
+    "message": "編輯目前設定期間，另一個擴充功能頁面更新了設定。你可以重新載入已儲存的值，或保留目前編輯並與最新設定合併。"
   },
   "options_externalChangesReload": {
     "message": "重新載入設定"
@@ -1399,7 +1400,7 @@
     "message": "請求節奏"
   },
   "options_pacingPreviewDesc": {
-    "message": "動畫時間經過縮放。請求會等待空閒位置。"
+    "message": "動畫時長已依比例縮放。請求會等待空閒的並行位。"
   },
   "options_noDownloadTasks": {
     "message": "沒有下載任務"
@@ -1426,7 +1427,7 @@
     "message": "不支援檔案系統存取 API"
   },
   "options_toastPermissionDenied": {
-    "message": "權限被拒絕"
+    "message": "未授予權限"
   },
   "options_toastCustomFolderSet": {
     "message": "已選擇資料夾：$NAME$。儲存變更後，新任務將使用此資料夾。",
@@ -1464,16 +1465,16 @@
     "message": "自動（根據圖片總數）"
   },
   "options_padding2": {
-    "message": "2位數（01-99）"
+    "message": "2 位數（01-99）"
   },
   "options_padding3": {
-    "message": "3位數（001-999）"
+    "message": "3 位數（001-999）"
   },
   "options_padding4": {
-    "message": "4位數（0001-9999）"
+    "message": "4 位數（0001-9999）"
   },
   "options_padding5": {
-    "message": "5位數（00001-99999）"
+    "message": "5 位數（00001-99999）"
   },
   "options_openMangaToDownload": {
     "message": "開啟漫畫系列頁面開始下載。"
@@ -1502,7 +1503,7 @@
     "message": "更新就緒"
   },
   "options_updateReadyDesc": {
-    "message": "$VERSION$ 已下載。在當前擴充功能工作可以中斷時套用更新。",
+    "message": "$VERSION$ 已下載完成，可在不影響目前下載時套用更新。",
     "placeholders": {
       "version": {
         "content": "$1"
@@ -1510,7 +1511,7 @@
     }
   },
   "options_checkThrottled": {
-    "message": "檢查被限流"
+    "message": "更新檢查過於頻繁"
   },
   "options_checkThrottledDesc": {
     "message": "瀏覽器限制了頻繁的更新檢查。請稍後再試。"
@@ -1542,7 +1543,7 @@
     "message": "錯誤"
   },
   "options_partial": {
-    "message": "部分"
+    "message": "部分成功"
   },
   "options_taskCompleted": {
     "message": "已完成（$TOTAL$ 章）",
@@ -1658,7 +1659,7 @@
     "message": "此操作無法復原。"
   },
   "options_clearSpecificSeriesDesc": {
-    "message": "刪除單個系列的下載歷史"
+    "message": "刪除單一作品的下載歷史紀錄"
   },
   "options_noHistoryFound": {
     "message": "未找到下載歷史"
@@ -1672,16 +1673,16 @@
     }
   },
   "options_searchSiteIntegrations": {
-    "message": "按名稱或域名搜尋站點整合..."
+    "message": "依名稱或網域搜尋網站整合..."
   },
   "options_cbzFull": {
-    "message": "CBZ（漫畫存檔）"
+    "message": "CBZ（漫畫封存檔）"
   },
   "options_zip": {
     "message": "ZIP"
   },
   "options_noArchiveFull": {
-    "message": "不壓縮（單獨檔案）"
+    "message": "不封存（單獨圖檔）"
   },
   "options_useMacros": {
     "message": "使用巨集如 <SERIES_TITLE>、<CHAPTER_NUMBER>"
@@ -1743,13 +1744,13 @@
     "message": "逗號分隔的值"
   },
   "options_activeThisForm": {
-    "message": "活躍（此表單）"
+    "message": "目前生效（此表單）"
   },
   "options_global": {
     "message": "全域"
   },
   "options_msDelay": {
-    "message": "$DELAY$ 毫秒延遲",
+    "message": "$DELAY$ms 延遲",
     "placeholders": {
       "delay": {
         "content": "$1"
@@ -1768,7 +1769,7 @@
     "message": "自訂下載模式需要先選擇資料夾。"
   },
   "settings_customFolderPermissionDenied": {
-    "message": "所選資料夾的存取權限遭拒。請選擇其他資料夾或授予權限。"
+    "message": "未取得所選資料夾的存取權限。請選擇其他資料夾或重新授權。"
   },
   "settings_customFolderNotFound": {
     "message": "所選的下載資料夾不存在或已被刪除。請選擇有效資料夾。"
@@ -1791,19 +1792,19 @@
     "message": "無法將設定同步到狀態"
   },
   "startDownloadError_staleSeriesContext": {
-    "message": "系列上下文已過期。請重新整理頁面後重試。"
+    "message": "漫畫頁面資訊已過期，請重新整理頁面後重試。"
   },
   "startDownloadError_invalidChapterSelection": {
     "message": "所選章節已失效。請重新選擇後重試。"
   },
   "startDownloadError_integrationDisabled": {
-    "message": "此網站整合已停用。請在選項中啟用後重試。"
+    "message": "此網站整合已停用。請在「選項 → 網站整合」中啟用後重試。"
   },
   "startDownloadError_hostPermissionRequired": {
     "message": "缺少此網站的存取權限。請授予權限後重試。"
   },
   "startDownloadError_folderSetupRequired": {
-    "message": "請在選項 → 儲存與檔案中完成下載資料夾的設定。"
+    "message": "請在「選項 → 儲存與檔案」中完成下載資料夾設定。"
   },
   "startDownloadError_durableStateFailure": {
     "message": "無法將下載儲存至佇列。請重試。"
@@ -1842,7 +1843,7 @@
     "message": "自動讀取 MangaDex 網站設定"
   },
   "mangadexSetting_autoReadMangaDexSettingsDescription": {
-    "message": "可用時使用 MangaDex 網站本機設定。"
+    "message": "若可讀取，則自動套用 MangaDex 網站中的本機設定。"
   },
   "sidepanel_loadingManga": {
     "message": "正在載入漫畫資訊…"
@@ -1868,7 +1869,9 @@
   "sidepanel_seriesHostPermissionRequired": {
     "message": "請在瀏覽器的擴充功能設定中允許 Tako 存取 $HOST$，然後重試。",
     "placeholders": {
-      "host": { "content": "$1" }
+      "host": {
+        "content": "$1"
+      }
     }
   },
   "sidepanel_firefoxSeriesHostPermissionRequired": {
@@ -2018,7 +2021,7 @@
     "message": "資料夾無法使用時使用瀏覽器下載"
   },
   "options_allowChromeFallbackHelp": {
-    "message": "適用於新工作。僅在工作首次嘗試寫入所選資料夾之前自動切換。"
+    "message": "適用於新任務。僅在任務首次嘗試寫入所選資料夾之前自動切換。"
   },
   "destination_chromeFallback": {
     "message": "已切換至瀏覽器下載"
@@ -2033,22 +2036,22 @@
     "message": "最近"
   },
   "sidepanel_navigation": {
-    "message": "側欄導覽"
+    "message": "側邊面板導覽"
   },
   "sidepanel_inProgress": {
     "message": "進行中"
   },
   "sidepanel_upNext": {
-    "message": "接下來"
+    "message": "等待下載"
   },
   "sidepanel_noActiveDownloads": {
-    "message": "目前沒有下載中的工作。"
+    "message": "目前沒有進行中的任務。"
   },
   "sidepanel_noRecentDownloads": {
     "message": "尚未儲存任何章節。"
   },
   "sidepanel_viewHistoryOptions": {
-    "message": "在選項中檢視記錄"
+    "message": "在選項中檢視紀錄"
   },
   "sidepanel_savedCount": {
     "message": "已儲存 $value1$/$value2$",
@@ -2062,7 +2065,7 @@
     }
   },
   "sidepanel_taskPercent": {
-    "message": "工作已完成 $value1$%",
+    "message": "任務已完成 $value1$%",
     "placeholders": {
       "value1": {
         "content": "$1"
@@ -2117,22 +2120,22 @@
     }
   },
   "sidepanel_cancelTask": {
-    "message": "取消工作"
+    "message": "取消任務"
   },
   "sidepanel_cancelTaskQuestion": {
-    "message": "取消此工作？"
+    "message": "取消此任務？"
   },
   "sidepanel_cancelTaskNote": {
     "message": "已儲存的檔案會保留，已交給瀏覽器的下載會繼續。"
   },
   "sidepanel_firefoxCancelTaskNote": {
-    "message": "已儲存的檔案會保留，已交給 Firefox 的傳輸會繼續。"
+    "message": "已儲存的檔案會保留，已交給 Firefox 的下載會繼續。"
   },
   "sidepanel_keepDownloading": {
     "message": "繼續下載"
   },
   "sidepanel_reorderTask": {
-    "message": "調整工作順序"
+    "message": "調整任務順序"
   },
   "sidepanel_queuePosition": {
     "message": "佇列位置"
@@ -2141,7 +2144,7 @@
     "message": "移動"
   },
   "sidepanel_queueChanged": {
-    "message": "佇列已變更，請重新移動工作。"
+    "message": "佇列已變更，請重新移動任務。"
   },
   "sidepanel_undoExpired": {
     "message": "復原已過期。"
@@ -2153,7 +2156,7 @@
     "message": "收起詳細資料"
   },
   "sidepanel_reviewSelection": {
-    "message": "檢查所選章節"
+    "message": "檢視已選章節"
   },
   "sidepanel_clearSelection": {
     "message": "清除選取"
@@ -2180,10 +2183,10 @@
     "message": "剛剛"
   },
   "sidepanel_restartTaskQuestion": {
-    "message": "重新開始此工作？"
+    "message": "重新開始此任務？"
   },
   "sidepanel_duplicateWarning": {
-    "message": "重新開始可能產生重複檔案，請先檢查瀏覽器下載記錄。"
+    "message": "重新開始可能產生重複檔案，請先檢查瀏覽器下載紀錄。"
   },
   "sidepanel_restartAnyway": {
     "message": "仍要重新開始"
@@ -2236,10 +2239,10 @@
     "message": "章節"
   },
   "sidepanel_closeReview": {
-    "message": "關閉檢查"
+    "message": "關閉已選清單"
   },
   "sidepanel_hideReview": {
-    "message": "收起檢查"
+    "message": "收合已選清單"
   },
   "sidepanel_stageDownloading": {
     "message": "下載中"
@@ -2297,7 +2300,7 @@
     "message": "開啟下載資料夾"
   },
   "sidepanel_chapterResults": {
-    "message": "章節結果"
+    "message": "章節下載詳情"
   },
   "options_decreaseValue": {
     "message": "減少$label$",
@@ -2472,10 +2475,42 @@
   "diagnostics_sharing": {
     "message": "分享前請先檢查報告內容。"
   },
+  "notification_downloadPartialTitle": {
+    "message": "下載部分完成"
+  },
+  "notification_downloadFailedTitle": {
+    "message": "下載失敗"
+  },
+  "notification_chaptersFailed": {
+    "message": "$FAILED$/$TOTAL$ 章下載失敗",
+    "placeholders": {
+      "failed": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_updateCheckUnsupportedDesc": {
+    "message": "目前瀏覽器不支援手動檢查擴充功能更新。"
+  },
+  "options_updateCheckUnknownErrorDesc": {
+    "message": "瀏覽器無法完成更新檢查。"
+  },
   "diagnostics_firefoxSidebar": {
     "message": "側邊欄"
   },
   "diagnostics_firefoxBackgroundFrame": {
     "message": "背景處理框架"
+  },
+  "options_imageScope": {
+    "message": "圖片"
+  },
+  "options_imageScopeLower": {
+    "message": "圖片"
+  },
+  "options_chapterScopeLower": {
+    "message": "章節"
   }
 }

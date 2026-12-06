@@ -169,7 +169,7 @@
     }
   },
   "sidepanel_volumeToggleAria": {
-    "message": "Toggle volume $TITLE$",
+    "message": "Toggle $TITLE$",
     "placeholders": {
       "title": {
         "content": "$1"
@@ -177,7 +177,7 @@
     }
   },
   "sidepanel_volumeSelectAllAria": {
-    "message": "Select all $COUNT$ chapters in volume $TITLE$",
+    "message": "Select all $COUNT$ chapters in $TITLE$",
     "placeholders": {
       "title": {
         "content": "$1"
@@ -284,7 +284,7 @@
     "message": "Stops this task’s remaining work. Downloads already accepted by the browser continue. Manage them in Browser Downloads."
   },
   "sidepanel_firefoxCancelProgressWarning": {
-    "message": "Stops this task’s remaining work. Downloads already accepted by Firefox continue; manage them in Firefox Downloads."
+    "message": "Stops this task’s remaining work. Downloads already accepted by Firefox continue. Manage them in Firefox Downloads."
   },
   "sidepanel_chapterDownloading": {
     "message": "$COUNT$ $UNIT$ downloading",
@@ -602,7 +602,7 @@
     "message": "No archive + default downloads can clutter the download shelf"
   },
   "options_noArchiveWarningDesc": {
-    "message": "Using \"No archive\" with the default download location creates a separate entry in Browser Downloads for every image. Choose a custom folder to keep those images together without adding entries."
+    "message": "Using “No Archive” with the default download location creates a separate entry in Browser Downloads for every image. Choose a custom folder to keep those images together without adding entries."
   },
   "options_performance": {
     "message": "Performance"
@@ -629,7 +629,7 @@
     "message": "Chapter Delay (ms)"
   },
   "options_chapterDelayDesc": {
-    "message": "Wait time between chapter dispatches."
+    "message": "Wait time before starting the next chapter."
   },
   "options_retrySettings": {
     "message": "Retry Settings"
@@ -640,8 +640,12 @@
   "options_retryProviderWarning": {
     "message": "This exceeds the recommended limit of $LIMIT$ retries for $PROVIDER$.",
     "placeholders": {
-      "provider": { "content": "$1" },
-      "limit": { "content": "$2" }
+      "provider": {
+        "content": "$1"
+      },
+      "limit": {
+        "content": "$2"
+      }
     }
   },
   "options_imageRetries": {
@@ -672,7 +676,7 @@
     "message": "Interface"
   },
   "options_interfacePreferencesDesc": {
-    "message": "Choose the language and motion used in Tako's extension pages."
+    "message": "Choose the language and motion used in Tako’s extension pages."
   },
   "options_uiLanguage": {
     "message": "Language"
@@ -681,7 +685,7 @@
     "message": "Applies to Tako’s side panel and settings. The extension name follows the browser language."
   },
   "options_firefoxUiLanguageDesc": {
-    "message": "Applies to Tako's sidebar and settings. Firefox continues to localize the extension name."
+    "message": "Applies to Tako’s sidebar and settings. Firefox continues to localize the extension name."
   },
   "options_languageAutomatic": {
     "message": "Automatic (browser language)"
@@ -776,7 +780,7 @@
     "message": "Keep both files"
   },
   "options_conflictPolicyHelp": {
-    "message": "This policy applies to both browser Downloads and custom folders."
+    "message": "This policy applies to both Browser Downloads and custom folders."
   },
   "options_currentFolder": {
     "message": "Current folder: $NAME$",
@@ -1794,13 +1798,13 @@
     "message": "Failed to sync settings to state"
   },
   "startDownloadError_staleSeriesContext": {
-    "message": "The series context is stale. Refresh the page and try again."
+    "message": "This manga page is out of date. Refresh the page and try again."
   },
   "startDownloadError_invalidChapterSelection": {
     "message": "The selected chapters are no longer valid. Reselect them and try again."
   },
   "startDownloadError_integrationDisabled": {
-    "message": "This site integration is disabled. Enable it in the options and try again."
+    "message": "This site integration is disabled. Enable it in Options and try again."
   },
   "startDownloadError_hostPermissionRequired": {
     "message": "Host access for this site is missing. Grant permission and try again."
@@ -1871,7 +1875,9 @@
   "sidepanel_seriesHostPermissionRequired": {
     "message": "Allow Tako to access $HOST$ in your browser’s extension settings, then retry.",
     "placeholders": {
-      "host": { "content": "$1" }
+      "host": {
+        "content": "$1"
+      }
     }
   },
   "sidepanel_firefoxSeriesHostPermissionRequired": {
@@ -2003,7 +2009,7 @@
     "message": "The browser’s file save could not be confirmed. Retrying may create duplicate files."
   },
   "downloadError_firefoxOutputUnconfirmed": {
-    "message": "Firefox file saving could not be confirmed. Retrying may create duplicate files."
+    "message": "Firefox’s file save could not be confirmed. Retrying may create duplicate files."
   },
   "taskFolder_originalUnavailable": {
     "message": "This task’s original destination is unavailable. Create a new task."
@@ -2484,10 +2490,42 @@
   "diagnostics_sharing": {
     "message": "Review the report before sharing it."
   },
+  "notification_downloadPartialTitle": {
+    "message": "Download partially complete"
+  },
+  "notification_downloadFailedTitle": {
+    "message": "Download failed"
+  },
+  "notification_chaptersFailed": {
+    "message": "$FAILED$/$TOTAL$ chapters failed",
+    "placeholders": {
+      "failed": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_updateCheckUnsupportedDesc": {
+    "message": "This browser does not support manual extension update checks."
+  },
+  "options_updateCheckUnknownErrorDesc": {
+    "message": "The browser could not complete the update check."
+  },
   "diagnostics_firefoxSidebar": {
     "message": "Sidebar"
   },
   "diagnostics_firefoxBackgroundFrame": {
     "message": "Background frame"
+  },
+  "options_imageScope": {
+    "message": "Image"
+  },
+  "options_imageScopeLower": {
+    "message": "image"
+  },
+  "options_chapterScopeLower": {
+    "message": "chapter"
   }
 }

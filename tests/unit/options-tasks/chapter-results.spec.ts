@@ -65,7 +65,7 @@ it("renders chapter progress and errors for each supported result state", () => 
   expect(html).toContain(">Downloading<")
   expect(html).toContain(`>${t("status_partialSuccess")}<`)
   expect(html).toContain(">Failed<")
-  expect(html).toContain(">canceled<")
+  expect(html).toContain(">Canceled<")
   expect(html).toContain(">Skipped<")
   expect(html).toContain(t("options_imagesFailed", ["2", "3", "1"]))
   expect(html).toContain("The network connection is unavailable.")

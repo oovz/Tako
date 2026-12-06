@@ -169,7 +169,7 @@
     }
   },
   "sidepanel_volumeToggleAria": {
-    "message": "$TITLE$권 펼치기 또는 접기",
+    "message": "$TITLE$ 펼치기 또는 접기",
     "placeholders": {
       "title": {
         "content": "$1"
@@ -177,7 +177,7 @@
     }
   },
   "sidepanel_volumeSelectAllAria": {
-    "message": "$TITLE$권의 챕터 $COUNT$개 모두 선택",
+    "message": "$TITLE$의 챕터 $COUNT$개 모두 선택",
     "placeholders": {
       "title": {
         "content": "$1"
@@ -284,16 +284,13 @@
     "message": "이 작업의 남은 처리를 중단합니다. 브라우저가 이미 접수한 다운로드는 계속되며, 브라우저 다운로드에서 관리할 수 있습니다."
   },
   "sidepanel_firefoxCancelProgressWarning": {
-    "message": "이 작업의 남은 처리를 중단합니다. Firefox이 이미 접수한 다운로드는 계속되며, Firefox 다운로드에서 관리할 수 있습니다."
+    "message": "이 작업의 남은 처리를 중단합니다. Firefox가 이미 접수한 다운로드는 계속되며, Firefox 다운로드에서 관리할 수 있습니다."
   },
   "sidepanel_chapterDownloading": {
-    "message": "$COUNT$ $UNIT$ 다운로드 중",
+    "message": "챕터 $COUNT$개 다운로드 중",
     "placeholders": {
       "count": {
         "content": "$1"
-      },
-      "unit": {
-        "content": "$2"
       }
     }
   },
@@ -421,7 +418,7 @@
     "message": "사이트에서 요청을 제한하고 있습니다. 나중에 다시 시도하세요."
   },
   "downloadError_providerAccessDenied": {
-    "message": "사이트에서 접근을 거부했습니다. 사이트에서 회차를 열 수 있는지 확인한 다음 다시 시도하세요."
+    "message": "사이트에서 접근을 거부했습니다. 사이트에서 챕터를 열 수 있는지 확인한 다음 다시 시도하세요."
   },
   "downloadError_providerChanged": {
     "message": "사이트가 변경되었을 수 있습니다."
@@ -602,7 +599,7 @@
     "message": "기본 다운로드 위치에 개별 파일을 저장하면 다운로드 목록이 많아집니다"
   },
   "options_noArchiveWarningDesc": {
-    "message": "기본 다운로드 위치에서 \"압축 안 함\"을 사용하면 이미지마다 브라우저 다운로드 항목이 생성됩니다. 다운로드 항목을 추가하지 않고 이미지를 한곳에 저장하려면 사용자 지정 폴더를 선택하세요."
+    "message": "기본 다운로드 위치에서 ‘압축 안 함’을 사용하면 이미지마다 브라우저 다운로드 항목이 생성됩니다. 다운로드 목록에 항목을 추가하지 않고 이미지를 한곳에 저장하려면 사용자 지정 폴더를 선택하세요."
   },
   "options_performance": {
     "message": "성능"
@@ -640,8 +637,12 @@
   "options_retryProviderWarning": {
     "message": "$PROVIDER$에 대한 권장 재시도 횟수인 $LIMIT$회를 초과합니다.",
     "placeholders": {
-      "provider": { "content": "$1" },
-      "limit": { "content": "$2" }
+      "provider": {
+        "content": "$1"
+      },
+      "limit": {
+        "content": "$2"
+      }
     }
   },
   "options_imageRetries": {
@@ -681,7 +682,7 @@
     "message": "Tako 사이드 패널과 설정에 적용됩니다. 확장 프로그램 이름은 브라우저 언어 설정을 따릅니다."
   },
   "options_firefoxUiLanguageDesc": {
-    "message": "Tako 사이드바과 설정에 적용됩니다. 확장 프로그램 이름은 Firefox의 언어 설정을 따릅니다."
+    "message": "Tako 사이드바와 설정에 적용됩니다. 확장 프로그램 이름은 Firefox의 언어 설정을 따릅니다."
   },
   "options_languageAutomatic": {
     "message": "자동(브라우저 언어)"
@@ -752,13 +753,13 @@
     "message": "현재 폴더 다운로드가 끝난 후 다시 시도하세요."
   },
   "options_folderSetupUnavailable": {
-    "message": "지속적인 폴더 액세스를 확인하지 못했습니다. 다시 시도하세요."
+    "message": "지속적인 폴더 접근 권한을 확인하지 못했습니다. 다시 시도하세요."
   },
   "options_folderSetupTemporary": {
-    "message": "브라우저가 임시 액세스를 허용했습니다."
+    "message": "브라우저가 임시 접근 권한을 허용했습니다."
   },
   "options_folderSetupRestartTip": {
-    "message": "임시 액세스만 계속 허용되는 경우 브라우저를 완전히 종료한 뒤 다시 실행하세요. 옵션의 ‘저장 및 파일’로 돌아가 ‘브라우저 권한 요청 열기’를 다시 클릭하세요."
+    "message": "임시 접근 권한만 계속 허용되는 경우 브라우저를 완전히 종료한 뒤 다시 실행하세요. 옵션 → ‘저장 및 파일’로 돌아가 ‘브라우저 권한 요청 열기’를 다시 클릭하세요."
   },
   "options_fsaNoFolderSelectedTitle": {
     "message": "다운로드 폴더를 선택하지 않았습니다"
@@ -1851,7 +1852,7 @@
     "message": "만화 정보를 불러오는 중…"
   },
   "sidepanel_loadingChapters": {
-    "message": "회차를 불러오는 중…"
+    "message": "챕터를 불러오는 중…"
   },
   "sidepanel_retryingSeries": {
     "message": "다시 시도 중…"
@@ -1869,13 +1870,15 @@
     "message": "사이트에서 접근을 거부했습니다. 사이트에서 작품을 열 수 있는지 확인한 다음 다시 시도하세요."
   },
   "sidepanel_seriesHostPermissionRequired": {
-    "message": "브라우저의 확장 프로그램 설정에서 Tako에 $HOST$ 액세스 권한을 허용한 다음 다시 시도하세요.",
+    "message": "브라우저의 확장 프로그램 설정에서 Tako에 $HOST$ 접근 권한을 허용한 다음 다시 시도하세요.",
     "placeholders": {
-      "host": { "content": "$1" }
+      "host": {
+        "content": "$1"
+      }
     }
   },
   "sidepanel_firefoxSeriesHostPermissionRequired": {
-    "message": "Firefox 부가 기능 관리자에서 Tako에 $HOST$ 액세스 권한을 허용한 다음 다시 시도하세요.",
+    "message": "Firefox 부가 기능 관리자에서 Tako에 $HOST$ 접근 권한을 허용한 다음 다시 시도하세요.",
     "placeholders": {
       "host": {
         "content": "$1"
@@ -1940,7 +1943,7 @@
     "message": "브라우저 다운로드로 전송 중"
   },
   "progressStage_sendingToFirefox": {
-    "message": "Firefox으로 전송 중"
+    "message": "Firefox로 전송 중"
   },
   "progressStage_savingToFolder": {
     "message": "폴더에 저장 중"
@@ -2045,7 +2048,7 @@
     "message": "최근"
   },
   "sidepanel_navigation": {
-    "message": "측면 패널 탐색"
+    "message": "사이드 패널 탐색"
   },
   "sidepanel_inProgress": {
     "message": "진행 중"
@@ -2135,10 +2138,10 @@
     "message": "이 작업을 취소할까요?"
   },
   "sidepanel_cancelTaskNote": {
-    "message": "저장된 파일은 유지되며 브라우저로 전달된 전송은 계속됩니다."
+    "message": "저장된 파일은 유지되며 브라우저로 전달된 다운로드는 계속됩니다."
   },
   "sidepanel_firefoxCancelTaskNote": {
-    "message": "저장된 파일은 유지되며 Firefox으로 전달된 전송은 계속됩니다."
+    "message": "저장된 파일은 유지되며 Firefox로 전달된 다운로드는 계속됩니다."
   },
   "sidepanel_keepDownloading": {
     "message": "다운로드 계속"
@@ -2198,7 +2201,7 @@
     "message": "다시 시작하면 파일이 중복될 수 있습니다. 먼저 브라우저 다운로드를 확인하세요."
   },
   "sidepanel_restartAnyway": {
-    "message": "다시 시작"
+    "message": "그래도 다시 시작"
   },
   "common_close": {
     "message": "닫기"
@@ -2228,7 +2231,7 @@
     "message": "이 챕터들을 다시 시도할까요?"
   },
   "sidepanel_retryAnyway": {
-    "message": "다시 시도"
+    "message": "그래도 다시 시도"
   },
   "sidepanel_historyReadFailed": {
     "message": "기록을 불러오지 못했습니다."
@@ -2328,7 +2331,7 @@
     }
   },
   "options_macroSeries": {
-    "message": "시리즈"
+    "message": "작품"
   },
   "options_macroChapterTitle": {
     "message": "챕터 제목"
@@ -2340,10 +2343,10 @@
     "message": "권 번호"
   },
   "options_macroChapterTwoDigits": {
-    "message": "챕터 번호 (02)"
+    "message": "챕터 번호(02)"
   },
   "options_macroChapterThreeDigits": {
-    "message": "챕터 번호 (002)"
+    "message": "챕터 번호(002)"
   },
   "options_fileNamingAndContents": {
     "message": "파일 이름 및 내용"
@@ -2484,10 +2487,42 @@
   "diagnostics_sharing": {
     "message": "공유하기 전에 보고서를 검토하세요."
   },
+  "notification_downloadPartialTitle": {
+    "message": "일부 다운로드 완료"
+  },
+  "notification_downloadFailedTitle": {
+    "message": "다운로드 실패"
+  },
+  "notification_chaptersFailed": {
+    "message": "챕터 $FAILED$/$TOTAL$개 실패",
+    "placeholders": {
+      "failed": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_updateCheckUnsupportedDesc": {
+    "message": "이 브라우저는 수동 확장 프로그램 업데이트 확인을 지원하지 않습니다."
+  },
+  "options_updateCheckUnknownErrorDesc": {
+    "message": "브라우저에서 업데이트 확인을 완료하지 못했습니다."
+  },
   "diagnostics_firefoxSidebar": {
     "message": "사이드바"
   },
   "diagnostics_firefoxBackgroundFrame": {
     "message": "백그라운드 프레임"
+  },
+  "options_imageScope": {
+    "message": "이미지"
+  },
+  "options_imageScopeLower": {
+    "message": "이미지"
+  },
+  "options_chapterScopeLower": {
+    "message": "챕터"
   }
 }

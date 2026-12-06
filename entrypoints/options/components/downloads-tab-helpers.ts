@@ -4,7 +4,7 @@ import {
   getCompletedSaveConfirmedAt,
   getOutputResultLabel,
 } from "@/src/runtime/output-result-presentation"
-import { t } from "@/src/runtime/i18n"
+import { getUILanguage, t } from "@/src/runtime/i18n"
 
 export interface DownloadTaskBuckets {
   activeTasks: DownloadTaskState[]
@@ -145,7 +145,7 @@ export function getTaskStatusBadge(
 }
 
 export function formatTaskTimestamp(timestamp: number): string {
-  return new Date(timestamp).toLocaleString()
+  return new Date(timestamp).toLocaleString(getUILanguage().replace("_", "-"))
 }
 
 export function getChapterImageSummary(
@@ -197,6 +197,8 @@ export function formatChapterStatusLabel(
       return t("status_queued")
     case "skipped":
       return t("status_skipped")
+    case "canceled":
+      return t("status_canceled")
     default:
       return status
   }

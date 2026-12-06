@@ -198,6 +198,7 @@ function VolumeHeaderRow({
       : raw.toLowerCase().startsWith(generic.toLowerCase() + ":")
         ? raw.slice(generic.length + 1).trim()
         : raw
+  const ariaTitle = subtitle ? `${label}: ${subtitle}` : label
   return (
     <div
       className="manga-volume-header"
@@ -209,9 +210,7 @@ function VolumeHeaderRow({
         type="button"
         className="manga-volume-toggle"
         aria-expanded={row.isExpanded}
-        aria-label={t("sidepanel_volumeToggleAria", [
-          subtitle ? label + ": " + subtitle : label,
-        ])}
+        aria-label={t("sidepanel_volumeToggleAria", [ariaTitle])}
         disabled={isEnqueuing || row.chapterCount === 0}
         onClick={() => onToggleGroup(row.groupKey)}
       >
@@ -227,7 +226,7 @@ function VolumeHeaderRow({
         checked={row.selectionState}
         disabled={isEnqueuing || row.selectableChapterCount === 0}
         aria-label={t("sidepanel_volumeSelectAllAria", [
-          row.title,
+          ariaTitle,
           String(row.chapterCount),
         ])}
         onCheckedChange={() => onVolumeSelectAll(row.groupId)}
