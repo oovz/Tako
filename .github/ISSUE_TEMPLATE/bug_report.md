@@ -26,7 +26,7 @@ What you saw instead.
 
 ## Environment
 
-- Chrome version:
+- Browser name and version:
 - Tako version:
 - OS:
 - Site you were downloading from:

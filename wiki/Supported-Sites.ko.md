@@ -36,7 +36,7 @@ MangaDex는 기본적으로 꺼져 있습니다. 작품 페이지를 열기 전�
 
 - **zaimanhua (再漫画):** 같은 작품과 챕터의 기록을 `www.zaimanhua.com`과 `manhua.zaimanhua.com`에서 공유합니다.
 - **copy3000 (拷貝漫畫):** 같은 작품과 챕터의 기록을 `www.copy3000.com`과 `www.copy4000.com`에서 공유합니다.
-- **MangaHere:** `newm.mangahere.cc`를 여세요. 이전 `m.mangahere.cc` 리더는 지원하지 않습니다.
+- **MangaHere:** `newm.mangahere.cc`를 여세요. 이전 `m.mangahere.cc` 뷰어는 지원하지 않습니다.
 - **MangaNato와 MangaKakalot:** **옵션 → 사이트 연동**에서 각각 켜거나 끌 수 있으며 챕터 기록도 별개입니다.
 - **ManHuaGui (看漫画/漫画柜):** `www.manhuagui.com`과 `manhuagui.com`을 모두 인식합니다. 만화 상세 페이지를 열어 챕터를 선택하세요.
 
@@ -64,5 +64,3 @@ Tako가 작품을 찾지 못하면 위 표의 페이지 유형을 확인하세�
 ## 다른 사이트 요청
 
 [GitHub에서 사이트 지원을 제안하세요](https://github.com/oovz/Tako/issues/new?template=feature_request.md). 기여자는 [사이트 연동 가이드](Site-Integration-Guide.ko)를 참고해 지원을 추가할 수 있습니다.
-
-> 이 페이지는 [영어 원문](Supported-Sites)을 기계 번역한 문서입니다.

@@ -22,9 +22,9 @@ pnpm new:site-integration <id> --name "Native Site Name" --english-name "English
 
 使用 `integrationHttpClient` 發送請求，使用 `fetchImageWithStallDetection` 取得圖片。傳遞取消訊號、速率設定、位元組進度與資源管理參數。每個請求只排程一次。
 
-請保留請求失敗時的 HTTP 狀態碼，讓 Tako 判斷是否需要重試。如果由網站整合自行重試，請使用任務設定的重試次數，並限制每次嘗試。在定義檔中設定 `retryWarningThresholds` 後，若圖片或章節的重試次數超過建議值，選項頁就會顯示提示。
+請保留請求失敗時的 HTTP 狀態碼，讓 Tako 判斷是否需要重試。如果由網站整合自行重試，請遵守任務設定的重試次數，並為每次嘗試設定逾時與上限。在定義檔中設定 `retryWarningThresholds` 後，若圖片或章節的重試次數超過建議值，選項頁就會顯示提示。
 
-在配置資源或進行特殊權限操作前，先驗證回應大小、圖片尺寸、頁數及網站提供的網址。轉換作業必須預留所需資源，並在成功、失敗或取消時釋放。
+在配置記憶體或執行受權限保護的操作前，先驗證回應大小、圖片尺寸、頁數及網站回傳的網址。轉換作業必須預留所需資源，並在成功、失敗或取消時釋放。
 
 只申請必要的網站存取權限。可執行程式碼須隨擴充功能打包；不要執行網站回應中的程式碼，也不要將憑證寫入日誌。
 
@@ -51,13 +51,13 @@ pnpm test:unit
 
 在 `customSettings` 宣告具型別的設定。請在全部五種語系目錄中補齊所引用的標籤、說明與選項標籤：`en`、`ja`、`zh_CN`、`zh_TW` 與 `ko`。
 
-發布新的網站整合時，請把網站加進五種語言的 README 和[支援網站](Supported-Sites.zh-TW)清單。如有影響下載的存取條件或復原步驟，請寫進[疑難排解](Troubleshooting.zh-TW)。
+發布新的網站整合時，請把網站加進五種語言的 README 和[支援網站](Supported-Sites.zh-TW)清單，新增對應的 `wiki/Save-From-<Site>.md` 頁面，並更新 `wiki/_Sidebar.md`。如有影響下載的存取條件或復原步驟，請寫進[疑難排解](Troubleshooting.zh-TW)。
 
 ## 選用能力
 
 ### 瀏覽器 API
 
-網路請求使用網站整合的輔助函式，頁面探針和工作階段規則在 `definition.json` 中宣告。使用通用的 WebExtension API 時，從 `wxt/browser` 匯入 `browser`。在支援的 Chrome 和 Firefox 版本中確認 API 所需的權限、可用的執行環境和回傳值。瀏覽器專用 API 由對應功能的程式碼呼叫，呼叫前先檢查建置目標或 API 是否可用。
+網路請求使用網站整合的輔助函式，頁面探測和工作階段規則在 `definition.json` 中宣告。使用通用的 WebExtension API 時，從 `wxt/browser` 匯入 `browser`。在支援的 Chrome、Edge 和 Firefox 版本中確認 API 所需的權限、可用的執行環境和回傳值。瀏覽器專用 API 由對應功能的程式碼呼叫，呼叫前先檢查建置目標或 API 是否可用。
 
 ### 單次頁面探測
 
@@ -69,7 +69,7 @@ pnpm test:unit
 
 ### 圖片轉換
 
-在定義檔中宣告圖片轉換，並在離屏執行階段實作。測試分格、圖塊與頁面順序。封面需要不同的圖片處理時，實作 `cover.downloadImage`。
+在定義檔中宣告圖片轉換，並在螢幕外文件（offscreen）執行階段實作。測試分格、圖塊與頁面順序。封面需要不同的圖片處理時，實作 `cover.downloadImage`。
 
 ### 網站提供的圖片伺服器
 

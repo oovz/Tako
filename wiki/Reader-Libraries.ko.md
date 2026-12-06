@@ -38,4 +38,4 @@ CBZ 최상위에 있는 `ComicInfo.xml`에는 작품명(`Series`), 챕터 제목
 - 글 작가, 그림 작가, 출판사, 출판 브랜드, 스캔 정보는 `Writer`, `Penciller`, `Publisher`, `Imprint`, `ScanInformation`에 담깁니다.
 - 줄거리, 장르, 언어, 연령 등급, 독자 평점, 흑백 여부는 `Summary`, `Genre`, `LanguageISO`, `AgeRating`, `CommunityRating`, `BlackAndWhite`에 담깁니다.
 
-리더마다 화면에 표시하는 항목이 다릅니다. 다른 정리 방법은 [폴더 및 파일 이름 템플릿](Template-Macros.ko)을 참고하세요.
+리더마다 화면에 표시하는 항목이 다릅니다. 다른 정리 방법은 [폴더와 파일 이름 템플릿](Template-Macros.ko)을 참고하세요.

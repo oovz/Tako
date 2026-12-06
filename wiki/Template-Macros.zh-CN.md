@@ -31,14 +31,16 @@ TMD/Example Manga/Chapter 1.cbz
 
 | 目标                   | 目录模板                            | 文件名模板                                   |
 | ---------------------- | ----------------------------------- | -------------------------------------------- |
-| 按系列分组             | `TMD/<SERIES_TITLE>`                | `<CHAPTER_TITLE>`                            |
-| 先按网站、再按系列分组 | `<INTEGRATION_NAME>/<SERIES_TITLE>` | `<CHAPTER_TITLE>`                            |
+| 按作品分组             | `TMD/<SERIES_TITLE>`                | `<CHAPTER_TITLE>`                            |
+| 先按网站、再按作品分组 | `<INTEGRATION_NAME>/<SERIES_TITLE>` | `<CHAPTER_TITLE>`                            |
 | 按下载月份分组         | `<YYYY>/<MM>/<SERIES_TITLE>`        | `<CHAPTER_TITLE>`                            |
 | 添加章节编号           | `TMD/<SERIES_TITLE>`                | `Ch.<CHAPTER_NUMBER_PAD3> - <CHAPTER_TITLE>` |
 
-带编号的名称需要网站提供章节编号。如果网站未提供，请使用默认的标题模板。 要把整部作品加入 Komga、Kavita 或 Mihon，可以照着[漫画阅读器的目录示例](Reader-Libraries.zh-CN)设置。
+带编号的名称需要网站提供章节编号。如果网站未提供，请使用默认的标题模板。要把整部作品加入 Komga、Kavita 或 Mihon，可以照着[漫画阅读器的目录示例](Reader-Libraries.zh-CN)设置。
 
 ## 可用宏
+
+选项页中提供 `<SERIES_TITLE>`、`<CHAPTER_TITLE>`、`<CHAPTER_NUMBER>`、`<VOLUME_NUMBER>`、`<CHAPTER_NUMBER_PAD2>` 和 `<CHAPTER_NUMBER_PAD3>` 的快捷插入按钮；下方其余宏可以直接手动输入到模板框中。
 
 ### 日期宏
 
@@ -50,27 +52,27 @@ TMD/Example Manga/Chapter 1.cbz
 | `<MM>`   | 两位月份 | `05`   |
 | `<DD>`   | 两位日期 | `12`   |
 
-### 网站与系列宏
+### 网站与作品宏
 
 | 宏                   | 含义                        | 可用情况         |
 | -------------------- | --------------------------- | ---------------- |
 | `<INTEGRATION_NAME>` | 站点标识符，例如 `mangadex` | 队列下载可用     |
-| `<SERIES_TITLE>`     | 漫画或系列标题              | 队列下载可用     |
+| `<SERIES_TITLE>`     | 漫画或作品标题              | 队列下载可用     |
 | `<PUBLISHER>`        | 出版社名称                  | 取决于网站元数据 |
 
 ### 章节与卷宏
 
-| 宏                      | 含义                   | 示例                 |
-| ----------------------- | ---------------------- | -------------------- |
-| `<CHAPTER_TITLE>`       | 章节标题               | `Chapter 1`          |
-| `<CHAPTER_NUMBER>`      | 章节编号               | `15.5`               |
-| `<CHAPTER_NUMBER_PAD2>` | 补足至少两位的章节编号 | `01`                 |
-| `<CHAPTER_NUMBER_PAD3>` | 补足至少三位的章节编号 | `001`                |
-| `<VOLUME_NUMBER>`       | 卷编号                 | `5`                  |
-| `<VOLUME_NUMBER_PAD2>`  | 补足至少两位的卷编号   | `05`                 |
-| `<VOLUME_TITLE>`        | 卷标题                 | 目前在队列下载中为空 |
+| 宏                      | 含义                   | 示例             |
+| ----------------------- | ---------------------- | ---------------- |
+| `<CHAPTER_TITLE>`       | 章节标题               | `Chapter 1`      |
+| `<CHAPTER_NUMBER>`      | 章节编号               | `15.5`           |
+| `<CHAPTER_NUMBER_PAD2>` | 补足至少两位的章节编号 | `01`             |
+| `<CHAPTER_NUMBER_PAD3>` | 补足至少三位的章节编号 | `001`            |
+| `<VOLUME_NUMBER>`       | 卷编号                 | `5`              |
+| `<VOLUME_NUMBER_PAD2>`  | 补足至少两位的卷编号   | `05`             |
+| `<VOLUME_TITLE>`        | 卷标题                 | 在队列下载中为空 |
 
-队列下载可使用章节标题。章节编号和卷编号取决于网站元数据。模板编辑器识别 `<VOLUME_TITLE>`，但队列下载目前会将它留空；有卷编号时可以使用对应的数字宏。
+队列下载可使用章节标题。章节编号和卷编号取决于网站元数据。模板编辑器识别 `<VOLUME_TITLE>`，但队列下载会将其留空；有卷编号时请使用对应的数字宏。
 
 ## 缺失值
 
@@ -80,8 +82,6 @@ TMD/Example Manga/Chapter 1.cbz
 
 ## 保存更改
 
-编辑模板后，点击**保存更改**。修改适用于新任务；队列中的任务以及重试、重新开始的任务会保留原先记录的目标路径。浏览器的保存对话框或已有文件处理设置仍可能影响最终文件名。
+编辑模板后，点击**保存更改**。修改适用于新任务；已在队列中的任务以及重试、重新开始的任务会保留创建时保存的文件夹和文件名。浏览器的保存对话框或同名文件处理设置仍可能影响最终文件名。
 
 Tako 会把文件名中不可用的字符替换为下划线。遇到未知宏、空模板或不可用的路径时，Tako 会显示错误提示。
-
-> 本页由[英文原文](Template-Macros)机器翻译而来。

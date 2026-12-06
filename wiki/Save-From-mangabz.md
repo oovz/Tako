@@ -1,6 +1,6 @@
 # Download mangabz chapters from the series page
 
-On mangabz (Māngabz), look for a series address ending in a number and `bz/`. This is the page where Tako can list the chapters. The integration is enabled by default.
+On mangabz (Māngabz), look for a series address ending in a number and `bz/`. This is the page where Tako can list the chapters. mangabz is enabled by default.
 
 [繁體中文](#繁體中文)
 

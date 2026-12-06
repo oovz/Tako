@@ -22,9 +22,9 @@ pnpm new:site-integration <id> --name "Native Site Name" --english-name "English
 
 使用 `integrationHttpClient` 发送请求，使用 `fetchImageWithStallDetection` 获取图片。传递取消信号、速率设置、字节进度和资源管理参数。每个请求只调度一次。
 
-请求失败时保留 HTTP 状态码，Tako 才能判断是否重试。如果重试由站点集成负责，请使用任务设定的重试次数，并限制每次尝试。可在定义文件中设置 `retryWarningThresholds`，让选项页在图片或章节重试次数超过建议值时给出提示。
+请求失败时保留 HTTP 状态码，Tako 才能判断是否重试。如果重试由站点集成负责，请遵守任务设定的重试次数，并为每次尝试设置超时和上限。可在定义文件中设置 `retryWarningThresholds`，让选项页在图片或章节重试次数超过建议值时给出提示。
 
-在分配资源或进行特权操作之前，验证响应大小、图片尺寸、页数和站点提供的网址。图片变换必须预留所需资源，并在成功、失败或取消后释放。
+在分配内存或执行受权限保护的操作之前，先验证响应大小、图片尺寸、页数和站点返回的网址。图片变换必须预留所需资源，并在成功、失败或取消后释放。
 
 只申请必要的网站访问权限。可执行代码须随扩展打包，不要执行网站响应中的代码，也不要把凭据写入日志。
 
@@ -51,17 +51,17 @@ pnpm test:unit
 
 在 `customSettings` 中声明带类型的设置。请在全部五个语言目录中补齐所引用的标签、描述和选项标签：`en`、`ja`、`zh_CN`、`zh_TW` 和 `ko`。
 
-发布新站点集成时，请在五种语言的 README 和[支持的网站](Supported-Sites.zh-CN)中补上这个网站。如有影响下载的访问条件或恢复步骤，请写入[问题排查](Troubleshooting.zh-CN)。
+发布新站点集成时，请在五种语言的 README 和[支持的网站](Supported-Sites.zh-CN)中补上该网站，补充对应的 `wiki/Save-From-<Site>.md` 页面，并在 `wiki/_Sidebar.md` 中添加入口。如有影响下载的访问条件或恢复步骤，请写入[问题排查](Troubleshooting.zh-CN)。
 
 ## 可选能力
 
 ### 浏览器 API
 
-网络请求使用站点集成的辅助函数，页面探针和会话规则在 `definition.json` 中声明。使用通用 WebExtension API 时，从 `wxt/browser` 导入 `browser`。在受支持的 Chrome 和 Firefox 版本中确认 API 所需的权限、可用的执行环境和返回值。浏览器专用 API 由对应功能的代码调用，调用前检查构建目标或 API 是否可用。
+网络请求使用站点集成的辅助函数，页面探针和会话规则在 `definition.json` 中声明。使用通用 WebExtension API 时，从 `wxt/browser` 导入 `browser`。在受支持的 Chrome、Edge 和 Firefox 版本中确认 API 所需的权限、可用的执行环境和返回值。浏览器专用 API 由对应功能的代码调用，调用前检查构建目标或 API 是否可用。
 
 ### 一次性页面探针
 
-需要实时页面状态时，声明 `pageProbe: "optional"` 或 `"required"`，并提供 `probe.ts`。使用读取范围受限的只读探针，返回经过验证的普通数据，并在完成后释放资源。默认使用隔离环境。
+需要实时页面状态时，声明 `pageProbe: "optional"` 或 `"required"`，并提供 `probe.ts`。使用读取范围受限的只读探针，只返回经过校验的纯数据，并在完成后释放资源。默认使用隔离环境。
 
 ### 请求头
 

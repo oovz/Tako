@@ -6,9 +6,11 @@
 
 **いつものブラウザで、好きな漫画を手元に。**
 
-Tako は漫画を保存するブラウザ拡張機能です。サイドパネルで読みたい話を選び、1 話ずつ CBZ や ZIP にまとめたり、ページごとに画像を保存したりできます。
+Chrome・Microsoft Edge・Firefox 対応の無料・オープンソース漫画ダウンローダーです。19 の対応サイトからサイドパネルやサイドバーで話をまとめて選び、表紙と `ComicInfo.xml` 入りの CBZ、ZIP、またはページごとの画像として保存できます。
 
-<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png" alt="Tako を Chrome に追加" width="206" /></a>
+<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png" alt="Tako を Chrome・Edge に追加" width="206" /></a>
+
+Chrome・Microsoft Edge（150 以降）対応 · [Firefox（153 以降）やその他のブラウザ](#tako-はどのブラウザに対応していますか)
 
 [![GitHub release](https://img.shields.io/github/v/release/oovz/Tako?style=flat-square)](https://github.com/oovz/Tako/releases/latest) [![CI](https://img.shields.io/github/actions/workflow/status/oovz/Tako/ci.yml?branch=main&style=flat-square)](https://github.com/oovz/Tako/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -27,20 +29,20 @@ Tako は漫画を保存するブラウザ拡張機能です。サイドパネル
 
 ## 読みたい話をまとめて保存
 
-Chrome のサイドパネルで、別々の作品から読みたい話をまとめてキューに追加できます。ダウンロード中もほかの作品を探せます。保存した話はオフラインでも読めます。
+サイドパネルやサイドバーから、複数の作品の話を話ごと・巻ごとにまとめてキューに追加できます。保存中もブラウザのログイン状態のまま別ページを見続けられ、広告やトラッキングはありません。
 
-- 📚 **いつものアプリで読める。** リーダーで読むなら CBZ、あとで展開するなら ZIP を選べます。ページごとに画像を保存することもできます。CBZ には作品の表紙を入れられます。サイトが各話のタイトルや公開日を提供していれば、`ComicInfo.xml` に記録できます。
-- 📁 **書庫を自動で整理。** 「ストレージとファイル」で、保存先のフォルダやファイル名の例を確認できます。一度テンプレートを決めておけば、次のダウンロードからその名前が使われます。
-- 🔄 **サイドパネルでダウンロードを管理。** 「キュー」で待機中のタスクを並べ替えたり、途中で止まった話をもう一度ダウンロードしたりできます。保存した話は「最近」に表示されます。
+- 📚 **いつもの漫画リーダーですぐ読める。** 初期設定は 1 話ずつの CBZ 形式で、作品の表紙や `ComicInfo.xml`（話タイトル・話数・公開日などのメタデータ）を一緒に収録します。展開しやすい ZIP や、1 ページごとの画像保存にも対応しています。
+- 📁 **書庫へそのまま自動整理。** 「ストレージとファイル」でフォルダ構成とファイル名のプレビューを確認してから保存できます。Chrome と Edge では、ダウンロードフォルダを経由せず任意のフォルダに直接保存できます。
+- 🔄 **キューをサイドパネルで管理。** 「キュー」で待機タスクの順番を入れ替えたり、失敗した話だけを再ダウンロードしたりできます。保存済みの話は「最近」にまとまります。
 
 ## 読みたい話をまとめてダウンロードする
 
-1. Chrome 150 以降で [Chrome ウェブストアから Tako をインストール](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)します。
-2. [サイトごとの案内](https://github.com/oovz/Tako/wiki/Supported-Sites.ja)に沿って、作品ページまたはエピソードページを開きます。保存してよい話で、そのサイトのウェブビューアで自分が読めるものを選んでください。
+1. [お使いのブラウザに Tako をインストール](#tako-はどのブラウザに対応していますか)します。
+2. [サイトごとの案内](https://github.com/oovz/Tako/wiki/Supported-Sites.ja)に沿って、作品ページまたはエピソードページを開きます。
 3. Tako のアイコンをクリックし、サイドパネルの「マンガ」で話を選んで「ダウンロード」を押します。
-4. 保存が終わるまでは Chrome を起動したままにしてください。進み具合は「キュー」、保存した話は「最近」で確認できます。
+4. 保存が終わるまではブラウザを起動したままにしてください。進み具合は「キュー」、保存した話は「最近」で確認できます。
 
-初期設定は CBZ です。形式を変えるには、新しい話をキューに追加する前に「オプション → ストレージとファイル」で保存形式を選び、「変更を保存」を押します。
+保存できるのは、各サイトのウェブビューアで自分が閲覧でき、保存が認められている話に限ります。保存形式や保存先フォルダを変える場合は、新しい話をキューに追加する前に「オプション → ストレージとファイル」で変更し、「変更を保存」を押してください。
 
 ## いつもの漫画リーダーで読む
 
@@ -50,7 +52,7 @@ CBZ を書庫に取り込むときは、作品ごとにフォルダを作り、�
 - **Mihon・Tachiyomi** — 作品フォルダをローカルソースにコピーします。
 - **Panels・YACReader・CDisplayEx** — リーダーで CBZ を開きます。
 
-[リーダーに合わせてフォルダとファイル名を設定する](https://github.com/oovz/Tako/wiki/Reader-Libraries.ja)。
+[リーダーに合わせてフォルダとファイル名を設定する](https://github.com/oovz/Tako/wiki/Reader-Libraries.ja)
 
 ## 対応サイト
 
@@ -85,15 +87,17 @@ Tako は次の 19 サイトに対応しています。各サイトでどのペ�
 
 ## よくある質問
 
-### Chrome と Firefox にはどうやってインストールしますか？
+### Tako はどのブラウザに対応していますか？
 
-Chrome 150 以降なら、[Chrome ウェブストアから追加](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)できます。[GitHub Releases の Chrome 用 ZIP を読み込む方法](https://github.com/oovz/Tako/wiki/Quick-Start.ja)もあります。デスクトップ版 Firefox 153 以降では、[テスト用に一時インストール](CONTRIBUTING.md#load-tako-in-firefox-for-testing)してサイドバーを試せます。Firefox を再起動すると、一時インストールした Tako は削除されます。
+- **Chrome と Microsoft Edge（150 以降）。** Chrome ウェブストアから追加するか、GitHub Releases の Chrome 用 ZIP を読み込みます。[インストール手順](https://github.com/oovz/Tako/wiki/Quick-Start.ja#tako-をインストールする)
+- **デスクトップ版 Firefox（153 以降）。** 通常ウィンドウで既定のコンテナーを使います。Firefox を再起動すると、一時インストールが終了します。[一時インストール手順](CONTRIBUTING.md#load-tako-in-firefox-for-testing)
+- **その他の Chromium ベースのブラウザ。** ほかの Chromium 系ブラウザでも利用できます。サイドパネルやカスタムフォルダが使えるかどうかはブラウザの対応状況によります。
 
 表示言語は日本語、英語、簡体字中国語、繁体字中国語、韓国語から選べます。
 
 ### 「マンガ」タブが表示されないのはなぜですか？
 
-対応する漫画ページを今のタブで開いてください。「マンガ」タブが先に表示され、話の一覧はあとから読み込まれることもあります。pixivコミックでは作品ページを、少年ジャンプ＋ではエピソードページを開いてください。ページが合っていても表示されないときは、「オプション → サイト統合」でそのサイトが有効か確認します。[サイトごとに開くページ](https://github.com/oovz/Tako/wiki/Supported-Sites.ja)
+「マンガ」タブは、現在のタブで Tako が認識できる漫画ページを開いているときだけ表示されます（話の一覧が読み込み中でも先に表示されることがあります）。たとえば pixivコミックでは作品ページ、少年ジャンプ＋ではエピソードページを開いてください。正しいページでも表示されないときは、「オプション → サイト統合」でそのサイトが有効になっているか確認してください。[サイトごとに開くページ](https://github.com/oovz/Tako/wiki/Supported-Sites.ja)
 
 ### MangaDex の話を保存するには？
 
@@ -101,16 +105,16 @@ MangaDex は初期設定では無効です。「オプション → サイト統
 
 ### ダウンロードしたファイルはどこにありますか？
 
-初期設定では、ブラウザのダウンロード先に `TMD/<作品名>/<話のタイトル>.cbz` ができます。Chrome では「オプション → ストレージとファイル」で新しいタスクの保存先を選べます。すでにキューに入っているタスクの保存先は元のフォルダのままです。Firefox ではブラウザの設定でダウンロード先を選びます。
+初期設定では、ブラウザのダウンロード先に `TMD/<作品名>/<話のタイトル>.cbz` が作成されます。Chrome と Edge では「オプション → ストレージとファイル」で新しいタスクの保存先を選べます。すでにキューに入っているタスクの保存先は元のフォルダのままです。Firefox ではブラウザの設定でダウンロード先を選びます。
 
 ### 読んだ作品やダウンロードの履歴は開発者に送られますか？
 
 いいえ。設定、キュー、ダウンロード履歴はブラウザ内に保存されます。広告や開発者向けの利用状況の解析はありません。Tako は漫画サイトと画像サーバーに直接接続します。MangaDex の画像配信ネットワーク（MangaDex@Home）から画像を取得したときは、その結果を MangaDex に直接送ります。[プライバシーポリシー（英語）](PRIVACY.md)
 
-## 困ったときのガイド
+## ガイド・サポート
 
 [初めてのダウンロード](https://github.com/oovz/Tako/wiki/Quick-Start.ja) · [フォルダとファイル名](https://github.com/oovz/Tako/wiki/Template-Macros.ja) · [ダウンロードのトラブル](https://github.com/oovz/Tako/wiki/Troubleshooting.ja) · [権限について](https://github.com/oovz/Tako/wiki/Permissions.ja) · [プライバシーポリシー（英語）](PRIVACY.md)
 
 [不具合の報告や対応サイトのリクエスト](https://github.com/oovz/Tako/issues/new/choose)を受け付けています。ローカルでのインストールや開発については、[開発者向けガイド（英語）](CONTRIBUTING.md)をご覧ください。
 
-[ソフトウェアのライセンス（MIT）](LICENSE) · 掲載漫画　[ブラックジャックによろしく — 佐藤秀峰](https://www.densho810.com/free/)
+[ソフトウェアのライセンス（MIT）](LICENSE) · 掲載漫画：[ブラックジャックによろしく — 佐藤秀峰](https://www.densho810.com/free/)

@@ -36,9 +36,11 @@ TMD/Example Manga/Chapter 1.cbz
 | 按下載月份分類         | `<YYYY>/<MM>/<SERIES_TITLE>`        | `<CHAPTER_TITLE>`                            |
 | 加入章節編號           | `TMD/<SERIES_TITLE>`                | `Ch.<CHAPTER_NUMBER_PAD3> - <CHAPTER_TITLE>` |
 
-編號命名需要網站提供章節編號。若網站沒有提供，請使用以標題命名的預設範本。 要把整部作品加入 Komga、Kavita 或 Mihon，可以參考[漫畫閱讀器的資料夾與檔名範例](Reader-Libraries.zh-TW)。
+編號命名需要網站提供章節編號。若網站沒有提供，請使用以標題命名的預設範本。要把整部作品加入 Komga、Kavita 或 Mihon，可以參考[漫畫閱讀器的資料夾與檔名範例](Reader-Libraries.zh-TW)。
 
 ## 可用巨集
+
+選項頁提供 `<SERIES_TITLE>`、`<CHAPTER_TITLE>`、`<CHAPTER_NUMBER>`、`<VOLUME_NUMBER>`、`<CHAPTER_NUMBER_PAD2>` 與 `<CHAPTER_NUMBER_PAD3>` 的快捷插入按鈕；下方其餘巨集可直接手動輸入到範本欄位中。
 
 ### 日期巨集
 
@@ -60,17 +62,17 @@ TMD/Example Manga/Chapter 1.cbz
 
 ### 章節與卷數巨集
 
-| 巨集                    | 意義                     | 範例             |
-| ----------------------- | ------------------------ | ---------------- |
-| `<CHAPTER_TITLE>`       | 章節標題                 | `Chapter 1`      |
-| `<CHAPTER_NUMBER>`      | 章節編號                 | `15.5`           |
-| `<CHAPTER_NUMBER_PAD2>` | 至少補齊兩位數的章節編號 | `01`             |
-| `<CHAPTER_NUMBER_PAD3>` | 至少補齊三位數的章節編號 | `001`            |
-| `<VOLUME_NUMBER>`       | 卷數                     | `5`              |
-| `<VOLUME_NUMBER_PAD2>`  | 至少補齊兩位數的卷數     | `05`             |
-| `<VOLUME_TITLE>`        | 卷標題                   | 佇列下載目前留空 |
+| 巨集                    | 意義                     | 範例           |
+| ----------------------- | ------------------------ | -------------- |
+| `<CHAPTER_TITLE>`       | 章節標題                 | `Chapter 1`    |
+| `<CHAPTER_NUMBER>`      | 章節編號                 | `15.5`         |
+| `<CHAPTER_NUMBER_PAD2>` | 至少補齊兩位數的章節編號 | `01`           |
+| `<CHAPTER_NUMBER_PAD3>` | 至少補齊三位數的章節編號 | `001`          |
+| `<VOLUME_NUMBER>`       | 卷數                     | `5`            |
+| `<VOLUME_NUMBER_PAD2>`  | 至少補齊兩位數的卷數     | `05`           |
+| `<VOLUME_TITLE>`        | 卷標題                   | 佇列下載會留空 |
 
-佇列下載可使用章節標題。章節編號與卷數取決於網站提供的中繼資料。範本編輯器可識別 `<VOLUME_TITLE>`，但佇列下載目前會將它留空；網站有提供卷數時，請使用數值型的卷數巨集。
+佇列下載可使用章節標題。章節編號與卷數取決於網站提供的中繼資料。範本編輯器可識別 `<VOLUME_TITLE>`，但佇列下載會將它留空；網站有提供卷數時，請使用數值型的卷數巨集。
 
 ## 缺少的值
 
@@ -80,8 +82,6 @@ TMD/Example Manga/Chapter 1.cbz
 
 ## 儲存變更
 
-編輯範本後，請點選「儲存變更」。變更會套用至新任務；佇列任務、重試與重新開始都會保留原先記錄的目標路徑。瀏覽器的儲存對話方塊或既有檔案的處理設定，仍可能影響最終檔名。
+編輯範本後，請點選「儲存變更」。變更會套用至新任務；佇列中的任務、重試與重新開始都會保留建立時儲存的資料夾與檔名。瀏覽器的儲存對話框或同名檔案處理設定，仍可能影響最終檔名。
 
 Tako 會將檔名中無法使用的字元替換為底線。未知巨集、空白範本與無法使用的路徑都會顯示錯誤。
-
-> 本頁由[英文原文](Template-Macros)機器翻譯而成。

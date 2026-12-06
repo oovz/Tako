@@ -10,27 +10,27 @@ Tako Manga Downloader 支援 19 個漫畫網站。多數網站要從作品頁開
 
 MangaDex 預設關閉。請先[在選項裡啟用](#啟用選用網站)，再開啟作品頁。
 
-| 網站                                                         | 支援的頁面類型     |
-| ------------------------------------------------------------ | ------------------ |
-| [MangaDex](Save-From-MangaDex#繁體中文)                      | 漫畫作品頁         |
-| [pixiv COMIC（pixivコミック）](Save-From-pixiv-COMIC)        | 作品頁             |
-| [Shonen Jump+（少年ジャンプ＋）](Save-From-Shonen-Jump-Plus) | 單篇頁面           |
-| [ManHuaGui（看漫画/漫画柜）](Save-From-ManHuaGui#繁體中文)   | 漫畫詳細資料頁     |
-| [COMIC nettai（COMIC熱帯）](Save-From-COMIC-nettai)          | 書籍頁             |
-| [MANGA MILLION](Save-From-MANGA-MILLION)                     | 作品頁             |
-| [FUHOUSE（香香腐宅）](Save-From-FUHOUSE#简体中文)            | 書籍詳情頁         |
-| [Mangago](Save-From-Mangago)                                 | 作品頁             |
-| [MangaNato](Save-From-MangaNato)                             | 作品頁             |
-| [MangaKakalot](Save-From-MangaKakalot)                       | 作品頁             |
-| [Coolmic](Save-From-Coolmic)                                 | 網頁版作品頁       |
-| [MANGA Plus by SHUEISHA](Save-From-MANGA-Plus)               | 網頁版作品頁       |
-| [DM5（动漫屋）](Save-From-DM5#简体中文)                      | 作品頁             |
-| [zaimanhua（再漫画）](Save-From-zaimanhua#简体中文)          | 漫畫詳情頁或閱讀頁 |
-| [copy3000（拷貝漫畫）](Save-From-copy3000#繁體中文)          | 作品頁             |
-| [MYCOMIC（我的漫畫）](Save-From-MYCOMIC#繁體中文)            | 作品頁             |
-| [mangabz（Māngabz）](Save-From-mangabz#繁體中文)             | 作品頁             |
-| [MangaHere](Save-From-MangaHere)                             | 作品頁             |
-| [aimanhua（我爱漫画）](Save-From-aimanhua#简体中文)          | 漫畫詳情頁         |
+| 網站                                                         | 支援的頁面類型         |
+| ------------------------------------------------------------ | ---------------------- |
+| [MangaDex](Save-From-MangaDex#繁體中文)                      | 作品頁                 |
+| [pixiv COMIC（pixivコミック）](Save-From-pixiv-COMIC)        | 作品頁                 |
+| [Shonen Jump+（少年ジャンプ＋）](Save-From-Shonen-Jump-Plus) | 單話頁                 |
+| [ManHuaGui（看漫画/漫画柜）](Save-From-ManHuaGui#繁體中文)   | 漫畫詳細資料頁         |
+| [COMIC nettai（COMIC熱帯）](Save-From-COMIC-nettai)          | 書籍頁                 |
+| [MANGA MILLION](Save-From-MANGA-MILLION)                     | 作品頁                 |
+| [FUHOUSE（香香腐宅）](Save-From-FUHOUSE#简体中文)            | 書籍詳細資料頁         |
+| [Mangago](Save-From-Mangago)                                 | 作品頁                 |
+| [MangaNato](Save-From-MangaNato)                             | 作品頁                 |
+| [MangaKakalot](Save-From-MangaKakalot)                       | 作品頁                 |
+| [Coolmic](Save-From-Coolmic)                                 | 網頁版作品頁           |
+| [MANGA Plus by SHUEISHA](Save-From-MANGA-Plus)               | 網頁版作品頁           |
+| [DM5（动漫屋）](Save-From-DM5#简体中文)                      | 作品頁                 |
+| [zaimanhua（再漫画）](Save-From-zaimanhua#简体中文)          | 漫畫詳細資料頁或閱讀頁 |
+| [copy3000（拷貝漫畫）](Save-From-copy3000#繁體中文)          | 作品頁                 |
+| [MYCOMIC（我的漫畫）](Save-From-MYCOMIC#繁體中文)            | 作品頁                 |
+| [mangabz（Māngabz）](Save-From-mangabz#繁體中文)             | 作品頁                 |
+| [MangaHere](Save-From-MangaHere)                             | 作品頁                 |
+| [aimanhua（我爱漫画）](Save-From-aimanhua#简体中文)          | 漫畫詳細資料頁         |
 
 ## 網域與章節歷史
 
@@ -64,5 +64,3 @@ copy3000（拷貝漫畫）的章節清單有時會暫時變成空白。在網站
 ## 建議新增網站
 
 [在 GitHub 建議支援網站](https://github.com/oovz/Tako/issues/new?template=feature_request.md)。貢獻者可參閱[網站整合指南](Site-Integration-Guide.zh-TW)新增支援。
-
-> 本頁由[英文原文](Supported-Sites)機器翻譯而成。

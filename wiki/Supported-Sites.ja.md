@@ -18,7 +18,7 @@ MangaDex は初期設定では無効です。作品ページを開く前に、[�
 | [ManHuaGui（看漫画/漫画柜）](Save-From-ManHuaGui)                   | 漫画の詳細ページ       |
 | [COMIC熱帯（COMIC nettai）](Save-From-COMIC-nettai#日本語)          | 書籍ページ             |
 | [MANGA MILLION](Save-From-MANGA-MILLION#日本語)                     | 作品ページ             |
-| [FUHOUSE（香香腐宅）](Save-From-FUHOUSE)                            | 書籍詳細               |
+| [FUHOUSE（香香腐宅）](Save-From-FUHOUSE)                            | 書籍詳細ページ         |
 | [Mangago](Save-From-Mangago)                                        | 作品ページ             |
 | [MangaNato](Save-From-MangaNato)                                    | 作品ページ             |
 | [MangaKakalot](Save-From-MangaKakalot)                              | 作品ページ             |
@@ -30,7 +30,7 @@ MangaDex は初期設定では無効です。作品ページを開く前に、[�
 | [MYCOMIC（我的漫畫）](Save-From-MYCOMIC)                            | 作品ページ             |
 | [mangabz（Māngabz）](Save-From-mangabz)                             | 作品ページ             |
 | [MangaHere](Save-From-MangaHere)                                    | 作品ページ             |
-| [aimanhua（我爱漫画）](Save-From-aimanhua)                          | 漫画詳細               |
+| [aimanhua（我爱漫画）](Save-From-aimanhua)                          | 漫画の詳細ページ       |
 
 ## ドメインとエピソード履歴
 
@@ -47,7 +47,7 @@ MangaDex は初期設定では無効です。作品ページを開く前に、[�
 3. **変更を保存**をクリックします。
 4. MangaDex の作品ページに戻り、Tako を開きます。
 
-MangaDex はアドレスが変わる画像サーバーを使用するため、ブラウザーは HTTPS サイトへのアクセス権を求めます。詳しくは[権限](Permissions.ja)をご覧ください。MangaDex を無効のままにして、ほかのサイトを使うこともできます。
+MangaDex はアドレスが変わる画像サーバーを使用するため、ブラウザは HTTPS サイトへのアクセス権を求めます。詳しくは[権限](Permissions.ja)をご覧ください。MangaDex を無効のままにして、ほかのサイトを使うこともできます。
 
 ## ウェブサイトへのアクセスと利用できない話
 
@@ -64,5 +64,3 @@ copy3000（拷貝漫畫）では、ログインしていない状態のウェブ
 ## サイトの追加をリクエストする
 
 [GitHub でサイトを提案](https://github.com/oovz/Tako/issues/new?template=feature_request.md)できます。開発に参加する方は、[サイト統合ガイド](Site-Integration-Guide.ja)に沿って対応サイトを追加できます。
-
-このページは[英語版](Supported-Sites)から機械翻訳されています。

@@ -1,6 +1,6 @@
 # Download copy3000 chapters on either catalog domain
 
-Open the copy3000 (拷貝漫畫) series page on `www.copy3000.com` or `www.copy4000.com`. Tako uses the same download history for a series on either domain. The integration is enabled by default.
+Open the copy3000 (拷貝漫畫) series page on `www.copy3000.com` or `www.copy4000.com`. Tako uses the same download history for a series on either domain. copy3000 is enabled by default.
 
 [繁體中文](#繁體中文) · [简体中文](#简体中文)
 

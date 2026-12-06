@@ -1,8 +1,8 @@
 # Privacy Policy
 
-Last updated: November 17, 2026
+Last updated: December 1, 2026
 
-Tako Manga Downloader is a browser extension for saving chapters from supported manga sites for offline reading. Download controls are available in Chrome’s side panel and Firefox’s sidebar.
+Tako Manga Downloader is a browser extension for saving chapters from supported manga sites for offline reading. Download controls are available in the side panel in Chrome and Edge and in the sidebar in Firefox.
 
 ## What Tako accesses
 
@@ -11,7 +11,7 @@ While you use the extension, Tako may access:
 - Supported-site page URLs and page metadata needed to identify a series or chapter
 - Chapter metadata, cover URLs, and image URLs required to build a download
 - Browser download APIs and local extension storage used for queue state, settings, and history
-- File System Access handles when you choose a custom download folder in Chrome
+- File System Access handles when you choose a custom download folder in Chrome or Edge
 - Browser-managed credentials for provider and image requests, subject to the browser’s cookie rules
 
 ## What Tako stores
@@ -53,7 +53,7 @@ You can:
 - Clear local task and chapter history.
 - View, clear, or export diagnostic entries from Options → Diagnostics. Reports download to your device when you choose **Export JSON**. Review them before sharing.
 - Disable supported-site integrations
-- Choose a save folder for new tasks in Tako Options on Chrome. Existing Chrome tasks keep their original folder. On Firefox, choose the folder in Firefox Settings.
+- In Chrome and Edge, choose a save folder for new tasks in Tako Options. Existing tasks keep their original folder. In Firefox, choose the folder in Firefox Settings.
 
 ## Contact
 

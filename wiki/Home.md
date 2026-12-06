@@ -8,28 +8,26 @@
 
 [English](Home) · [日本語](Home.ja) · [简体中文](Home.zh-CN) · [繁體中文](Home.zh-TW) · [한국어](Home.ko)
 
-Tako Manga Downloader saves chapters you can already read on supported manga sites. Choose chapters in Chrome’s side panel or Firefox’s sidebar, then keep browsing while they download. By default, Tako saves one CBZ per chapter. You can also choose ZIP or save each page as a separate image.
+Tako Manga Downloader saves chapters you can already read on supported manga sites. Choose chapters in the side panel in Chrome or Edge, or in the Firefox sidebar, then keep browsing while they download. By default, Tako saves one CBZ per chapter. You can also choose ZIP or save each page as a separate image.
 
 ## Get Tako
 
-Install Tako from the [Chrome Web Store](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb). It requires Chrome 150 or newer. The interface is available in English, Japanese, Simplified Chinese, Traditional Chinese, and Korean.
-
-To try the Firefox build, use desktop Firefox 153 or later and follow the [temporary installation guide](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.md#load-tako-in-firefox-for-testing).
+Tako supports desktop Chrome and Microsoft Edge 150 or later, and desktop Firefox 153 or later. Follow the [installation steps for your browser](Quick-Start#install-tako). The interface is available in English, Japanese, Simplified Chinese, Traditional Chinese, and Korean.
 
 **[Download your first chapter →](Quick-Start)**
 
 ## Guides for readers
 
-| Guide                                                   | What you'll find                                                                |
+| Guide                                                   | What you’ll find                                                                |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | [Supported Sites](Supported-Sites)                      | Find the right page for each site and check its access requirements             |
-| [Choose a download format](Quick-Start#choose-a-format) | Compare CBZ, ZIP and separate image files                                       |
+| [Choose a download format](Quick-Start#choose-a-format) | Compare CBZ, ZIP, and separate image files                                      |
 | [Folders and filenames](Template-Macros)                | Use series folders and numbered chapter filenames                               |
 | [Reader libraries](Reader-Libraries)                    | Add CBZ chapters to Komga, Kavita, or Mihon                                     |
 | [Troubleshooting](Troubleshooting)                      | Check failed chapters, restore folder access, or confirm where a file was saved |
 | [Permissions](Permissions)                              | What site access and MangaDex reporting permissions allow                       |
 
-Settings, queue records, and download history stay in your browser. Tako connects directly to supported sites and their image services. Read the [privacy policy](https://github.com/oovz/Tako/blob/main/PRIVACY.md) for details, including MangaDex's delivery reports.
+Tako is open source with no ads or developer tracking. Settings, queue records, and download history stay in your browser, and downloads connect directly to supported sites and their image services. Read the [privacy policy](https://github.com/oovz/Tako/blob/main/PRIVACY.md) for details, including MangaDex’s delivery reports.
 
 ## For contributors
 

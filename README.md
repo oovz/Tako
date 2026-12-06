@@ -6,9 +6,11 @@
 
 **Manga downloads, right in your browser.**
 
-Tako is a browser extension for saving manga chapters from supported sites. Pick chapters in the side panel and save them as CBZ, ZIP, or individual page images.
+Tako is a free, open-source browser extension for Chrome, Microsoft Edge, and Firefox. Queue chapters from 19 supported sites in the side panel or sidebar, and save them as reader-ready CBZ (with `ComicInfo.xml` and covers), ZIP, or individual page images.
 
-<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png" alt="Add Tako to Chrome" width="206" /></a>
+<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png" alt="Add Tako to Chrome or Edge" width="206" /></a>
+
+Works on Chrome and Microsoft Edge (150+) · [Firefox (153+) & other browsers](#which-browsers-does-tako-support)
 
 [![GitHub release](https://img.shields.io/github/v/release/oovz/Tako?style=flat-square)](https://github.com/oovz/Tako/releases/latest) [![CI](https://img.shields.io/github/actions/workflow/status/oovz/Tako/ci.yml?branch=main&style=flat-square)](https://github.com/oovz/Tako/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -27,20 +29,20 @@ Tako is a browser extension for saving manga chapters from supported sites. Pick
 
 ## Keep the chapters you want to read
 
-Queue batches of chapters from different series in Chrome’s side panel. Keep browsing while Tako saves them to your library for offline reading.
+Queue chapters by episode or volume across multiple series in the side panel or sidebar. Keep browsing while Tako downloads in the background using your existing browser session, with no ads or tracking.
 
-- 📚 **Read in your favorite app.** Choose CBZ for a comic reader, ZIP to unpack a chapter later, or individual images to keep one file per page. A CBZ can include the series cover and a `ComicInfo.xml` file with chapter titles and release dates when the site provides them.
-- 📁 **Organize your library automatically.** Preview the folder and filename templates in **Storage & Files**, then let Tako organize each new download.
-- 🔄 **Manage downloads from the side panel.** Reorder waiting tasks in **Queue**, retry unfinished chapters, and find saved chapters in **Recent**.
+- 📚 **Ready for your comic reader.** Save one CBZ per chapter with the series cover and `ComicInfo.xml` metadata (chapter titles, numbers, release dates, and series details when the site provides them). You can also export ZIP archives or one image file per page.
+- 📁 **Organized straight into your library.** Preview folder and filename templates in **Storage & Files** before you save. On Chrome and Edge, point Tako directly at a custom folder instead of moving files out of Downloads.
+- 🔄 **Stay in control of the queue.** Reorder waiting batches in **Queue**, retry only failed chapters without re-downloading finished ones, and find saved chapters in **Recent**.
 
 ## Download your first chapters
 
-1. [Install Tako from the Chrome Web Store](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb) in Chrome 150 or later.
-2. Open a manga on the [page Tako recognizes for that site](https://github.com/oovz/Tako/wiki/Supported-Sites). Choose chapters you have permission to save and can already read in the site’s web reader.
+1. [Install Tako in your browser](#which-browsers-does-tako-support).
+2. Open a manga on the [page Tako recognizes for that site](https://github.com/oovz/Tako/wiki/Supported-Sites).
 3. Click the Tako icon. In **Manga**, select the chapters you want, then click **Download**.
-4. Keep Chrome running. Follow the download in **Queue** and look in **Recent** for saved chapters.
+4. Keep your browser running while files save. Follow progress in **Queue** and check **Recent** for saved chapters.
 
-To change the default CBZ format, open **Options → Storage & Files**, choose a format, and click **Save Changes** before queuing new chapters.
+Save only chapters you can already read in the site’s web reader and have permission to keep. To switch from the default CBZ format or pick a custom folder, open **Options → Storage & Files** and click **Save Changes** before queuing new tasks.
 
 ## Read in your own library
 
@@ -85,15 +87,17 @@ Tako recognizes the 19 sites below. The [supported sites guide](https://github.c
 
 ## FAQ
 
-### How do I install Tako in Chrome or Firefox?
+### Which browsers does Tako support?
 
-For Chrome 150 or later, [install Tako from the Chrome Web Store](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb) or [load the Chrome ZIP from GitHub Releases](https://github.com/oovz/Tako/wiki/Quick-Start). On desktop Firefox 153 or later, you can [load a temporary build](CONTRIBUTING.md#load-tako-in-firefox-for-testing) to try the sidebar. The temporary installation ends when you restart Firefox.
+- **Chrome and Microsoft Edge (150 or later).** Install Tako from the Chrome Web Store or load the Chrome ZIP from GitHub Releases. [Installation steps](https://github.com/oovz/Tako/wiki/Quick-Start#install-tako)
+- **Desktop Firefox (153 or later).** Use a regular window and the default container. The temporary installation ends when you restart Firefox. [Temporary installation steps](CONTRIBUTING.md#load-tako-in-firefox-for-testing)
+- **Other Chromium-based browsers.** Tako also works on other Chromium-based browsers; side panel and custom folder support depend on what your browser provides.
 
 The interface is available in English, Japanese, Simplified Chinese, Traditional Chinese, and Korean.
 
 ### Why don’t I see the Manga tab?
 
-Open a supported manga page in your active tab. The **Manga** tab can appear while the chapters are still loading. On pixiv COMIC, open the work page. On Shonen Jump+, open an episode. If the page is right, check that the site is enabled in **Options → Site Integrations**. [Find the right page for your site](https://github.com/oovz/Tako/wiki/Supported-Sites).
+The **Manga** tab appears only when your active tab is on a page Tako recognizes (it can show up while chapters are still loading). For example, open the work page on pixiv COMIC or an episode page on Shonen Jump+. If you’re on the right page, check that the site is enabled in **Options → Site Integrations**. [Find the right page for your site](https://github.com/oovz/Tako/wiki/Supported-Sites).
 
 ### How do I save chapters from MangaDex?
 
@@ -101,7 +105,7 @@ MangaDex is off by default. Enable it in **Options → Site Integrations**, gran
 
 ### Where does Tako save my downloads?
 
-By default, look for `TMD/<series title>/<chapter title>.cbz` inside your browser’s downloads folder. In Chrome, choose a different folder for new tasks in **Options → Storage & Files**. Tasks already in the queue keep their original folder. In Firefox, choose the download location in Firefox Settings.
+By default, look for `TMD/<series title>/<chapter title>.cbz` inside your browser’s downloads folder. In Chrome or Edge, choose a different folder for new tasks in **Options → Storage & Files**. Tasks already in the queue keep their original folder. In Firefox, choose the download location in Firefox Settings.
 
 ### Does Tako send my reading or download history to its developer?
 
@@ -109,7 +113,7 @@ No. Tako keeps your settings, queue, and download history in your browser. It ha
 
 ## Help
 
-[First download](https://github.com/oovz/Tako/wiki/Quick-Start) · [Folders and filenames](https://github.com/oovz/Tako/wiki/Template-Macros) · [Download help](https://github.com/oovz/Tako/wiki/Troubleshooting) · [Permissions](https://github.com/oovz/Tako/wiki/Permissions) · [privacy policy](PRIVACY.md)
+[First download](https://github.com/oovz/Tako/wiki/Quick-Start) · [Folders and filenames](https://github.com/oovz/Tako/wiki/Template-Macros) · [Download help](https://github.com/oovz/Tako/wiki/Troubleshooting) · [Permissions](https://github.com/oovz/Tako/wiki/Permissions) · [Privacy policy](PRIVACY.md)
 
 [Report a problem or request a site](https://github.com/oovz/Tako/issues/new/choose). For local installation and development, see the [contributor guide](CONTRIBUTING.md).
 

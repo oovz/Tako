@@ -24,7 +24,7 @@ TMD/
 
 - **Komga** では、サーバーからアクセスできる場所に `TMD` を置き、このフォルダーをライブラリとしてスキャンします。作品フォルダー内のファイルが同じ作品にまとまります。[Komga のスキャンガイド](https://komga.org/docs/guides/scan-analysis-refresh/)
 - **Kavita** では、Manga タイプのライブラリに `TMD` を追加してスキャンします。メタデータに話数がない場合も、ファイル名の `ch001` から話数を読み取れます。[Kavita のファイル命名規則](https://wiki.kavitareader.com/guides/scanner/managefiles/)
-- **Mihon** では、Android 端末で 作品フォルダーだけを、Mihon の保存先にある `local` にコピーします。**ブラウズ → ソース → ローカルソース** から作品を開けます。後から話を追加したら、話の一覧を下に引いて更新します。[Mihon のローカルソース](https://mihon.app/docs/guides/local-source/)
+- **Mihon** では、Android 端末で作品フォルダーだけを、Mihon の保存先にある `local` にコピーします。**ブラウズ → ソース → ローカルソース** から作品を開けます。後から話を追加したら、話の一覧を下に引いて更新します。[Mihon のローカルソース](https://mihon.app/docs/guides/local-source/)
 
 ![『ブラックジャックによろしく』の CBZ ファイル 3 件と、第 1 話のファイルに入っているメタデータと画像](https://raw.githubusercontent.com/oovz/Tako/main/assets/store/ja/screenshot-03-library-1280x800.png)
 

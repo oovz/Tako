@@ -4,18 +4,18 @@
 
 [English](Architecture) · [日本語](Architecture.ja) · [简体中文](Architecture.zh-CN) · [繁體中文](Architecture.zh-TW) · [한국어](Architecture.ko)
 
-Tako Manga Downloader 使用 WXT 和 Manifest V3，支持 Chrome 150 及以上版本和桌面版 Firefox 153 及以上版本。两种构建都会保存下载队列。Chrome 由后台服务工作线程管理队列，在离屏文档中处理章节。Firefox 由后台事件页面管理队列，在页面内的隐藏框架中处理章节。
+Tako Manga Downloader 使用 WXT 和 Manifest V3，支持桌面版 Chrome 和 Edge 150 及以上版本，以及 Firefox 153 及以上版本。两种构建都会保存下载队列。Chrome 和 Edge 使用同一个构建，由后台服务工作线程管理队列，在离屏文档中处理章节。Firefox 由后台事件页面管理队列，在页面内的隐藏框架中处理章节。
 
 下载章节的操作见[快速入门](Quick-Start.zh-CN)和[问题排查](Troubleshooting.zh-CN)。
 
 ## 扩展组成
 
-| 组件         | 职责                                                   |
-| ------------ | ------------------------------------------------------ |
-| 侧边栏与选项 | 章节选择、下载进度、历史和设置                         |
-| 后台         | 管理队列、已保存的状态、权限和浏览器下载               |
-| 章节处理     | 获取和处理图片、生成压缩包，在 Chrome 中写入自选文件夹 |
-| 站点集成     | 识别网站、解析系列信息和章节列表、处理图片             |
+| 组件         | 职责                                                           |
+| ------------ | -------------------------------------------------------------- |
+| 侧边栏与选项 | 章节选择、下载进度、历史和设置                                 |
+| 后台         | 管理队列、已保存的状态、权限和浏览器下载                       |
+| 章节处理     | 获取和处理图片、生成压缩包，在 Chrome 和 Edge 中写入自选文件夹 |
+| 站点集成     | 识别网站、解析系列信息和章节列表、处理图片                     |
 
 ## 源码索引
 
@@ -38,7 +38,6 @@ Tako Manga Downloader 使用 WXT 和 Manifest V3，支持 Chrome 150 及以上�
 - [Chrome 侧边栏 API](https://developer.chrome.com/docs/extensions/reference/api/sidePanel)
 - [Chrome 离屏 API](https://developer.chrome.com/docs/extensions/reference/api/offscreen)
 - [Chrome 下载 API](https://developer.chrome.com/docs/extensions/reference/api/downloads)
+- [Microsoft Edge API](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/api-support)
 - [Firefox 后台脚本](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Background_scripts)
 - [Firefox 侧栏](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/user_interface/Sidebars)
-
-> 本页由[英文原文](Architecture)机器翻译而来。

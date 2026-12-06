@@ -8,7 +8,7 @@
 
 코드를 작성하지 않고 사이트 지원을 요청하려면 [기능 요청](https://github.com/oovz/Tako/issues/new?template=feature_request.md)을 등록하세요. 개발 환경 설정은 [기여 가이드(영문)](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.md)를 참고하세요.
 
-## 통합 만들기
+## 연동 만들기
 
 ```sh
 pnpm new:site-integration <id> --name "Native Site Name" --english-name "English Site Name"
@@ -18,7 +18,7 @@ pnpm new:site-integration <id> --name "Native Site Name" --english-name "English
 
 이 명령은 `src/site-integrations/<id>/`에 소스 파일을, `tests/fixtures/site-integrations/<id>/`에 테스트 데이터를 만듭니다.
 
-`definition.json`에 지원 URL과 필요한 접근 권한을 선언하세요. 작품 정보와 챕터 목록은 `background-runtime.ts`에서, 챕터 이미지는 `offscreen-runtime.ts`에서 불러오도록 구현하세요. [정의 스키마](https://github.com/oovz/Tako/blob/main/src/site-integrations/definition.schema.json), [런타임 인터페이스](https://github.com/oovz/Tako/blob/main/src/types/site-integrations.ts), 비슷한 기존 통합을 참고하세요.
+`definition.json`에 지원 URL과 필요한 접근 권한을 선언하세요. 작품 정보와 챕터 목록은 `background-runtime.ts`에서, 챕터 이미지는 `offscreen-runtime.ts`에서 불러오도록 구현하세요. [정의 스키마](https://github.com/oovz/Tako/blob/main/src/site-integrations/definition.schema.json), [런타임 인터페이스](https://github.com/oovz/Tako/blob/main/src/types/site-integrations.ts), 비슷한 기존 사이트 연동을 참고하세요.
 
 요청을 보낼 때는 `integrationHttpClient`를, 이미지를 가져올 때는 `fetchImageWithStallDetection`을 사용하세요. 취소 신호, 속도 설정, 바이트 단위 진행 상황, 리소스 사용량 관리에 필요한 인자를 전달하세요. 각 요청은 한 번만 스케줄링하세요.
 
@@ -32,7 +32,7 @@ pnpm new:site-integration <id> --name "Native Site Name" --english-name "English
 
 생성된 `contract.json` 옆에 HTML, API, 이미지 테스트 데이터를 보관하세요. 출처를 기록하고 계정 정보, 쿠키, 토큰을 제거하세요.
 
-생성기는 `contract.json`의 형식을 검사합니다. `schemaVersion: 1`, 통합에 해당하는 `providerId`, 객체형 `data`가 필요합니다.
+생성기는 `contract.json`의 형식을 검사합니다. `schemaVersion: 1`, 사이트 연동에 해당하는 `providerId`, 객체형 `data`가 필요합니다.
 
 메타데이터, 챕터 순서, 이미지 변환, 실패 처리를 테스트하세요. 화면 동작은 모의 브라우저 테스트로 확인하고, 압축 파일의 존재뿐 아니라 저장된 이미지도 검사하세요. 실제 사이트에 접근할 수 있으면 라이브 테스트를 추가하세요.
 
@@ -47,17 +47,17 @@ pnpm test:unit
 
 ## 기여 마무리하기
 
-생성된 통합의 초기 설정은 `shipped: false`, `enabledByDefault: false`입니다. 구현과 테스트가 준비되면 `shipped: true`로 바꾸고 카탈로그를 다시 생성하세요.
+생성된 사이트 연동의 초기 설정은 `shipped: false`, `enabledByDefault: false`입니다. 구현과 테스트가 준비되면 `shipped: true`로 바꾸고 카탈로그를 다시 생성하세요.
 
 타입이 지정된 설정을 `customSettings`에 선언하세요. 참조하는 설정 이름, 설명, 선택 항목 이름을 `en`, `ja`, `zh_CN`, `zh_TW`, `ko`의 다섯 언어 카탈로그 모두에 추가하세요.
 
-새 사이트 연동을 배포할 때는 다섯 언어의 README와 [지원 사이트](Supported-Sites.ko) 목록에 추가하세요. 접근 조건이나 복구 절차가 있으면 [문제 해결](Troubleshooting.ko)에도 기록하세요.
+새 사이트 연동을 배포할 때는 다섯 언어의 README와 [지원 사이트](Supported-Sites.ko) 목록, `wiki/Save-From-<Site>.md`, `wiki/_Sidebar.md`에 추가하세요. 접근 조건이나 복구 절차가 있으면 [문제 해결](Troubleshooting.ko)에도 기록하세요.
 
 ## 선택 기능
 
 ### 브라우저 API
 
-네트워크 요청에는 사이트 통합 헬퍼를 사용하고 페이지 프로브와 세션 규칙은 `definition.json`에 선언하세요. 공통 WebExtension API는 `wxt/browser`에서 `browser`를 가져와 사용하세요. 지원하는 Chrome과 Firefox 버전에서 필요한 권한, 실행 컨텍스트, 반환값을 확인하세요. 브라우저 전용 API는 해당 기능을 담당하는 코드에서 빌드 대상이나 API 지원 여부를 확인한 뒤 호출하세요.
+네트워크 요청에는 사이트 연동 헬퍼를 사용하고 페이지 프로브와 세션 규칙은 `definition.json`에 선언하세요. 공통 WebExtension API는 `wxt/browser`에서 `browser`를 가져와 사용하세요. 지원하는 Chrome, Edge, Firefox 버전에서 필요한 권한, 실행 컨텍스트, 반환값을 확인하세요. 브라우저 전용 API는 해당 기능을 담당하는 코드에서 빌드 대상이나 API 지원 여부를 확인한 뒤 호출하세요.
 
 ### 일회성 페이지 프로브
 

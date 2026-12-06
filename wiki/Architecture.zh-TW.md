@@ -4,18 +4,18 @@
 
 [English](Architecture) · [日本語](Architecture.ja) · [简体中文](Architecture.zh-CN) · [繁體中文](Architecture.zh-TW) · [한국어](Architecture.ko)
 
-Tako Manga Downloader 採用 WXT 和 Manifest V3，支援 Chrome 150 以上版本及桌面版 Firefox 153 以上版本。兩種版本都會儲存下載佇列。Chrome 由背景服務工作執行緒管理佇列，在離屏文件中處理章節。Firefox 則由背景事件頁面管理佇列，在頁面裡的隱藏框架中處理章節。
+Tako Manga Downloader 採用 WXT 和 Manifest V3，支援桌面版 Chrome 和 Edge 150 以上版本，以及 Firefox 153 以上版本。兩種版本都會儲存下載佇列。Chrome 和 Edge 使用同一個版本，由背景服務工作執行緒管理佇列，在螢幕外文件（offscreen）中處理章節。Firefox 則由背景事件頁面管理佇列，在頁面裡的隱藏框架中處理章節。
 
 下載章節的操作請見[快速開始](Quick-Start.zh-TW)與[疑難排解](Troubleshooting.zh-TW)。
 
 ## 擴充功能組成
 
-| 元件           | 職責                                                   |
-| -------------- | ------------------------------------------------------ |
-| 側邊面板與選項 | 章節選取、下載進度、歷史紀錄與設定                     |
-| 背景程序       | 管理佇列、已儲存的狀態、權限和瀏覽器下載               |
-| 章節處理       | 取得及處理圖片、建立壓縮檔，在 Chrome 中寫入自選資料夾 |
-| 網站整合       | 識別網站、解析作品資料與章節清單、處理圖片             |
+| 元件           | 職責                                                           |
+| -------------- | -------------------------------------------------------------- |
+| 側邊面板與選項 | 章節選取、下載進度、歷史紀錄與設定                             |
+| 背景程序       | 管理佇列、已儲存的狀態、權限和瀏覽器下載                       |
+| 章節處理       | 取得及處理圖片、建立壓縮檔，在 Chrome 和 Edge 中寫入自選資料夾 |
+| 網站整合       | 識別網站、解析作品資料與章節清單、處理圖片                     |
 
 ## 原始碼導覽
 
@@ -36,9 +36,8 @@ Tako Manga Downloader 採用 WXT 和 Manifest V3，支援 Chrome 150 以上版�
 
 - [Chrome 擴充功能 Manifest V3](https://developer.chrome.com/docs/extensions/develop/migrate)
 - [Chrome 側邊面板 API](https://developer.chrome.com/docs/extensions/reference/api/sidePanel)
-- [Chrome 離屏 API](https://developer.chrome.com/docs/extensions/reference/api/offscreen)
+- [Chrome 螢幕外文件（Offscreen）API](https://developer.chrome.com/docs/extensions/reference/api/offscreen)
 - [Chrome 下載 API](https://developer.chrome.com/docs/extensions/reference/api/downloads)
+- [Microsoft Edge API](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/api-support)
 - [Firefox 背景指令碼](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Background_scripts)
 - [Firefox 側邊欄](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/user_interface/Sidebars)
-
-> 本頁由[英文原文](Architecture)機器翻譯而成。

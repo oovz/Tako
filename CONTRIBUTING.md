@@ -10,15 +10,15 @@ Clone the repository and run these commands from its root. Use the Node.js versi
 pnpm install --frozen-lockfile
 ```
 
-### Load Tako in Chrome
+### Load Tako in Chrome or Microsoft Edge
 
-Use Chrome 150 or later.
+Use desktop Chrome or Microsoft Edge 150 or later. Both browsers use the same production build.
 
 ```sh
 pnpm build
 ```
 
-In Chrome, open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select `.output/chrome-mv3`. Pin Tako and click its icon on a [supported page](https://github.com/oovz/Tako/wiki/Supported-Sites) to open the side panel.
+Open `chrome://extensions` in Chrome or `edge://extensions` in Edge. Enable **Developer mode**, click **Load unpacked**, and select `.output/chrome-mv3`. Pin Tako and click its icon on a [supported page](https://github.com/oovz/Tako/wiki/Supported-Sites) to open the side panel.
 
 ### Load Tako in Firefox for testing
 
@@ -65,13 +65,14 @@ To add a site, run `pnpm new:site-integration <id>` and follow the [Site Integra
 
 ## Testing
 
-| Suite        | Command                 | What it checks                                                                |
-| ------------ | ----------------------- | ----------------------------------------------------------------------------- |
-| Unit         | `pnpm test:unit`        | Individual functions and components                                           |
-| Integration  | `pnpm test:integration` | Modules working together with controlled browser and network interfaces       |
-| Chromium E2E | `pnpm test:e2e`         | The built extension in Chromium using local site fixtures                     |
-| Firefox E2E  | `pnpm test:firefox`     | The packaged extension in desktop Firefox using local site fixtures           |
-| Live E2E     | `pnpm test:live`        | The built extension against real sites; run for an intentional provider check |
+| Suite         | Command                 | What it checks                                                                                  |
+| ------------- | ----------------------- | ----------------------------------------------------------------------------------------------- |
+| Unit          | `pnpm test:unit`        | Individual functions and components                                                             |
+| Integration   | `pnpm test:integration` | Modules working together with controlled browser and network interfaces                         |
+| Chromium E2E  | `pnpm test:e2e`         | The built extension in Chromium using local site fixtures                                       |
+| Chrome / Edge | `pnpm test:browsers`    | The production extension in desktop Google Chrome and Microsoft Edge using a local site fixture |
+| Firefox E2E   | `pnpm test:firefox`     | The packaged extension in desktop Firefox using local site fixtures                             |
+| Live E2E      | `pnpm test:live`        | The built extension against real sites; run for an intentional provider check                   |
 
 Run `pnpm test:coverage` to measure unit and integration coverage with Vitest V8. The command checks the coverage thresholds, prints a summary, and writes `coverage/index.html`, `coverage/lcov.info`, and `coverage/coverage-final.json`.
 
@@ -85,6 +86,8 @@ pnpm test:e2e
 ```
 
 Use `pnpm test:e2e:headed` to run the same tests with a visible browser.
+
+To check Chrome and Edge, install the stable desktop browsers and run `pnpm test:browsers` with OpenSSL on your `PATH`. To run one browser, add `--project=chrome` or `--project=msedge`. Other Chromium browsers have best-effort support and use the Chrome build.
 
 For Firefox tests, install stable desktop Firefox and put `geckodriver` and `openssl` on your `PATH`. Run `pnpm test:firefox` to build and test the package in a disposable Firefox profile. Set `FIREFOX_BIN` or `GECKODRIVER` to use a particular binary. [Download geckodriver](https://github.com/mozilla/geckodriver/releases).
 

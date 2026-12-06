@@ -8,13 +8,11 @@
 
 [English](Home) · [日本語](Home.ja) · [简体中文](Home.zh-CN) · [繁體中文](Home.zh-TW) · [한국어](Home.ko)
 
-Tako Manga Downloader 可以把支持网站上你能阅读的漫画按章保存。在 Chrome 侧边栏或 Firefox 侧栏里勾选想看的章节，下载时还能继续浏览。默认每章存成一个 CBZ 文件，也可以选 ZIP，或把每页单独存成图片。
+Tako Manga Downloader 可以把支持网站上你能阅读的漫画按章保存。在 Chrome 或 Edge 的侧边栏，以及 Firefox 的侧栏里勾选想看的章节，下载时还能继续浏览。默认每章存成一个 CBZ 文件，也可以选 ZIP，或把每页单独存成图片。
 
 ## 获取 Tako
 
-从 [Chrome 应用商店](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)安装 Tako。需要 Chrome 150 或更新版本。界面支持英语、日语、简体中文、繁体中文和韩语。
-
-想试用 Firefox 版，可在桌面版 Firefox 153 或更高版本中按[临时安装说明](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.md#load-tako-in-firefox-for-testing)加载扩展。
+Tako 支持桌面版 Chrome 和 Microsoft Edge 150 或更高版本，以及桌面版 Firefox 153 或更高版本。请参阅[各浏览器的安装步骤](Quick-Start.zh-CN#安装-tako)。界面支持简体中文、繁体中文、日语、韩语和英语。
 
 **[下载第一章漫画 →](Quick-Start.zh-CN)**
 
@@ -29,10 +27,8 @@ Tako Manga Downloader 可以把支持网站上你能阅读的漫画按章保存�
 | [问题排查](Troubleshooting.zh-CN)            | 查看失败的章节、恢复文件夹权限，找到已经保存的文件 |
 | [权限说明](Permissions.zh-CN)                | 网站访问权限和 MangaDex 下载结果报告权限各有什么用 |
 
-设置、队列记录和下载历史都保存在浏览器中。Tako 直接连接支持的网站及其图片服务。[隐私政策](https://github.com/oovz/Tako/blob/main/PRIVACY.md)提供了详细说明，包括 Tako 会向 MangaDex 报告哪些图片下载信息。
+Tako 免费开源，无广告、无开发者追踪。设置、队列记录和下载历史都保存在浏览器中，下载时直接连接支持的网站及其图片服务。[隐私政策（英文）](https://github.com/oovz/Tako/blob/main/PRIVACY.md)提供了详细说明，包括 Tako 会向 MangaDex 报告哪些图片下载信息。
 
 ## 贡献者指南
 
-从[贡献指南](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.md)了解环境配置和检查命令。[架构](Architecture.zh-CN)说明扩展各部分的职责；[站点集成指南](Site-Integration-Guide.zh-CN)介绍如何添加网站支持。
-
-> 本页由[英文原文](Home)机器翻译而来。
+从[贡献指南（英文）](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.md)了解环境配置和检查命令。[架构](Architecture.zh-CN)说明扩展各部分的职责；[站点集成指南](Site-Integration-Guide.zh-CN)介绍如何添加网站支持。

@@ -4,7 +4,7 @@ For zaimanhua (再漫画), you can open Tako on the comic details page or in the
 
 [简体中文](#简体中文)
 
-1. Open the comic on [www.zaimanhua.com](https://www.zaimanhua.com/) or `manhua.zaimanhua.com`. A details page contains `/info/` and ends in `.html`. A reader page contains `/view/`.
+1. Open the comic on `www.zaimanhua.com` or `manhua.zaimanhua.com`. A details page contains `/info/` and ends in `.html`. A reader page contains `/view/`.
 2. Click the Tako icon and open **Manga**. Choose chapters you can read in the website reader. Chapters marked as paid in the catalog are unavailable for selection.
 3. Click **Download** to save a CBZ per chapter by default.
 

@@ -51,13 +51,13 @@ pnpm test:unit
 
 型付きの設定を `customSettings` に定義します。各設定で参照するラベル、説明、選択肢のラベルを、`en`、`ja`、`zh_CN`、`zh_TW`、`ko` の 5 言語すべてのカタログに追加してください。
 
-新しいサイトに対応したら、5 言語の README と[対応サイト](Supported-Sites.ja)の一覧に追加します。アクセス条件や復旧手順があれば、[トラブルシューティング](Troubleshooting.ja)にも記載してください。
+新しいサイトに対応したら、5 言語の README、[対応サイト](Supported-Sites.ja)の一覧、`wiki/Save-From-<Site>.md`、および `wiki/_Sidebar.md` に追加します。アクセス条件や復旧手順があれば、[トラブルシューティング](Troubleshooting.ja)にも記載してください。
 
 ## 任意の機能
 
-### ブラウザー API
+### ブラウザ API
 
-ネットワークリクエストには統合用のヘルパーを使い、ページプローブとセッションルールは `definition.json` に宣言します。共通の WebExtension API には `wxt/browser` の `browser` を使います。対応する Chrome と Firefox のバージョンで、必要な権限、利用できる実行コンテキスト、戻り値を確認してください。ブラウザー固有の API は該当機能を実装する箇所で呼び出し、ビルド対象または API の有無を確認してください。
+ネットワークリクエストには統合用のヘルパーを使い、ページプローブとセッションルールは `definition.json` に宣言します。共通の WebExtension API には `wxt/browser` の `browser` を使います。対応する Chrome、Edge、Firefox のバージョンで、必要な権限、利用できる実行コンテキスト、戻り値を確認してください。ブラウザ固有の API は該当機能を実装する箇所で呼び出し、ビルド対象または API の有無を確認してください。
 
 ### ワンショットのページプローブ
 

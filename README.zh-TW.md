@@ -6,9 +6,11 @@
 
 **看到喜歡的漫畫，直接從網頁存下來。**
 
-Tako 是下載漫畫的瀏覽器擴充功能。在側邊面板選好章節，可以把每一話存成一個 CBZ 或 ZIP 檔，也可以把每一頁分開存成圖檔。
+免費開源的瀏覽器漫畫下載擴充功能，支援 Chrome、Microsoft Edge 與 Firefox。在側邊面板就能批次勾選 19 個支援網站的章節，存成含封面與 `ComicInfo.xml` 的 CBZ、ZIP，或每一頁單獨存成圖檔。
 
-<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png" alt="將 Tako 加入 Chrome" width="206" /></a>
+<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png" alt="將 Tako 加入 Chrome 或 Edge" width="206" /></a>
+
+支援 Chrome 與 Microsoft Edge（150+） · [Firefox（153+）與其他瀏覽器](#tako-支援哪些瀏覽器)
 
 [![GitHub release](https://img.shields.io/github/v/release/oovz/Tako?style=flat-square)](https://github.com/oovz/Tako/releases/latest) [![CI](https://img.shields.io/github/actions/workflow/status/oovz/Tako/ci.yml?branch=main&style=flat-square)](https://github.com/oovz/Tako/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -27,20 +29,20 @@ Tako 是下載漫畫的瀏覽器擴充功能。在側邊面板選好章節，可
 
 ## 收藏想讀的章節
 
-逛漫畫網站時，可以把不同作品想看的章節陸續加進 Chrome 側邊面板的佇列。下載時可以繼續逛，存好後就能離線看。
+逛漫畫網站時，可以把不同作品的章節依話或依卷加進側邊面板的佇列。下載時照樣能繼續逛，並直接沿用瀏覽器登入狀態，沒有廣告，也不做使用追蹤。
 
-- 📚 **用喜歡的應用程式閱讀。** 想用漫畫閱讀器看就選 CBZ，想解壓縮後看各頁圖片就選 ZIP，也可以把每一頁分開存成圖檔。CBZ 還能附上封面，用 `ComicInfo.xml` 記下網站提供的章節標題、發布日期等資料。
-- 📁 **自動整理書庫。** 在「儲存與檔案」裡預覽資料夾和檔名。設定好範本，新下載的章節就會照這個規則存放。
-- 🔄 **在側邊面板管理下載。** 在「佇列」調整還在排隊的下載順序，或重試還沒下載完的章節。想找剛存好的章節，打開「最近」就能看到。
+- 📚 **直接用習慣的漫畫閱讀器看。** 預設每章存成一個 CBZ 檔，可附上封面與 `ComicInfo.xml` 中繼資料（含網站提供的章節標題、話數、發布日期與作品資訊）。也能選 ZIP 壓縮檔，或每一頁分開存成圖檔。
+- 📁 **自動整理並直存書庫。** 在「儲存與檔案」先預覽資料夾與檔名範本，設定好後新下載就會自動歸檔。使用 Chrome 或 Edge 時，還可直接指定自訂資料夾，不必再從下載資料夾搬移檔案。
+- 🔄 **在側邊面板掌控下載。** 在「佇列」調整等待任務的順序，只重試失敗章節而不用重抓已完成的部分，剛存好的章節可在「最近」找到。
 
 ## 批次下載漫畫章節
 
-1. 使用 Chrome 150 以上版本，[從 Chrome 線上應用程式商店安裝 Tako](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)。
-2. 到支援的網站打開漫畫。漫畫櫃（ManHuaGui）要開作品頁，其他網站可查[各站使用指南](https://github.com/oovz/Tako/wiki/Supported-Sites.zh-TW)。請只下載你有權儲存、也能在該站網頁閱讀器裡讀到的章節。
-3. 點選 Tako 圖示，在側邊面板的「漫畫」頁勾選章節，再按「下載」。
-4. 下載時請讓 Chrome 保持開啟。在「佇列」可以看進度，要找剛存好的章節就打開「最近」。
+1. [在你的瀏覽器中安裝 Tako](#tako-支援哪些瀏覽器)。
+2. 到支援的網站打開漫畫。漫畫櫃（ManHuaGui）要開作品頁，其他網站可查[各站使用指南](https://github.com/oovz/Tako/wiki/Supported-Sites.zh-TW)。
+3. 點選 Tako 圖示，在側邊面板的「漫畫」分頁勾選章節，再按「下載」。
+4. 下載時請讓瀏覽器保持開啟。在「佇列」可以看進度，要找剛存好的章節就打開「最近」。
 
-預設格式是 CBZ。要換格式，先開啟「選項 → 儲存與檔案」，選好格式並按「儲存變更」，再把章節加進佇列。
+請只下載你能在該站網頁閱讀器裡直接閱讀，也有權儲存的章節。預設格式是 CBZ；要更換格式或指定資料夾，先開啟「選項 → 儲存與檔案」，修改後按「儲存變更」，再把新章節加進佇列。
 
 ## 用習慣的漫畫閱讀器看
 
@@ -85,15 +87,17 @@ Tako 支援以下 19 個網站。各站適用的頁面不同，請參閱[網站�
 
 ## 常見問題
 
-### Chrome 和 Firefox 都可以安裝 Tako 嗎？
+### Tako 支援哪些瀏覽器？
 
-Chrome 150 以上版本可以[從 Chrome 線上應用程式商店安裝](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)，也可以[手動載入 GitHub Releases 的 Chrome 壓縮檔](https://github.com/oovz/Tako/wiki/Quick-Start.zh-TW)。桌面版 Firefox 153 以上版本可以[暫時安裝測試版](CONTRIBUTING.md#load-tako-in-firefox-for-testing)，試用側邊欄。重新啟動 Firefox 後，需要重新載入擴充功能。
+- **Chrome 和 Microsoft Edge（150 以上版本）。** 從 Chrome 線上應用程式商店安裝，或手動載入 GitHub Releases 的 Chrome 壓縮檔。[安裝步驟](https://github.com/oovz/Tako/wiki/Quick-Start.zh-TW#安裝-tako)
+- **桌面版 Firefox（153 以上版本）。** 請使用一般視窗和預設容器。重新啟動 Firefox 後，暫時安裝會結束。[暫時安裝步驟](CONTRIBUTING.md#load-tako-in-firefox-for-testing)
+- **其他以 Chromium 為基礎的瀏覽器。** 同樣可以使用；是否支援側邊面板與自訂資料夾取決於對應瀏覽器。
 
 介面提供繁體中文、簡體中文、日文、韓文和英文。
 
 ### 打開網站後，為什麼側邊面板沒有「漫畫」分頁？
 
-請在目前分頁打開 Tako 支援的漫畫頁面。章節清單還在載入時，側邊面板就可能顯示「漫畫」。例如，pixiv COMIC 要開作品頁，少年ジャンプ＋則要點進其中一話。若開對了頁面仍看不到「漫畫」，可到「選項 → 網站整合」確認該站是否已啟用。[查看各站要開哪個頁面](https://github.com/oovz/Tako/wiki/Supported-Sites.zh-TW)。
+只有在目前分頁開啟 Tako 支援的漫畫頁面時，側邊面板才會顯示「漫畫」分頁（章節清單還在載入時也可能先出現）。例如，pixiv COMIC 要開作品頁，Shonen Jump+（少年ジャンプ＋）要點進其中一話。若開對了頁面仍看不到「漫畫」分頁，可到「選項 → 網站整合」確認該站是否已啟用。[查看各站要開哪個頁面](https://github.com/oovz/Tako/wiki/Supported-Sites.zh-TW)。
 
 ### 如何下載 MangaDex 的章節？
 
@@ -101,16 +105,16 @@ MangaDex 預設關閉。到「選項 → 網站整合」啟用，依提示允許
 
 ### 下載的漫畫存在哪裡？
 
-預設會存到瀏覽器下載資料夾裡的 `TMD/<作品名>/<章節標題>.cbz`。使用 Chrome 時，可以在「選項 → 儲存與檔案」替新工作指定資料夾。已經加入佇列的工作仍會存到原來的資料夾。使用 Firefox 時，請在瀏覽器設定裡變更下載位置。
+預設會存到瀏覽器下載資料夾裡的 `TMD/<作品名>/<章節標題>.cbz`。使用 Chrome 或 Edge 時，可以在「選項 → 儲存與檔案」替新任務指定資料夾。已經加入佇列的任務仍會存到原來的資料夾。使用 Firefox 時，請在瀏覽器設定裡變更下載位置。
 
-### Tako 會把我的閱讀或下載記錄傳給開發者嗎？
+### Tako 會把我的閱讀或下載紀錄傳給開發者嗎？
 
-不會。設定、佇列和下載記錄都存在瀏覽器裡。Tako 沒有廣告，也不會傳送使用統計給開發者。下載時會直接連到漫畫網站和圖片伺服器。如果圖片由 MangaDex 的圖片網路 MangaDex@Home 提供，Tako 會依該站要求，直接回報圖片下載結果。[隱私權政策（英文）](PRIVACY.md)
+不會。設定、佇列和下載紀錄都存在瀏覽器裡。Tako 沒有廣告，也不會傳送使用統計給開發者。下載時會直接連到漫畫網站和圖片伺服器。如果圖片由 MangaDex 的圖片網路 MangaDex@Home 提供，Tako 會依該站要求，直接回報圖片下載結果。[隱私權政策（英文）](PRIVACY.md)
 
-## 需要協助時
+## 說明與支援
 
-[第一次下載](https://github.com/oovz/Tako/wiki/Quick-Start.zh-TW) · [資料夾與檔名](https://github.com/oovz/Tako/wiki/Template-Macros.zh-TW) · [下載疑難排解](https://github.com/oovz/Tako/wiki/Troubleshooting.zh-TW) · [權限說明](https://github.com/oovz/Tako/wiki/Permissions.zh-TW) · [隱私權政策](PRIVACY.md)
+[第一次下載](https://github.com/oovz/Tako/wiki/Quick-Start.zh-TW) · [資料夾與檔名](https://github.com/oovz/Tako/wiki/Template-Macros.zh-TW) · [下載疑難排解](https://github.com/oovz/Tako/wiki/Troubleshooting.zh-TW) · [權限說明](https://github.com/oovz/Tako/wiki/Permissions.zh-TW) · [隱私權政策（英文）](PRIVACY.md)
 
-[回報問題或建議支援網站](https://github.com/oovz/Tako/issues/new/choose)。本機安裝與開發方式，請參閱[貢獻指南](CONTRIBUTING.md)。
+[回報問題或建議支援網站](https://github.com/oovz/Tako/issues/new/choose)。本機安裝與開發方式，請參閱[貢獻指南（英文）](CONTRIBUTING.md)。
 
 [軟體授權（MIT）](LICENSE) · 漫畫原作 [Give My Regards to Black Jack — SHUHO SATO](https://www.densho810.com/free/)
