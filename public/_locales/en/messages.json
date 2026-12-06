@@ -3,10 +3,10 @@
     "message": "Tako Manga Downloader"
   },
   "extDescription": {
-    "message": "Manga downloader for the side panel. Queue chapters and save them as CBZ, ZIP, or separate image files while you browse."
+    "message": "Queue manga chapters in the side panel for offline reading. Save CBZ with ComicInfo.xml and covers, ZIP, or page images."
   },
   "extDescriptionFirefox": {
-    "message": "Queue manga chapters in the Firefox sidebar and keep browsing while Tako saves them as CBZ, ZIP, or separate image files."
+    "message": "Queue manga chapters in the Firefox sidebar and keep browsing while Tako saves them for offline reading. Export CBZ with covers and ComicInfo.xml for Komga, Kavita, or Mihon, plus ZIP or page images. Open source with no ads or tracking."
   },
   "common_all": {
     "message": "All"

@@ -3,10 +3,10 @@
     "message": "Tako 漫畫下載器"
   },
   "extDescription": {
-    "message": "在瀏覽器的側邊面板勾選想看的漫畫章節，下載時可以繼續瀏覽。每章可存成 CBZ 或 ZIP，也可以將每頁存成獨立圖檔。"
+    "message": "在側邊面板批次下載漫畫章節，離線也能看。可存成含封面與 ComicInfo.xml 的 CBZ、ZIP 或單頁圖檔，並支援自訂資料夾。"
   },
   "extDescriptionFirefox": {
-    "message": "在 Firefox 側邊欄勾選想看的漫畫章節，下載時可以繼續瀏覽。每章可存成 CBZ 或 ZIP，也可以將每頁存成獨立圖檔。"
+    "message": "在 Firefox 側邊欄批次下載漫畫章節，下載時照樣能繼續瀏覽。可存成含封面與 ComicInfo.xml 的 CBZ（適用於 Komga、Kavita、Mihon 等閱讀器）、ZIP 或單頁圖檔，開放原始碼、無廣告不追蹤。"
   },
   "common_all": {
     "message": "全部"

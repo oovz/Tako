@@ -3,10 +3,10 @@
     "message": "Tako 漫画ダウンローダー"
   },
   "extDescription": {
-    "message": "サイドパネルで読みたい話を選んで、漫画をまとめてダウンロード。CBZやZIP、個別の画像ファイルとして保存できます。"
+    "message": "サイドパネルで漫画の話をまとめてダウンロードしてオフライン閲覧。表紙・ComicInfo.xml付きのCBZ、ZIP、1ページごとの画像保存や保存先フォルダ指定に対応。"
   },
   "extDescriptionFirefox": {
-    "message": "Firefox のサイドバーで読みたい話を選んで、漫画をまとめてダウンロード。CBZやZIP、個別の画像ファイルとして保存できます。"
+    "message": "Firefoxのサイドバーから漫画の話をまとめてダウンロードし、保存中もそのまま閲覧できます。表紙とComicInfo.xml入りのCBZ（Komga・Kavita・Mihon対応）、ZIP、ページ別画像で保存可能。広告・トラッキングなしのオープンソース拡張機能です。"
   },
   "common_all": {
     "message": "すべて"
