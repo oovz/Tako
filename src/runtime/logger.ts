@@ -15,11 +15,44 @@ type BufferedDebugEntry = {
   capturedAt: number
 }
 
+type ConsoleLevelStyle = {
+  badge: string
+  badgeStyle: string
+  messageStyle: string
+}
+
 const LEVEL_RANK: Record<LogLevel, number> = {
   debug: 10,
   info: 20,
   warn: 30,
   error: 40,
+}
+
+const CONSOLE_LEVEL_STYLE: Record<LogLevel, ConsoleLevelStyle> = {
+  debug: {
+    badge: "🔍 DEBUG",
+    badgeStyle:
+      "background:#475569;color:#ffffff;font-weight:700;padding:1px 5px;border-radius:3px",
+    messageStyle: "color:#64748b",
+  },
+  info: {
+    badge: "ℹ️ INFO",
+    badgeStyle:
+      "background:#0369a1;color:#ffffff;font-weight:700;padding:1px 5px;border-radius:3px",
+    messageStyle: "color:#0284c7",
+  },
+  warn: {
+    badge: "⚠️ WARN",
+    badgeStyle:
+      "background:#b45309;color:#ffffff;font-weight:700;padding:1px 5px;border-radius:3px",
+    messageStyle: "color:#d97706;font-weight:600",
+  },
+  error: {
+    badge: "❌ ERROR",
+    badgeStyle:
+      "background:#dc2626;color:#ffffff;font-weight:700;padding:1px 5px;border-radius:3px",
+    messageStyle: "color:#ef4444;font-weight:600",
+  },
 }
 
 const DEFAULT_LOG_LEVEL: LogLevel = "warn"
@@ -30,6 +63,21 @@ let recoverPreference: (() => void) | undefined
 let hasAppliedPersistedSettings = false
 let pendingDebugEntries: BufferedDebugEntry[] = []
 let writer: ReturnType<typeof createDiagnosticWriter> | undefined
+
+export function formatConsoleLogArgs(
+  level: LogLevel,
+  message: string,
+  details?: unknown
+): unknown[] {
+  const { badge, badgeStyle, messageStyle } = CONSOLE_LEVEL_STYLE[level]
+  // Use %s when the message contains "%" so percent-encoded URLs or ratios
+  // are never interpreted as console format specifiers or consume `details`.
+  const args: unknown[] = message.includes("%")
+    ? [`%c${badge}%c [TMD] %s`, badgeStyle, messageStyle, message]
+    : [`%c${badge}%c [TMD] ${message}`, badgeStyle, messageStyle]
+  if (details !== undefined) args.push(details)
+  return args
+}
 
 export function startDiagnosticRecording(context: DiagnosticContext): void {
   writer ??= createDiagnosticWriter(context)
@@ -54,9 +102,7 @@ function emit(
   details: unknown,
   timestamp: number
 ): void {
-  const prefix = `[TMD] ${message}`
-  if (details === undefined) console[level](prefix)
-  else console[level](prefix, details)
+  console[level](...formatConsoleLogArgs(level, message, details))
   writer?.record(level, message, details, timestamp)
 }
 

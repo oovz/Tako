@@ -30,7 +30,7 @@ async function refreshDownloads(read: DownloadRead): Promise<void> {
     read.setStatus("ready")
   } catch (error) {
     if (requestId !== read.latestRequestId.current) return
-    logger.error("[DOWNLOADS TAB] Failed to refresh download state:", error)
+    logger.error("[Activity] Failed to refresh download state", error)
     read.setStatus(read.hasSnapshot.current ? "stale" : "error")
   }
 }
@@ -83,10 +83,7 @@ export function useOptionsDownloadRead() {
   )
   useEffect(() => {
     const unsubscribe = subscribeToDownloads(refreshDownloadState, (error) => {
-      logger.error(
-        "[DOWNLOADS TAB] Failed to subscribe to download state:",
-        error
-      )
+      logger.error("[Activity] Failed to subscribe to download state", error)
       setReadStatus(hasSnapshot.current ? "stale" : "error")
     })
     return () => {

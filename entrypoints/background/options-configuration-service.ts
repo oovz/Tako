@@ -151,7 +151,7 @@ export class OptionsConfigurationService {
           await checkPermissionBeforeWrite(handle)
       } catch (error) {
         logger.warn(
-          "[OPTIONS] Saved folder capability validation failed",
+          "[OptionsConfig] Saved folder capability validation failed",
           error
         )
         const message =

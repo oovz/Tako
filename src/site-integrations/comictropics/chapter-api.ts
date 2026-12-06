@@ -173,7 +173,7 @@ export async function resolveComicNettaiChapterImageUrls(
     return buildPublusImageUrlsFromConfig(new URL(".", configUrl).href, config)
   } catch (error) {
     logger.error(
-      "[comicnettai] Failed to decode Publus configuration pack",
+      "[comictropics] Failed to decode Publus configuration pack",
       error
     )
     throw new ProviderContractError(

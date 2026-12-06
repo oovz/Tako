@@ -70,6 +70,26 @@ function hasResolvedTabUrl(url: string | undefined): boolean {
   return typeof url === "string" && url.length > 0
 }
 
+function summarizeProjectedContextForDiagnostics(
+  context: ProjectedTabContext
+): Record<string, unknown> {
+  if (!context) return { kind: "empty" }
+  if (isLoadingTabContext(context)) return { kind: "loading" }
+  if (isMangaPageState(context)) {
+    return {
+      kind: "series",
+      siteIntegrationId: context.siteIntegrationId,
+      mangaId: context.mangaId,
+      chapterCount: context.chapters.length,
+      chaptersLoading: Boolean(context.chaptersLoading),
+    }
+  }
+  return {
+    kind: "error",
+    reason: context.reason,
+  }
+}
+
 class TabContextCache {
   private readonly cache = new Map<number, TabContextCacheValue>()
   private readonly projectionMutations = new StorageMutationQueue()
@@ -153,7 +173,7 @@ class TabContextCache {
       windowId: windowContext.windowId,
       activeTabId: windowContext.activeTabId,
       revision: windowContext.revision,
-      context: windowContext.context,
+      context: summarizeProjectedContextForDiagnostics(windowContext.context),
     })
     await this.dependencies.writeSession({
       [SESSION_STORAGE_KEYS.activeTabContextByWindow]: updated,

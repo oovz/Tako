@@ -23,7 +23,7 @@ function updatePreference(next: LogLevel | null): void {
   applyDiagnosticLogLevel(next)
   if (next === null && !hasReportedFallback) {
     hasReportedFallback = true
-    logger.warn("Saved logging level unavailable. Recording Warning and Error.")
+    logger.warn("Saved logging level unavailable; recording Warning and Error")
   } else if (next !== null) {
     hasReportedFallback = false
   }

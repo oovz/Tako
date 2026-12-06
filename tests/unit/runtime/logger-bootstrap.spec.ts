@@ -8,7 +8,7 @@ describe("logger startup debug receipts", () => {
 
   it("flushes buffered debug receipts once after debug settings load", async () => {
     const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {})
-    const { applyDiagnosticLogLevel, logger } =
+    const { applyDiagnosticLogLevel, formatConsoleLogArgs, logger } =
       await import("@/src/runtime/logger")
 
     logger.debug("[navigation] Active tab changed", {
@@ -22,7 +22,7 @@ describe("logger startup debug receipts", () => {
 
     expect(debugSpy).toHaveBeenCalledTimes(1)
     expect(debugSpy).toHaveBeenCalledWith(
-      "[TMD] [navigation] Active tab changed",
+      ...formatConsoleLogArgs("debug", "[navigation] Active tab changed"),
       expect.objectContaining({
         phase: "received",
         tabId: 7,
@@ -68,14 +68,17 @@ describe("diagnostic preference startup filtering", () => {
     const info = vi.spyOn(console, "info").mockImplementation(() => {})
     const { getDiagnosticPreference, trackLocalDiagnosticPreference } =
       await import("@/src/runtime/diagnostic-preference")
-    const { logger } = await import("@/src/runtime/logger")
+    const { formatConsoleLogArgs, logger } =
+      await import("@/src/runtime/logger")
     try {
       const subscription = trackLocalDiagnosticPreference()
       try {
         logger.warn("startup warning")
         logger.info("startup info")
         expect(getDiagnosticPreference()).toBeNull()
-        expect(warn).toHaveBeenCalledWith("[TMD] startup warning")
+        expect(warn).toHaveBeenCalledWith(
+          ...formatConsoleLogArgs("warn", "startup warning")
+        )
         expect(info).not.toHaveBeenCalled()
 
         changed(
@@ -90,7 +93,9 @@ describe("diagnostic preference startup filtering", () => {
         await vi.waitFor(() => expect(getDiagnosticPreference()).toBe("info"))
         await startup.promise
         logger.info("settings recovered")
-        expect(info).toHaveBeenCalledWith("[TMD] settings recovered")
+        expect(info).toHaveBeenCalledWith(
+          ...formatConsoleLogArgs("info", "settings recovered")
+        )
 
         changed(
           {
@@ -101,7 +106,9 @@ describe("diagnostic preference startup filtering", () => {
           "local"
         )
         logger.warn("filtered warning")
-        expect(warn).not.toHaveBeenCalledWith("[TMD] filtered warning")
+        expect(warn).not.toHaveBeenCalledWith(
+          ...formatConsoleLogArgs("warn", "filtered warning")
+        )
       } finally {
         subscription()
       }
@@ -132,7 +139,7 @@ it("recovers a readable saved preference during activity without a settings writ
   })
   const { getDiagnosticPreference, trackLocalDiagnosticPreference } =
     await import("@/src/runtime/diagnostic-preference")
-  const { logger } = await import("@/src/runtime/logger")
+  const { formatConsoleLogArgs, logger } = await import("@/src/runtime/logger")
   const stop = trackLocalDiagnosticPreference()
   try {
     logger.debug("Debug entry during fallback")
@@ -143,8 +150,12 @@ it("recovers a readable saved preference during activity without a settings writ
     logger.debug("Activity triggers a new preference read")
     await vi.waitFor(() => expect(getDiagnosticPreference()).toBe("debug"))
     logger.debug("Debug entry after recovery")
-    expect(debug).not.toHaveBeenCalledWith("[TMD] Debug entry during fallback")
-    expect(debug).toHaveBeenCalledWith("[TMD] Debug entry after recovery")
+    expect(debug).not.toHaveBeenCalledWith(
+      ...formatConsoleLogArgs("debug", "Debug entry during fallback")
+    )
+    expect(debug).toHaveBeenCalledWith(
+      ...formatConsoleLogArgs("debug", "Debug entry after recovery")
+    )
   } finally {
     stop()
     vi.restoreAllMocks()

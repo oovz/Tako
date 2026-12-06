@@ -2,7 +2,8 @@ import { useId, useMemo, useState, useSyncExternalStore } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { t } from "@/src/runtime/i18n"
+import { getUILanguage, t } from "@/src/runtime/i18n"
+import { tBrowser } from "@/src/runtime/browser-i18n"
 import { LOG_LEVELS, type LogLevel } from "@/src/shared/download-contract"
 import {
   getDiagnosticPreference,
@@ -25,6 +26,35 @@ const levels = {
   warn: "options_logLevelWarn",
   error: "options_logLevelError",
 } as const
+const levelPresentation: Record<
+  LogLevel,
+  { emoji: string; badgeClass: string; messageClass: string }
+> = {
+  debug: {
+    emoji: "🔍",
+    badgeClass:
+      "bg-slate-500/15 text-slate-700 dark:bg-slate-400/15 dark:text-slate-300",
+    messageClass: "text-muted-foreground",
+  },
+  info: {
+    emoji: "ℹ️",
+    badgeClass:
+      "bg-sky-500/15 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300",
+    messageClass: "text-foreground",
+  },
+  warn: {
+    emoji: "⚠️",
+    badgeClass:
+      "bg-amber-500/15 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300",
+    messageClass: "text-amber-900 dark:text-amber-200",
+  },
+  error: {
+    emoji: "❌",
+    badgeClass:
+      "bg-red-500/15 text-red-700 dark:bg-red-400/15 dark:text-red-300",
+    messageClass: "font-medium text-red-700 dark:text-red-300",
+  },
+}
 const contexts = {
   background: "diagnostics_background",
   offscreen: "diagnostics_offscreen",
@@ -38,6 +68,16 @@ interface Filters {
   from: string
   to: string
   search: string
+}
+
+function formatContextLabel(context: DiagnosticContext): string {
+  if (context === "offscreen") return tBrowser("diagnostics_offscreen")
+  if (context === "sidepanel") return tBrowser("diagnostics_sidepanel")
+  return t(contexts[context])
+}
+
+function joinLocalizedSentences(first: string, second: string): string {
+  return first.endsWith("。") ? `${first}${second}` : `${first} ${second}`
 }
 
 const emptyFilters: Filters = {
@@ -113,7 +153,7 @@ function FilterFields({
           <option value="">{t("diagnostics_allSources")}</option>
           {DIAGNOSTIC_CONTEXTS.map((context) => (
             <option key={context} value={context}>
-              {t(contexts[context])}
+              {formatContextLabel(context)}
             </option>
           ))}
         </select>
@@ -144,14 +184,24 @@ function FilterFields({
 
 function DiagnosticRow({ entry }: { entry: DiagnosticEntry }) {
   const date = new Date(entry.capturedAt)
+  const presentation = levelPresentation[entry.level]
   return (
     <li className="space-y-1 px-4 py-3 text-sm">
-      <div className="flex flex-wrap gap-x-3 text-xs text-muted-foreground">
-        <time dateTime={date.toISOString()}>{date.toLocaleString()}</time>
-        <span>{t(levels[entry.level])}</span>
-        <span>{t(contexts[entry.context])}</span>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+        <time dateTime={date.toISOString()}>
+          {date.toLocaleString(getUILanguage().replace("_", "-"))}
+        </time>
+        <span
+          className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-medium ${presentation.badgeClass}`}
+        >
+          <span aria-hidden="true">{presentation.emoji}</span>
+          <span>{t(levels[entry.level])}</span>
+        </span>
+        <span>{formatContextLabel(entry.context)}</span>
       </div>
-      <p className="wrap-anywhere">{entry.message}</p>
+      <p className={`wrap-anywhere ${presentation.messageClass}`}>
+        {entry.message}
+      </p>
       {entry.details !== undefined && (
         <details>
           <summary className="w-fit cursor-pointer text-xs text-muted-foreground">
@@ -220,7 +270,10 @@ export function DiagnosticsTab() {
           {t("diagnostics_title")}
         </h1>
         <p className="text-sm text-muted-foreground">
-          {t("diagnostics_description")} {t("diagnostics_sharing")}
+          {joinLocalizedSentences(
+            t("diagnostics_description"),
+            t("diagnostics_sharing")
+          )}
         </p>
       </header>
       {level === null && (

@@ -59,12 +59,15 @@ function createArchiveSession(
   }
 }
 
-function logArchiveMemory(runtime: ChapterProcessingRuntime): void {
+function getArchiveMemoryFields(
+  runtime: ChapterProcessingRuntime
+): { memoryUsedMB: number; memoryTotalMB: number } | undefined {
   const memory = runtime.getMemoryStats()
-  if (memory)
-    logger.error(
-      `   Memory at failure: ${memory.usedMB.toFixed(1)}MB / ${memory.totalMB.toFixed(1)}MB`
-    )
+  if (!memory) return undefined
+  return {
+    memoryUsedMB: Number(memory.usedMB.toFixed(1)),
+    memoryTotalMB: Number(memory.totalMB.toFixed(1)),
+  }
 }
 
 function incompleteArchiveOutcome(
@@ -77,7 +80,7 @@ function incompleteArchiveOutcome(
   const reason = error instanceof Error ? error.message : String(error)
   const remaining = skipped > 0 ? `, ${skipped} canceled` : ""
   const message = `Image download failed: ${failed}/${total} images could not be downloaded${remaining}. ${reason} (${url})`
-  logger.warn("Discarded incomplete chapter archive", {
+  logger.warn("🗑️ [Archive] Discarded incomplete chapter archive", {
     taskId: input.opts.taskId,
     chapterId: input.opts.chapter.id,
     format: input.opts.format,
@@ -146,7 +149,7 @@ export class ArchiveFormatChapterOutput {
       try {
         session.dispose()
       } catch (error) {
-        logger.debug("zip worker terminate failed (non-fatal)", error)
+        logger.debug("Zip worker terminate failed (non-fatal)", error)
       }
     }
   }
@@ -217,7 +220,7 @@ export class ArchiveFormatChapterOutput {
         )
       },
       onDownloadFailed: ({ url, error, index, attempts }) =>
-        logger.warn("Required archive image failed", {
+        logger.warn("[Archive] Required archive image failed", {
           taskId: this.opts.taskId,
           chapterId: this.opts.chapter.id,
           integrationId: this.input.integrationId,
@@ -242,7 +245,16 @@ export class ArchiveFormatChapterOutput {
       if (this.opts.abortSignal?.aborted) throw error
       const message =
         error instanceof Error ? error.message : "Archive creation failed"
-      logArchiveMemory(this.runtime)
+      logger.error("[Archive] Archive finalization failed", {
+        taskId: this.opts.taskId,
+        chapterId: this.opts.chapter.id,
+        format: this.opts.format,
+        imagesSucceeded: batch.succeeded,
+        imagesFailed: batch.failed,
+        imagesTotal: batch.total,
+        ...getArchiveMemoryFields(this.runtime),
+        error,
+      })
       throw new Error(
         `Archive creation failed: ${message} (${batch.succeeded}/${batch.total} images, ${batch.failed} failed)`,
         { cause: error }
@@ -256,13 +268,16 @@ export class ArchiveFormatChapterOutput {
   ): asserts result is CompleteArchive {
     if (!result?.success || !result.buffer) {
       const message = result?.error || "Archive creation failed"
-      logger.error(`❌ Archive creation failed: ${message}`)
-      logger.error(`   Chapter: ${this.opts.chapter.title}`)
-      logger.error(
-        `   Images: ${batch.succeeded}/${batch.total} succeeded, ${batch.failed} failed`
-      )
-      logger.error(`   Format: ${this.opts.format}`)
-      logArchiveMemory(this.runtime)
+      logger.error("[Archive] Archive creation failed", {
+        taskId: this.opts.taskId,
+        chapterId: this.opts.chapter.id,
+        format: this.opts.format,
+        imagesSucceeded: batch.succeeded,
+        imagesFailed: batch.failed,
+        imagesTotal: batch.total,
+        ...getArchiveMemoryFields(this.runtime),
+        reason: message,
+      })
       throw new Error(
         `Archive creation failed: ${message} (${batch.succeeded}/${batch.total} images, ${batch.failed} failed)`
       )
@@ -299,9 +314,12 @@ export class ArchiveFormatChapterOutput {
     const blob = new Blob([result.buffer], { type: mimeType })
     this.resultLease?.release()
     this.resultLease = undefined
-    logger.debug(
-      `[Archive Download] format=${this.opts.format}, finalPath=${this.finalPath}`
-    )
+    logger.debug("📦 [Archive] Prepared chapter archive for output", {
+      taskId: this.opts.taskId,
+      chapterId: this.opts.chapter.id,
+      format: this.opts.format,
+      downloadMode: this.opts.downloadMode,
+    })
     if (this.writableRoot)
       return await this.saveToFolder(this.writableRoot, blob)
     return await this.handoff(blob, this.blobLease)

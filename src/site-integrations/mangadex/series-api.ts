@@ -173,7 +173,7 @@ export async function fetchMangadexSeriesMetadata(
     fetchMangaStatistics(seriesId, rateLimitService, retryMode, signal).catch(
       (error) => {
         logger.debug(
-          "[mangadex] Failed to fetch manga statistics (non-blocking):",
+          "[mangadex] Failed to fetch manga statistics (non-fatal)",
           error
         )
         return undefined

@@ -132,10 +132,10 @@ export function registerOffscreenRuntime(
         if (!response.success) throw new Error(response.error)
       } catch (notificationError) {
         logger.error(
-          "❌ Failed to report offscreen initialization failure:",
+          "Failed to report offscreen initialization failure",
           notificationError
         )
       }
-      logger.error("❌ Failed to initialize offscreen worker:", error)
+      logger.error("Failed to initialize offscreen worker", error)
     })
 }

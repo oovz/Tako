@@ -59,6 +59,49 @@ describe("logger", () => {
     expect(errorSpy).toHaveBeenCalledTimes(1)
   })
 
+  it("emits colored emoji badges with a contiguous [TMD] message prefix", () => {
+    applyDiagnosticLogLevel("debug")
+    logger.debug("debug event")
+    logger.info("info event")
+    logger.warn("warn event")
+    logger.error("Uncaught error", { code: "E_TEST" })
+
+    expect(debugSpy.mock.calls[0]).toEqual([
+      "%c🔍 DEBUG%c [TMD] debug event",
+      expect.stringContaining("background:"),
+      expect.stringContaining("color:"),
+    ])
+    expect(infoSpy.mock.calls[0]).toEqual([
+      "%cℹ️ INFO%c [TMD] info event",
+      expect.stringContaining("background:"),
+      expect.stringContaining("color:"),
+    ])
+    expect(warnSpy.mock.calls[0]).toEqual([
+      "%c⚠️ WARN%c [TMD] warn event",
+      expect.stringContaining("background:"),
+      expect.stringContaining("color:"),
+    ])
+    expect(errorSpy.mock.calls[0]).toEqual([
+      "%c❌ ERROR%c [TMD] Uncaught error",
+      expect.stringContaining("background:"),
+      expect.stringContaining("color:"),
+      { code: "E_TEST" },
+    ])
+  })
+
+  it("isolates messages containing percent signs via %s so details are preserved", () => {
+    const details = { status: 404 }
+    logger.warn("Fetch failed for https://example.com/%d0%c3/100%", details)
+
+    expect(warnSpy.mock.calls[0]).toEqual([
+      "%c⚠️ WARN%c [TMD] %s",
+      expect.stringContaining("background:"),
+      expect.stringContaining("color:"),
+      "Fetch failed for https://example.com/%d0%c3/100%",
+      details,
+    ])
+  })
+
   it("redacts diagnostic payloads before writing them to the console", () => {
     const secret = "SYNTHETIC_LOG_SECRET_MARKER"
     logger.error(

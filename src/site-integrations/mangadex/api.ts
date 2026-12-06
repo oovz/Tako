@@ -280,7 +280,7 @@ function throwSchemaValidationError(parsed: {
     parsed.error.issues
   )
   throw new ProviderContractError(
-    "MangaDex API returned an unexpected response structure. See console for details.",
+    "MangaDex API returned an unexpected response structure. Check Options → Diagnostics for details.",
     parsed.error
   )
 }

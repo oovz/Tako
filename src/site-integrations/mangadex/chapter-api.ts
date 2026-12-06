@@ -172,7 +172,7 @@ async function fetchMangadexImageAsset(
 
     logger.debug("[mangadex] Downloaded chapter image", {
       imageUrl: summarizeUrlForDiagnostics(imageUrl),
-      filename,
+      imageName: filename,
       mimeType,
       byteLength: bytes,
       cached,

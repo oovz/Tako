@@ -24,7 +24,7 @@ function showOptionsUndoToast(
             .undoQueueAction(receipt.token)
             .then(refresh)
             .catch((error) => {
-              logger.error("[DOWNLOADS TAB] Failed to undo task action:", error)
+              logger.error("[Activity] Failed to undo task action", error)
               toast.error(t("sidepanel_undoFailed"))
             })
         },
@@ -49,7 +49,7 @@ async function cancelOptionsTask(
       undo: result.kind === "queued" ? result.undo : undefined,
     }
   } catch (error) {
-    logger.error("[DOWNLOADS TAB] Failed to cancel task:", error)
+    logger.error("[Activity] Failed to cancel task", { taskId, error })
     toast.error(t("options_toastCancelFailed"))
     return { success: false, error: t("options_toastCancelFailed") }
   }
@@ -63,7 +63,7 @@ async function retryOptionsTask(
     await queueCommandClient.retryFailedChapters(taskId)
     void refresh()
   } catch (error) {
-    logger.error("[DOWNLOADS TAB] Failed to retry task:", error)
+    logger.error("[Activity] Failed to retry task", { taskId, error })
     toast.error(t("options_toastRetryFailed"))
   }
 }
@@ -76,7 +76,7 @@ async function restartOptionsTask(
     await queueCommandClient.restartTask(taskId)
     void refresh()
   } catch (error) {
-    logger.error("[DOWNLOADS TAB] Failed to restart task:", error)
+    logger.error("[Activity] Failed to restart task", { taskId, error })
     toast.error(t("options_toastRestartFailed"))
   }
 }
@@ -93,7 +93,7 @@ async function removeOptionsTask(
       })
     void refresh()
   } catch (error) {
-    logger.error("[DOWNLOADS TAB] Failed to remove task:", error)
+    logger.error("[Activity] Failed to remove task", { taskId, error })
     toast.error(t("options_toastRemoveFailed"))
   }
 }
@@ -107,7 +107,7 @@ async function clearOptionsTaskHistory(
     void refresh()
     return true
   } catch (error) {
-    logger.error("[DOWNLOADS TAB] Failed to clear task history:", error)
+    logger.error("[Activity] Failed to clear task history", error)
     toast.error(t("options_toastClearTaskHistoryFailed"))
     return false
   }

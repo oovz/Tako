@@ -71,9 +71,9 @@ async function resolveManhuaguiSeriesData(input: {
   const seriesId = resolveManhuaguiSeriesId(input.seriesUrl, input.seriesId)
 
   const liveChapterHtml = readManhuaguiLiveChapterHtml(input.pageProbeData)
-  logger.debug("[manhuagui] Resolving series data", {
+  logger.debug("[readmanga] Resolving series data", {
     seriesId,
-    hasLiveChapterHtml: !!liveChapterHtml,
+    hasLiveChapterDocument: !!liveChapterHtml,
   })
 
   const response = await integrationHttpClient.request({
@@ -98,7 +98,7 @@ async function resolveManhuaguiSeriesData(input: {
   }
 
   const { html } = await decodeHtmlResponse(response)
-  logger.debug("[manhuagui] Parsing fetched series HTML", { seriesId })
+  logger.debug("[readmanga] Parsing fetched series HTML", { seriesId })
   const resolved = await resolveSeriesDataViaOffscreen({
     siteIntegrationId: "readmanga",
     seriesUrl: input.seriesUrl,
@@ -113,7 +113,7 @@ async function resolveManhuaguiSeriesData(input: {
   }
 
   if (!liveChapterHtml) {
-    logger.debug("[manhuagui] Returning fetched chapter list", { seriesId })
+    logger.debug("[readmanga] Returning fetched chapter list", { seriesId })
     return {
       ...resolved,
       seriesId,
@@ -148,7 +148,7 @@ function mergeManhuaguiLiveChapterList(
     { chapters?: unknown[] } | undefined
   if (!Array.isArray(liveChapterList?.chapters))
     return { ...resolved, seriesId }
-  logger.debug("[manhuagui] Returning live page chapter list", {
+  logger.debug("[readmanga] Returning live page chapter list", {
     seriesId,
     chapterCount: liveChapterList.chapters.length,
   })

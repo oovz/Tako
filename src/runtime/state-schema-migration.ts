@@ -1595,13 +1595,13 @@ export async function migrateDurableStateForCurrentSchema(): Promise<void> {
       if (plan === null) return
       if (!plan.prepared) await persistMigrationJournal(plan.journal)
       logger.info(
-        `[Init] Migrating durable state schema from ${String(plan.journal.sourceEpoch)} to ${plan.journal.targetEpoch}`
+        `🧬 [Migration] Migrating durable state schema (${String(plan.journal.sourceEpoch)} -> ${plan.journal.targetEpoch})`
       )
       await replayMigrationJournal(plan.journal)
       stored = await chrome.storage.local.get([...MIGRATION_STORAGE_KEYS])
     }
   } catch (error) {
-    logger.error("Durable state schema migration failed", error)
+    logger.error("[Migration] Durable state schema migration failed", error)
     throw error
   }
 }

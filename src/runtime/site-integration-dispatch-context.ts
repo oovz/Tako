@@ -68,7 +68,7 @@ async function prepareSiteIntegrationDispatchContext(
     if (capability === "required") {
       throw error
     }
-    logger.debug("[Queue]", {
+    logger.debug("[Queue] Optional dispatch context preparation failed", {
       event: "PREPARE_DISPATCH_CONTEXT_FAILED",
       taskId: input.taskId,
       chapterId: input.chapter.id,

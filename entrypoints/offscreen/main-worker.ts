@@ -200,19 +200,10 @@ export class OffscreenWorker {
   }
 
   async initialize(): Promise<void> {
-    try {
-      logger.debug("🔧 Initializing offscreen worker...")
-
-      logger.debug("🔌 Loading site integration enablement in offscreen...")
-      await initializeOffscreenSiteIntegrations()
-
-      logger.debug(
-        "✅ Offscreen worker initialized - ready for centralized processing"
-      )
-    } catch (error) {
-      logger.error("❌ Failed to initialize offscreen worker:", error)
-      throw error
-    }
+    logger.debug("🔧 [Offscreen] Initializing worker")
+    logger.debug("🔌 [Offscreen] Loading site integration enablement")
+    await initializeOffscreenSiteIntegrations()
+    logger.debug("✅ [Offscreen] Worker initialized")
   }
 
   /**
@@ -421,8 +412,13 @@ export class OffscreenWorker {
     record.promise = Promise.resolve(record.writableRoot)
       .then(() => new Promise<void>((resolve) => setTimeout(resolve, 0)))
       .then(() => this.executeDownloadChapter(record, taskControllerEntry))
-    void record.promise.catch((error) => {
-      logger.error("Offscreen chapter execution failed", error)
+    void record.promise.catch((error: unknown) => {
+      logger.error("Offscreen chapter execution failed", {
+        taskId: request.taskId,
+        chapterId: request.chapter.id,
+        jobId: request.jobId,
+        error,
+      })
     })
     await record.writableRoot
     return this.createDispatchAck(record)
@@ -1001,9 +997,9 @@ export class OffscreenWorker {
       typeof message === "string" &&
       message.toLowerCase().includes("job-cancelled")
     ) {
-      logger.debug("processChapterStreaming cancelled")
+      logger.debug("⏹️ [Offscreen] Chapter streaming canceled")
     } else {
-      logger.error("processChapterStreaming failed:", error)
+      logger.error("[Offscreen] Chapter streaming failed", error)
     }
     return {
       status: "failed",

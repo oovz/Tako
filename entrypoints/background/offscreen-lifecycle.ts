@@ -630,7 +630,9 @@ class OffscreenLivenessRecovery {
     activeTask: DownloadTaskState,
     lease: ActiveDispatchLease | null
   ): Promise<void> {
-    logger.warn(`Liveness timeout for task ${activeTask.id}`)
+    logger.warn("⏱️ [Offscreen] Liveness timeout for active download task", {
+      taskId: activeTask.id,
+    })
     const successfulChapters = activeTask.chapters.filter(
       (chapter) => chapter.status === "completed"
     ).length
@@ -693,7 +695,7 @@ async function ensureOffscreenDocumentAdmission(): Promise<void> {
       throw new Error("Existing offscreen document status is unavailable")
     }
     if (status.initializationState !== "failed") {
-      logger.info("Offscreen document already present")
+      logger.info("♻️ [Offscreen] Reusing active processing document")
       return
     }
     const closeResult = await closeOffscreenDocumentIfCurrentInLifecycle({
@@ -708,7 +710,7 @@ async function ensureOffscreenDocumentAdmission(): Promise<void> {
 
   releaseAllTransientWorkReservations()
   await createProcessingDocument(LIVENESS_ALARM_NAME)
-  logger.info("Offscreen document created")
+  logger.info("🚀 [Offscreen] Processing document created")
 }
 
 /**
@@ -783,7 +785,7 @@ export async function queryOffscreenStatus(): Promise<{
 
     return null
   } catch (error) {
-    logger.error("Error querying offscreen status:", error)
+    logger.error("Failed to query offscreen status", error)
     return null
   }
 }
@@ -800,7 +802,7 @@ export async function scheduleOffscreenCloseIfIdle(
       closeIdleOffscreenDocument(queueRepository, nativeOutputCoordinator)
     )
   } catch (error) {
-    logger.error("Error scheduling offscreen close:", error)
+    logger.error("Failed to schedule offscreen close", error)
   }
 }
 
@@ -831,7 +833,7 @@ async function closeIdleOffscreenDocument(
   )
     return
   await closeProcessingDocument()
-  logger.info("Offscreen document closed due to inactivity")
+  logger.info("💤 [Offscreen] Processing document closed after inactivity")
 }
 
 function isIdleOffscreenStatus(

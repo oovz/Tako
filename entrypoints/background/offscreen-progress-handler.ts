@@ -101,10 +101,11 @@ async function persistChapterProgress(
     },
   })
   if (update.outcome !== "rejected") return true
-  logger.debug(
-    `Ignoring OFFSCREEN_DOWNLOAD_PROGRESS after parent task transition: ${taskId}`,
-    update
-  )
+  logger.debug("Ignoring chapter progress after parent task transition", {
+    taskId,
+    chapterId: progress.chapterId,
+    update,
+  })
   return false
 }
 
@@ -160,24 +161,28 @@ async function applyCurrentProgress(
   if (renewalResponse) return renewalResponse
   const task = await stateManager.getTask(progress.taskId)
   if (!task) {
-    logger.debug(
-      `Ignoring OFFSCREEN_DOWNLOAD_PROGRESS for unknown task: ${progress.taskId}`
-    )
+    logger.debug("Ignoring chapter progress for unknown task", {
+      taskId: progress.taskId,
+      chapterId: progress.chapterId,
+    })
     return { success: true, disposition: "lease_not_current" }
   }
   if (task.status !== "downloading") {
-    logger.debug(
-      `Ignoring OFFSCREEN_DOWNLOAD_PROGRESS for inactive task: ${progress.taskId}`
-    )
+    logger.debug("Ignoring chapter progress for inactive task", {
+      taskId: progress.taskId,
+      chapterId: progress.chapterId,
+      taskStatus: task.status,
+    })
     return { success: true, disposition: "lease_not_current" }
   }
   const chapter = task.chapters.find(
     (chapter) => chapter.id === progress.chapterId
   )
   if (!chapter) {
-    logger.debug(
-      `Ignoring OFFSCREEN_DOWNLOAD_PROGRESS for unknown chapter: ${progress.chapterId}`
-    )
+    logger.debug("Ignoring chapter progress for unknown chapter", {
+      taskId: progress.taskId,
+      chapterId: progress.chapterId,
+    })
     return { success: true, disposition: "protocol_error" }
   }
   const projectionChapter = { ...chapter }
@@ -208,7 +213,17 @@ export async function handleOffscreenDownloadProgress(
       applyCurrentProgress(stateManager, progress)
     )
   } catch (error: unknown) {
-    logger.error("Error handling OFFSCREEN_DOWNLOAD_PROGRESS", error)
+    logger.error("Failed to handle chapter progress update", {
+      taskId:
+        typeof message.payload?.taskId === "string"
+          ? message.payload.taskId
+          : undefined,
+      chapterId:
+        typeof message.payload?.chapterId === "string"
+          ? message.payload.chapterId
+          : undefined,
+      error,
+    })
     return {
       success: false,
       error: error instanceof Error ? error.message : "Unknown error",

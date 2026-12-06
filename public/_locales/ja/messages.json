@@ -451,19 +451,19 @@
     "message": "アーカイブを作成できませんでした。"
   },
   "downloadError_unknown": {
-    "message": "ダウンロードに失敗しました。技術的な詳細は拡張機能のコンソールで確認できます。"
+    "message": "ダウンロードに失敗しました。詳細は「オプション → 診断」で確認できます。"
   },
   "progressStage_preparingNextChapter": {
     "message": "次の章を準備中"
   },
   "sidepanel_persistentError": {
-    "message": "拡張機能で問題が発生しました。技術的な詳細は拡張機能のコンソールで確認できます。"
+    "message": "拡張機能で問題が発生しました。詳細は「オプション → 診断」で確認できます。"
   },
   "errorBoundary_title": {
     "message": "問題が発生しました"
   },
   "errorBoundary_description": {
-    "message": "予期しないエラーが発生しました。技術的な詳細は拡張機能のコンソールで確認できます。"
+    "message": "予期しないエラーが発生しました。詳細は「オプション → 診断」で確認できます。"
   },
   "errorBoundary_tryAgain": {
     "message": "再試行"
@@ -2471,5 +2471,11 @@
   },
   "diagnostics_sharing": {
     "message": "共有する前にレポートの内容を確認してください。"
+  },
+  "diagnostics_firefoxSidebar": {
+    "message": "サイドバー"
+  },
+  "diagnostics_firefoxBackgroundFrame": {
+    "message": "バックグラウンドフレーム"
   }
 }

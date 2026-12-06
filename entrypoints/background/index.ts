@@ -299,7 +299,7 @@ export default defineBackground({
   type: "module",
   main() {
     installDiagnosticCapture("background")
-    logger.info("Background script starting")
+    logger.info("🚀 Background script starting")
 
     // Event listeners are registered synchronously below. Versioned state
     // migration gates every storage-backed readiness phase and DNR read.
@@ -447,6 +447,6 @@ export default defineBackground({
     runtimeKernel.start()
     refreshFolderActionItem()
 
-    logger.info("Background script initialized")
+    logger.info("✅ Background script initialized")
   },
 })

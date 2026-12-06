@@ -287,13 +287,13 @@ export class BackgroundRuntimeKernel {
       const settings = await this.input.settingsRepository.getSettings()
       await applyUiLanguagePreference(settings.uiLanguage)
       logger.debug(
-        `[Init] Loading settings - defaultFormat: ${settings.downloads.defaultFormat}`
+        `⚙️ [Init] Loaded settings (defaultFormat=${settings.downloads.defaultFormat})`
       )
     } catch (error) {
       logger.warn("Failed to project startup settings", error)
     }
 
-    logger.info("Extension runtime initialized successfully")
+    logger.info("✅ Extension runtime initialized")
     return startupRecovery.queueActivation
   }
 

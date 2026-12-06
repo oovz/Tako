@@ -152,7 +152,7 @@ async function fetchPixivBuildId(
   context: PixivResolveContext
 ): Promise<string> {
   logger.debug("[pixiv-comic] Fetching homepage to resolve Next.js build ID", {
-    usesBrowserManagedCredentials: true,
+    usesBrowserSession: true,
   })
   const response = await integrationHttpClient.request({
     integrationId: "pixiv-comic",
@@ -491,7 +491,7 @@ export async function downloadPixivChapterImage(
     "image.jpg"
 
   logger.debug("[pixiv-comic] Downloaded chapter image", {
-    filename,
+    imageName: filename,
     mimeType: downloadedImage.mimeType,
     byteLength: downloadedImage.data.byteLength,
     usedDescrambler: Boolean(pixivKey),

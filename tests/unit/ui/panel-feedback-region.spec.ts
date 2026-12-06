@@ -72,7 +72,7 @@ describe("panel-wide feedback", () => {
 
     expect(html).toContain("Extension initialization failed")
     expect(html).toContain(
-      "The extension needs attention. See the extension console for technical details."
+      "The extension needs attention. Check Options → Diagnostics for technical details."
     )
     expect(html).not.toContain("Queue recovery failed")
     expect(html).not.toContain("token=secret")

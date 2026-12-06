@@ -353,7 +353,7 @@ export function extractChapterListFromDocument(documentLike: Document): {
 
   if (duplicateChapterIds.size > 0) {
     logger.error(
-      "[manhuagui] Duplicate chapter ids detected in extractChapterList",
+      "[readmanga] Duplicate chapter ids detected in extractChapterList",
       {
         duplicateChapterIds: [...duplicateChapterIds],
       }

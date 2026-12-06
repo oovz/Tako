@@ -86,7 +86,7 @@ export function createOffscreenStatusController(
     },
 
     reportBootstrapError(error: unknown): void {
-      logger.error("❌ Failed to initialize offscreen worker:", error)
+      logger.error("[Offscreen] Bootstrap initialization failed", error)
       runtimeUiState.isInitialized = false
       runtimeUiState.initializationError =
         error instanceof Error ? error.message : "Unknown error"

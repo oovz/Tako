@@ -451,19 +451,19 @@
     "message": "압축 파일을 생성하지 못했습니다."
   },
   "downloadError_unknown": {
-    "message": "다운로드에 실패했습니다. 기술적인 세부 정보는 확장 프로그램 콘솔에서 확인하세요."
+    "message": "다운로드에 실패했습니다. 자세한 내용은 옵션 → 진단에서 확인하세요."
   },
   "progressStage_preparingNextChapter": {
     "message": "다음 챕터 준비 중"
   },
   "sidepanel_persistentError": {
-    "message": "확장 프로그램을 확인해야 합니다. 기술적인 세부 정보는 확장 프로그램 콘솔에서 확인하세요."
+    "message": "확장 프로그램에 문제가 발생했습니다. 자세한 내용은 옵션 → 진단에서 확인하세요."
   },
   "errorBoundary_title": {
     "message": "문제가 발생했습니다"
   },
   "errorBoundary_description": {
-    "message": "예기치 않은 오류가 발생했습니다. 기술적인 세부 정보는 확장 프로그램 콘솔에서 확인할 수 있습니다."
+    "message": "예기치 않은 오류가 발생했습니다. 자세한 내용은 옵션 → 진단에서 확인하세요."
   },
   "errorBoundary_tryAgain": {
     "message": "다시 시도"
@@ -2416,7 +2416,7 @@
     "message": "오프스크린 문서"
   },
   "diagnostics_sidepanel": {
-    "message": "측면 패널"
+    "message": "사이드 패널"
   },
   "diagnostics_options": {
     "message": "옵션"
@@ -2483,5 +2483,11 @@
   },
   "diagnostics_sharing": {
     "message": "공유하기 전에 보고서를 검토하세요."
+  },
+  "diagnostics_firefoxSidebar": {
+    "message": "사이드바"
+  },
+  "diagnostics_firefoxBackgroundFrame": {
+    "message": "백그라운드 프레임"
   }
 }

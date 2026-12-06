@@ -451,19 +451,19 @@
     "message": "Tako could not create the archive."
   },
   "downloadError_unknown": {
-    "message": "The download failed. See the extension console for technical details."
+    "message": "The download failed. Check Options → Diagnostics for technical details."
   },
   "progressStage_preparingNextChapter": {
     "message": "Preparing next chapter"
   },
   "sidepanel_persistentError": {
-    "message": "The extension needs attention. See the extension console for technical details."
+    "message": "The extension needs attention. Check Options → Diagnostics for technical details."
   },
   "errorBoundary_title": {
     "message": "Something went wrong"
   },
   "errorBoundary_description": {
-    "message": "An unexpected error occurred. Technical details are available in the extension console."
+    "message": "An unexpected error occurred. Check Options → Diagnostics for technical details."
   },
   "errorBoundary_tryAgain": {
     "message": "Try again"
@@ -2483,5 +2483,11 @@
   },
   "diagnostics_sharing": {
     "message": "Review the report before sharing it."
+  },
+  "diagnostics_firefoxSidebar": {
+    "message": "Sidebar"
+  },
+  "diagnostics_firefoxBackgroundFrame": {
+    "message": "Background frame"
   }
 }

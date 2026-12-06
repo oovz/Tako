@@ -174,7 +174,7 @@ export class QueueApplicationCommands {
       return task
     })
     const taskId = commandId
-    logger.info("[Queue]", {
+    logger.info("📥 [Queue] Download task enqueued", {
       event: "START_DOWNLOAD_ENQUEUED",
       taskId,
       sourceTabId: payload.sourceTabId,
@@ -214,7 +214,7 @@ export class QueueApplicationCommands {
         "no-failed-chapters": "No failed chapters to retry",
       })
     }
-    logger.info("[Queue]", {
+    logger.info("🔁 [Queue] Retry task created for failed chapters", {
       event: "RETRY_FAILED_CHAPTERS",
       outcome: "RETRY_CREATED",
       taskId,
@@ -253,7 +253,7 @@ export class QueueApplicationCommands {
         }
       )
     }
-    logger.info("[Queue]", {
+    logger.info("🔄 [Queue] Restart task created", {
       event: "RESTART_TASK",
       outcome: "RESTART_CREATED",
       taskId,

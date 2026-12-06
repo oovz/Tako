@@ -84,7 +84,7 @@ export class QueueScheduler {
       }
       if (plan.kind === "wait") return
 
-      logger.info("[Queue]", {
+      logger.info("▶️ [Queue] Dispatching next queued task", {
         event: "PROCESSING",
         taskId: plan.taskId,
       })

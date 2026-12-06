@@ -451,19 +451,19 @@
     "message": "Tako 無法建立壓縮檔。"
   },
   "downloadError_unknown": {
-    "message": "下載失敗。技術詳細資料可在擴充功能主控台中查看。"
+    "message": "下載失敗。可在「選項 → 診斷」中查看詳情。"
   },
   "progressStage_preparingNextChapter": {
     "message": "正在準備下一章"
   },
   "sidepanel_persistentError": {
-    "message": "擴充功能需要處理問題。技術詳細資料可在擴充功能主控台中查看。"
+    "message": "擴充功能遇到問題。可在「選項 → 診斷」中查看詳情。"
   },
   "errorBoundary_title": {
     "message": "發生問題"
   },
   "errorBoundary_description": {
-    "message": "發生未預期的錯誤。技術詳細資料可在擴充功能主控台中查看。"
+    "message": "發生未預期的錯誤。可在「選項 → 診斷」中查看詳情。"
   },
   "errorBoundary_tryAgain": {
     "message": "重試"
@@ -1256,7 +1256,7 @@
     "message": "日誌層級"
   },
   "options_logLevelDesc": {
-    "message": "設定主控台輸出及儲存至診斷記錄的最低層級。"
+    "message": "設定主控台輸出與儲存至診斷日誌的最低層級。"
   },
   "options_logLevelError": {
     "message": "錯誤"
@@ -2386,34 +2386,34 @@
     "message": "診斷"
   },
   "diagnostics_description": {
-    "message": "近期記錄儲存在此瀏覽器。系統會遮蔽部分敏感值，但記錄仍可能包含標題和 URL 路徑。"
+    "message": "近期日誌儲存在此瀏覽器。系統會遮蔽部分敏感值，但日誌仍可能包含標題與 URL 路徑。"
   },
   "diagnostics_loading": {
-    "message": "正在載入診斷記錄…"
+    "message": "正在載入診斷日誌…"
   },
   "diagnostics_empty": {
-    "message": "沒有診斷記錄。"
+    "message": "沒有診斷日誌。"
   },
   "diagnostics_unavailable": {
-    "message": "無法讀取診斷記錄。"
+    "message": "無法讀取診斷日誌。"
   },
   "diagnostics_background": {
     "message": "背景"
   },
   "diagnostics_offscreen": {
-    "message": "離屏文件"
+    "message": "螢幕外文件"
   },
   "diagnostics_sidepanel": {
-    "message": "側邊欄"
+    "message": "側邊面板"
   },
   "diagnostics_options": {
     "message": "選項"
   },
   "diagnostics_fallback": {
-    "message": "無法讀取已儲存的記錄層級。恢復讀取前，只記錄警告和錯誤。"
+    "message": "無法讀取已儲存的日誌層級。恢復讀取前，僅記錄警告與錯誤。"
   },
   "diagnostics_search": {
-    "message": "搜尋記錄"
+    "message": "搜尋日誌"
   },
   "diagnostics_level": {
     "message": "層級"
@@ -2440,16 +2440,16 @@
     "message": "繼續更新"
   },
   "diagnostics_clear": {
-    "message": "清除記錄"
+    "message": "清除日誌"
   },
   "diagnostics_clearDescription": {
-    "message": "要刪除此瀏覽器中儲存的診斷記錄嗎？仍會繼續記錄新的項目。"
+    "message": "要刪除此瀏覽器中儲存的診斷日誌嗎？新日誌仍會繼續記錄。"
   },
   "diagnostics_clearFailed": {
-    "message": "無法清除記錄。請再試一次。"
+    "message": "無法清除日誌。請再試一次。"
   },
   "diagnostics_noMatch": {
-    "message": "沒有符合條件的診斷記錄。"
+    "message": "沒有符合條件的診斷日誌。"
   },
   "diagnostics_details": {
     "message": "詳細資料"
@@ -2471,5 +2471,11 @@
   },
   "diagnostics_sharing": {
     "message": "分享前請先檢查報告內容。"
+  },
+  "diagnostics_firefoxSidebar": {
+    "message": "側邊欄"
+  },
+  "diagnostics_firefoxBackgroundFrame": {
+    "message": "背景處理框架"
   }
 }

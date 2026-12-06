@@ -2,6 +2,8 @@ import { t } from "@/src/runtime/i18n"
 
 const FIREFOX_MESSAGE_KEYS = {
   destination_taskChrome: "destination_taskFirefox",
+  diagnostics_offscreen: "diagnostics_firefoxBackgroundFrame",
+  diagnostics_sidepanel: "diagnostics_firefoxSidebar",
   downloadError_browserDownloadInterrupted:
     "downloadError_firefoxDownloadInterrupted",
   downloadError_browserOutputUnconfirmed:

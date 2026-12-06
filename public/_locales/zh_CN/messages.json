@@ -451,19 +451,19 @@
     "message": "Tako 无法创建压缩包。"
   },
   "downloadError_unknown": {
-    "message": "下载失败。技术详情可在扩展程序控制台中查看。"
+    "message": "下载失败。可在“选项 → 诊断”中查看详情。"
   },
   "progressStage_preparingNextChapter": {
     "message": "正在准备下一章"
   },
   "sidepanel_persistentError": {
-    "message": "扩展程序需要处理问题。技术详情可在扩展程序控制台中查看。"
+    "message": "扩展遇到问题。可在“选项 → 诊断”中查看详情。"
   },
   "errorBoundary_title": {
     "message": "出现问题"
   },
   "errorBoundary_description": {
-    "message": "发生意外错误。技术详情可在扩展程序控制台中查看。"
+    "message": "发生意外错误。可在“选项 → 诊断”中查看详情。"
   },
   "errorBoundary_tryAgain": {
     "message": "重试"
@@ -2471,5 +2471,11 @@
   },
   "diagnostics_sharing": {
     "message": "分享前请检查报告内容。"
+  },
+  "diagnostics_firefoxSidebar": {
+    "message": "侧栏"
+  },
+  "diagnostics_firefoxBackgroundFrame": {
+    "message": "后台处理框架"
   }
 }

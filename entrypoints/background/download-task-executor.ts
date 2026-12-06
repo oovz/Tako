@@ -81,7 +81,10 @@ export class DownloadTaskExecutor {
   ): Promise<TaskExecutionResult> {
     const execution: TaskExecution = { taskId }
     try {
-      logger.info("[Queue]", { event: "STARTED", taskId })
+      logger.info("🚀 [Queue] Starting download task", {
+        event: "STARTED",
+        taskId,
+      })
       const task = await this.admitTask(taskId, resumeExistingTask)
       if (!task) return "wait"
       await this.providerPolicyCoordinator.acknowledgeAfterAdmission()
@@ -126,7 +129,7 @@ export class DownloadTaskExecutor {
       now: Date.now(),
     })
     if (transition.outcome === "applied") return transition.task
-    logger.info("[Queue]", {
+    logger.info("⏭️ [Queue] Skipped starting download task", {
       event: "START_SKIPPED",
       taskId,
       reason: transition.reason,
@@ -230,12 +233,13 @@ export class DownloadTaskExecutor {
       totalChapters: chapterOutcomes.length,
       settingsRepository: this.finalizationDependencies.settingsRepository,
     })
-    logger.info("[Queue]", {
-      event: "OFFSCREEN_DISPATCHED",
+    logger.info("✅ [Queue] Download task finalized", {
+      event: "TASK_FINISHED",
       taskId,
-      jobId: `dispatch_loop_${taskId}`,
+      finalStatus,
+      completedCount,
+      totalChapters: chapterOutcomes.length,
       mode: session.lastDownloadMode,
-      chapters: session.task.chapters.length,
     })
     return "queue-continuation"
   }
@@ -251,7 +255,7 @@ export class DownloadTaskExecutor {
       return await this.blockForProviderPolicy(error, execution)
     }
     const taskId = execution.taskId
-    logger.error("[Queue]", {
+    logger.error("[Queue] Download task execution failed", {
       event: "FAILED",
       taskId,
       reason:
@@ -305,7 +309,7 @@ export class DownloadTaskExecutor {
       execution.currentLeaseForTask
     if (lease)
       await this.cancellationCoordinator.cancelProducerAndClearLease(lease)
-    logger.warn("[Queue]", {
+    logger.warn("⏸️ [Queue] Task blocked on provider network policy", {
       event: "PROVIDER_NETWORK_POLICY_PENDING",
       taskId,
       siteIntegrationId: error.siteIntegrationId,

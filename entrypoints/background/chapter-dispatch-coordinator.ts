@@ -152,7 +152,7 @@ export class ChapterDispatchCoordinator {
     const latestTask = await this.stateManager.getTask(session.taskId)
     if (!latestTask || latestTask.status !== "downloading") {
       attempt.shouldStopDispatch = true
-      logger.info("[Queue]", {
+      logger.info("🛑 [Queue] Chapter dispatch aborted", {
         event: "CHAPTER_DISPATCH_ABORTED",
         taskId: session.taskId,
         reason: "TASK_NOT_DOWNLOADING",
@@ -241,7 +241,7 @@ export class ChapterDispatchCoordinator {
     const boundLease = await this.sendAndBind(candidate, message)
     attempt.dispatchLeaseAuthority = boundLease
     attempt.currentLeaseForTask = boundLease
-    logger.info("[Queue]", {
+    logger.info("📨 [Queue] Chapter dispatch lease bound", {
       event: "CHAPTER_DISPATCH_ACCEPTED",
       taskId: candidate.identity.taskId,
       chapterId: candidate.identity.chapterId,
@@ -350,7 +350,7 @@ export class ChapterDispatchCoordinator {
       errorMessage,
       attempt
     )
-    logger.error("[Queue]", {
+    logger.error("[Queue] Chapter dispatch failed", {
       event: "CHAPTER_DISPATCH_FAILED",
       taskId: session.taskId,
       chapterIndex: chapterIndex + 1,

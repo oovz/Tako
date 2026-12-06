@@ -42,6 +42,7 @@ describe("diagnostic delivery", () => {
       expect(persisted).toContain("later write")
       expect(persisted).toContain("[REDACTED]")
       expect(persisted).not.toContain("PRIVATE_HEADER")
+      expect(persisted).not.toContain("%c")
     } finally {
       warn.mockRestore()
     }
