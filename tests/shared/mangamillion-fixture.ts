@@ -114,6 +114,8 @@ export async function startMangaMillionFixture(directory: string) {
   )
   const tunnels = new Set<Duplex>()
   proxy.on("connect", (request, client, head) => {
+    // Node hands off CONNECT sockets with its HTTP error listener removed.
+    client.on("error", () => client.destroy())
     const destination = request.url ?? ""
     if (!Object.keys(origins).some((host) => destination === `${host}:443`)) {
       client.end("HTTP/1.1 403 Forbidden\r\n\r\n")
@@ -126,7 +128,6 @@ export async function startMangaMillionFixture(directory: string) {
       client.pipe(upstream).pipe(client)
     })
     upstream.on("error", () => client.destroy())
-    client.on("error", () => upstream.destroy())
     upstream.on("close", () => client.destroy())
     client.on("close", () => {
       tunnels.delete(client)
