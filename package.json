@@ -1,6 +1,6 @@
 {
   "name": "tako-manga-downloader",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "Queue manga chapters in your browser’s side panel or sidebar and save them as CBZ, ZIP, or individual images.",
   "type": "module",
   "engines": {
