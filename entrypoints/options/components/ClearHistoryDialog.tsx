@@ -72,9 +72,9 @@ export function ClearHistoryDialog({
           </AlertDialogCancel>
           <Button
             type="button"
+            variant="destructive"
             onClick={() => void handleConfirm()}
             disabled={isClearing}
-            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
             {isClearing && (
               <Loader2 aria-hidden="true" className="size-4 animate-spin" />
