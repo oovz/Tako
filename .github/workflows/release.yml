@@ -1,6 +1,6 @@
 name: Release
 
-# Verify the selected release commit before building and publishing its asset.
+# Verify the selected release commit before building and publishing its assets.
 
 on:
   push:
@@ -107,42 +107,38 @@ jobs:
           }
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --prefer-offline
-      - name: Build release bundle
-        run: pnpm zip
+      - name: Build release bundles
+        run: |
+          pnpm zip
+          pnpm zip:firefox
         env:
           TMD_TEST_E2E_USE_MOCKS: "false"
-      - name: Validate packaged manifest version
-        shell: pwsh
-        run: |
-          $packageVersion = (Get-Content -LiteralPath 'package.json' -Raw | ConvertFrom-Json).version
-          $manifestPath = '.output/chrome-mv3/manifest.json'
-          if (-not (Test-Path -LiteralPath $manifestPath)) {
-            throw "Packaged manifest not found at $manifestPath"
-          }
-
-          $manifestVersion = (Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json).version
-          if ($manifestVersion -cne $packageVersion) {
-            throw "Packaged manifest version must match package.json. Package: $packageVersion; manifest: $manifestVersion"
-          }
-      - name: Prepare release asset and commit notes
+      - name: Validate release assets and prepare commit notes
         id: prepare_release
         shell: pwsh
         run: |
           $tag = $env:RELEASE_TAG
-          $assetDir = Join-Path $env:RUNNER_TEMP 'release-assets'
-          New-Item -ItemType Directory -Force -Path $assetDir | Out-Null
+          $packageVersion = (Get-Content -LiteralPath 'package.json' -Raw | ConvertFrom-Json).version
+          $assets = foreach ($browser in @('chrome', 'firefox')) {
+            $archivePath = Join-Path '.output' "tako-manga-downloader-$packageVersion-$browser.zip"
+            if (-not (Test-Path -LiteralPath $archivePath -PathType Leaf)) {
+              throw "Release archive not found at $archivePath"
+            }
 
-          $zipAsset = Get-ChildItem '.output' -Filter '*-chrome.zip' |
-            Sort-Object LastWriteTime -Descending |
-            Select-Object -First 1
+            $manifestJson = unzip -p $archivePath manifest.json
+            if ($LASTEXITCODE -ne 0) {
+              throw "Could not read manifest.json from $archivePath"
+            }
+            $manifestVersion = ($manifestJson -join "`n" | ConvertFrom-Json).version
+            if ($manifestVersion -cne $packageVersion) {
+              throw "Manifest version in $archivePath must match package.json. Expected: $packageVersion; got: $manifestVersion"
+            }
 
-          if (-not $zipAsset) {
-            throw 'Could not find the packaged Chrome zip in .output after running pnpm zip.'
+            @{
+              name = "tako-manga-downloader-$tag-$browser.zip"
+              path = $archivePath
+            }
           }
-
-          $releaseAssetName = "tako-manga-downloader-$tag-chrome.zip"
-          $releaseAssetPath = Join-Path $assetDir $releaseAssetName
-          Copy-Item $zipAsset.FullName $releaseAssetPath
 
           $releaseCommit = (git rev-list -n 1 $tag).Trim()
           $previousTag = ''
@@ -166,8 +162,7 @@ jobs:
           $commitLog | Set-Content -Path $commitLogPath -Encoding utf8
 
           @(
-            "asset_path=$releaseAssetPath"
-            "asset_name=$releaseAssetName"
+            "assets=$($assets | ConvertTo-Json -Compress)"
             "commit_log_path=$commitLogPath"
             "previous_tag=$previousTag"
           ) | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
@@ -175,8 +170,7 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           TAG_NAME: ${{ env.RELEASE_TAG }}
-          RELEASE_ASSET_PATH: ${{ steps.prepare_release.outputs.asset_path }}
-          RELEASE_ASSET_NAME: ${{ steps.prepare_release.outputs.asset_name }}
+          RELEASE_ASSETS: ${{ steps.prepare_release.outputs.assets }}
           COMMIT_LOG_PATH: ${{ steps.prepare_release.outputs.commit_log_path }}
           PREVIOUS_TAG: ${{ steps.prepare_release.outputs.previous_tag }}
         with:
@@ -188,8 +182,7 @@ jobs:
             const repo = context.repo.repo;
             const tag = process.env.TAG_NAME;
             const previousTag = process.env.PREVIOUS_TAG || '';
-            const assetPath = process.env.RELEASE_ASSET_PATH;
-            const assetName = process.env.RELEASE_ASSET_NAME;
+            const assets = JSON.parse(process.env.RELEASE_ASSETS);
             const commitLog = fs.readFileSync(process.env.COMMIT_LOG_PATH, 'utf8').trim();
 
             const generatedNotes = await github.request('POST /repos/{owner}/{repo}/releases/generate-notes', {
@@ -219,9 +212,8 @@ jobs:
               per_page: 100,
             });
             let release = releases.find((candidate) => candidate.tag_name === tag);
-            const isNewRelease = !release;
 
-            if (isNewRelease) {
+            if (!release) {
               release = (
                 await github.request('POST /repos/{owner}/{repo}/releases', {
                   owner,
@@ -235,51 +227,66 @@ jobs:
               ).data;
             }
 
-            const existingAssets = await github.paginate('GET /repos/{owner}/{repo}/releases/{release_id}/assets', {
-              owner,
-              repo,
-              release_id: release.id,
-              per_page: 100,
-            });
-
-            const assetData = fs.readFileSync(assetPath);
-            const stagedAssetName = isNewRelease
-              ? assetName
-              : `${assetName}.staged-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`;
-            const uploadUrl = release.upload_url.replace(
-              '{?name,label}',
-              `?name=${encodeURIComponent(stagedAssetName)}`,
-            );
-
-            const uploadedAsset = (
-              await github.request({
-                method: 'POST',
-                url: uploadUrl,
-                headers: {
-                  'content-type': 'application/zip',
-                  'content-length': String(assetData.length),
-                },
-                data: assetData,
-              })
-            ).data;
-
-            if (!isNewRelease) {
-              for (const asset of existingAssets) {
-                if (asset.name === assetName) {
-                  await github.request('DELETE /repos/{owner}/{repo}/releases/assets/{asset_id}', {
-                    owner,
-                    repo,
-                    asset_id: asset.id,
-                  });
-                }
-              }
-
-              await github.request('PATCH /repos/{owner}/{repo}/releases/assets/{asset_id}', {
+            const listAssets = () =>
+              github.paginate('GET /repos/{owner}/{repo}/releases/{release_id}/assets', {
                 owner,
                 repo,
-                asset_id: uploadedAsset.id,
-                name: assetName,
+                release_id: release.id,
+                per_page: 100,
               });
+            const isUploadedArchive = (asset) => asset?.state === 'uploaded' && asset.size > 0;
+            const removeStarterAsset = async (asset) => {
+              if (asset?.state === 'starter' && asset.size === 0) {
+                await github.request('DELETE /repos/{owner}/{repo}/releases/assets/{asset_id}', {
+                  owner,
+                  repo,
+                  asset_id: asset.id,
+                });
+              }
+            };
+
+            const existingAssets = await listAssets();
+            for (const { name, path } of assets) {
+              const existingAsset = existingAssets.find((asset) => asset.name === name);
+              if (isUploadedArchive(existingAsset)) {
+                continue;
+              }
+              await removeStarterAsset(existingAsset);
+
+              const assetData = fs.readFileSync(path);
+              const uploadUrl = release.upload_url.replace(
+                '{?name,label}',
+                `?name=${encodeURIComponent(name)}`,
+              );
+
+              try {
+                await github.request({
+                  method: 'POST',
+                  url: uploadUrl,
+                  headers: {
+                    'content-type': 'application/zip',
+                    'content-length': String(assetData.length),
+                  },
+                  data: assetData,
+                });
+              } catch (error) {
+                // GitHub can create an empty starter asset even when the upload request fails.
+                try {
+                  const failedAssets = await listAssets();
+                  await removeStarterAsset(failedAssets.find((asset) => asset.name === name));
+                } catch {
+                  core.warning(`Could not clean up the incomplete upload for ${name}.`);
+                }
+                throw error;
+              }
+            }
+
+            const releaseAssets = await listAssets();
+            const missingArchives = assets.filter(({ name }) =>
+              !releaseAssets.some((asset) => asset.name === name && isUploadedArchive(asset)),
+            );
+            if (missingArchives.length > 0) {
+              throw new Error(`Release archives missing or incomplete: ${missingArchives.map(({ name }) => name).join(', ')}`);
             }
 
             await github.request('PATCH /repos/{owner}/{repo}/releases/{release_id}', {
