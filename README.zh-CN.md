@@ -8,9 +8,10 @@
 
 免费开源的浏览器漫画下载扩展，支持 Chrome、Microsoft Edge 和 Firefox。在侧边栏就能批量勾选 19 个支持网站的章节，存成带封面和 `ComicInfo.xml` 的 CBZ、ZIP，或每页一张图片。
 
-<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png" alt="将 Tako 添加到 Chrome 或 Edge" width="206" /></a>
+<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="assets/readme/chrome-web-store-badge.png" alt="将 Tako 添加到 Chrome 或 Edge" width="206" /></a>
+<a href="https://addons.mozilla.org/zh-CN/firefox/addon/tako-manga-downloader/"><img src="assets/readme/firefox-add-ons-badge.svg" alt="将 Tako 添加到 Firefox" width="167" /></a>
 
-支持 Chrome 与 Microsoft Edge（150+） · [Firefox（153+）及其他浏览器](#tako-支持哪些浏览器)
+Chrome 与 Microsoft Edge（150+） · 桌面版 Firefox（153+） · [其他浏览器](#tako-支持哪些浏览器)
 
 [![GitHub release](https://img.shields.io/github/v/release/oovz/Tako?style=flat-square)](https://github.com/oovz/Tako/releases/latest) [![CI](https://img.shields.io/github/actions/workflow/status/oovz/Tako/ci.yml?branch=main&style=flat-square)](https://github.com/oovz/Tako/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -90,7 +91,7 @@ Tako 支持 19 个网站。每个网站该打开哪一页，可以查[网站使�
 ### Tako 支持哪些浏览器？
 
 - **Chrome 和 Microsoft Edge（150 或更高版本）。** 从 Chrome 应用商店安装，或手动加载 GitHub Releases 的 Chrome 压缩包。[安装步骤](https://github.com/oovz/Tako/wiki/Quick-Start.zh-CN#安装-tako)
-- **桌面版 Firefox（153 或更高版本）。** 请使用普通窗口和默认容器。重启 Firefox 后，临时安装会结束。[临时安装步骤](CONTRIBUTING.md#load-tako-in-firefox-for-testing)
+- **桌面版 Firefox（153 或更高版本）。** 从 Firefox 附加组件网站安装 Tako。请使用普通窗口和默认容器。[Tako 的 Firefox 附加组件页面](https://addons.mozilla.org/zh-CN/firefox/addon/tako-manga-downloader/)
 - **其他基于 Chromium 的浏览器。** 同样可以使用；是否支持侧边栏和自定义文件夹取决于对应浏览器。
 
 界面支持简体中文、繁体中文、日语、韩语和英语。

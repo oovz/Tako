@@ -8,9 +8,10 @@
 
 Chrome・Microsoft Edge・Firefox 対応の無料・オープンソース漫画ダウンローダーです。19 の対応サイトからサイドパネルやサイドバーで話をまとめて選び、表紙と `ComicInfo.xml` 入りの CBZ、ZIP、またはページごとの画像として保存できます。
 
-<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png" alt="Tako を Chrome・Edge に追加" width="206" /></a>
+<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="assets/readme/chrome-web-store-badge.png" alt="Tako を Chrome・Edge に追加" width="206" /></a>
+<a href="https://addons.mozilla.org/ja/firefox/addon/tako-manga-downloader/"><img src="assets/readme/firefox-add-ons-badge.svg" alt="Tako を Firefox に追加" width="167" /></a>
 
-Chrome・Microsoft Edge（150 以降）対応 · [Firefox（153 以降）やその他のブラウザ](#tako-はどのブラウザに対応していますか)
+Chrome・Microsoft Edge（150 以降） · デスクトップ版 Firefox（153 以降） · [その他のブラウザ](#tako-はどのブラウザに対応していますか)
 
 [![GitHub release](https://img.shields.io/github/v/release/oovz/Tako?style=flat-square)](https://github.com/oovz/Tako/releases/latest) [![CI](https://img.shields.io/github/actions/workflow/status/oovz/Tako/ci.yml?branch=main&style=flat-square)](https://github.com/oovz/Tako/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -90,7 +91,7 @@ Tako は次の 19 サイトに対応しています。各サイトでどのペ�
 ### Tako はどのブラウザに対応していますか？
 
 - **Chrome と Microsoft Edge（150 以降）。** Chrome ウェブストアから追加するか、GitHub Releases の Chrome 用 ZIP を読み込みます。[インストール手順](https://github.com/oovz/Tako/wiki/Quick-Start.ja#tako-をインストールする)
-- **デスクトップ版 Firefox（153 以降）。** 通常ウィンドウで既定のコンテナーを使います。Firefox を再起動すると、一時インストールが終了します。[一時インストール手順](CONTRIBUTING.md#load-tako-in-firefox-for-testing)
+- **デスクトップ版 Firefox（153 以降）。** Firefox 向けアドオンからインストールします。通常ウィンドウで既定のコンテナーを使います。[Firefox 向けアドオンの Tako](https://addons.mozilla.org/ja/firefox/addon/tako-manga-downloader/)
 - **その他の Chromium ベースのブラウザ。** ほかの Chromium 系ブラウザでも利用できます。サイドパネルやカスタムフォルダが使えるかどうかはブラウザの対応状況によります。
 
 表示言語は日本語、英語、簡体字中国語、繁体字中国語、韓国語から選べます。

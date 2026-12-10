@@ -10,7 +10,7 @@ Tako Manga Downloader saves one CBZ per chapter by default. Open a supported man
 
 - **Chrome 150 or later.** Open [Tako on the Chrome Web Store](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb) and select **Add to Chrome**.
 - **Microsoft Edge 150 or later.** Open [Tako on the Chrome Web Store](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb) and select **Get** or **Get extension**. If prompted, allow extensions from other stores, then select **Add extension**. [Microsoft’s installation guide](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)
-- **Desktop Firefox 153 or later.** Use a regular window with the default container. Follow the [temporary installation steps](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.md#load-tako-in-firefox-for-testing) and load Tako again after restarting Firefox.
+- **Desktop Firefox 153 or later.** In a regular window with the default container, open [Tako on Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/tako-manga-downloader/). Select **Add to Firefox**, then confirm the installation.
 
 Pin the Tako icon to the toolbar from your browser’s Extensions menu. Tako also works in other Chromium-based browsers, with side panel and custom folder support depending on your browser.
 

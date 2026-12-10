@@ -12,7 +12,7 @@ Tako Manga Downloader saves chapters you can already read on supported manga sit
 
 ## Get Tako
 
-Tako supports desktop Chrome and Microsoft Edge 150 or later, and desktop Firefox 153 or later. Follow the [installation steps for your browser](Quick-Start#install-tako). The interface is available in English, Japanese, Simplified Chinese, Traditional Chinese, and Korean.
+Install Tako from the [Chrome Web Store](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb) in desktop Chrome or Microsoft Edge 150 or later, or from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/tako-manga-downloader/) in desktop Firefox 153 or later. See the [installation steps for your browser](Quick-Start#install-tako). The interface is available in English, Japanese, Simplified Chinese, Traditional Chinese, and Korean.
 
 **[Download your first chapter →](Quick-Start)**
 

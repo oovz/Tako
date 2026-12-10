@@ -12,7 +12,7 @@ Tako Manga Downloader は、対応サイトで読める漫画を話ごとに保�
 
 ## Tako を入手する
 
-デスクトップ版の Chrome・Microsoft Edge 150 以降と、Firefox 153 以降に対応しています。[ブラウザごとのインストール手順](Quick-Start.ja#tako-をインストールする)をご覧ください。表示言語は日本語、英語、簡体字中国語、繁体字中国語、韓国語から選べます。
+デスクトップ版の Chrome・Microsoft Edge 150 以降では [Chrome ウェブストア](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)、Firefox 153 以降では [Firefox 向けアドオン](https://addons.mozilla.org/ja/firefox/addon/tako-manga-downloader/)から Tako をインストールできます。[ブラウザごとのインストール手順](Quick-Start.ja#tako-をインストールする)をご覧ください。表示言語は日本語、英語、簡体字中国語、繁体字中国語、韓国語から選べます。
 
 **[初めてのダウンロード →](Quick-Start.ja)**
 

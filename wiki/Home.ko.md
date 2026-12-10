@@ -12,7 +12,7 @@ Tako Manga Downloader로 지원 사이트에서 읽을 수 있는 만화를 회�
 
 ## Tako 설치
 
-데스크톱 Chrome·Microsoft Edge 150 이상과 데스크톱 Firefox 153 이상을 지원합니다. [브라우저별 설치 방법](Quick-Start.ko#tako-설치)을 확인하세요. 인터페이스는 한국어, 영어, 일본어, 중국어 간체와 번체로 제공됩니다.
+데스크톱 Chrome·Microsoft Edge 150 이상에서는 [Chrome 웹 스토어](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)에서, 데스크톱 Firefox 153 이상에서는 [Firefox 부가 기능 사이트](https://addons.mozilla.org/ko/firefox/addon/tako-manga-downloader/)에서 Tako를 설치하세요. [브라우저별 설치 방법](Quick-Start.ko#tako-설치)을 확인하세요. 인터페이스는 한국어, 영어, 일본어, 중국어 간체와 번체로 제공됩니다.
 
 **[첫 챕터 다운로드하기 →](Quick-Start.ko)**
 

@@ -22,7 +22,7 @@ Open `chrome://extensions` in Chrome or `edge://extensions` in Edge. Enable **De
 
 ### Load Tako in Firefox for testing
 
-Use the stable release of desktop Firefox in a regular window with the default container.
+Get the released version from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/tako-manga-downloader/). To test a local build, use stable desktop Firefox in a regular window with the default container.
 
 ```sh
 pnpm zip:firefox
@@ -32,7 +32,7 @@ pnpm zip:firefox
 2. Click **Load Temporary Add-on** and select the `tako-manga-downloader-<version>-firefox.zip` file in `.output`.
 3. Open a [supported series](https://github.com/oovz/Tako/wiki/Supported-Sites), then click Tako in the Extensions menu to open the sidebar. Pin Tako to the toolbar for direct access.
 
-The temporary installation lasts until you remove Tako or restart Firefox. The planned public installation path is a signed [Firefox Add-ons listing](https://addons.mozilla.org/firefox/). See [temporary installation in Firefox](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/).
+The temporary installation lasts until you remove Tako or restart Firefox. See [temporary installation in Firefox](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/).
 
 ### Find files saved by Firefox
 

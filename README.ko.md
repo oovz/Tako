@@ -8,9 +8,10 @@
 
 Chrome, Microsoft Edge, Firefox용 무료 오픈 소스 만화 다운로더입니다. 19개 지원 사이트에서 사이드 패널이나 사이드바로 챕터를 묶어 고르고, 표지와 `ComicInfo.xml`이 담긴 CBZ, ZIP 또는 페이지별 이미지 파일로 저장할 수 있습니다.
 
-<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png" alt="Chrome 및 Edge에 Tako 추가" width="206" /></a>
+<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="assets/readme/chrome-web-store-badge.png" alt="Chrome 및 Edge에 Tako 추가" width="206" /></a>
+<a href="https://addons.mozilla.org/ko/firefox/addon/tako-manga-downloader/"><img src="assets/readme/firefox-add-ons-badge.svg" alt="Firefox에 Tako 추가" width="167" /></a>
 
-Chrome 및 Microsoft Edge(150 이상) 지원 · [Firefox(153 이상) 및 기타 브라우저](#tako는-어떤-브라우저를-지원하나요)
+Chrome 및 Microsoft Edge(150 이상) · 데스크톱 Firefox(153 이상) · [기타 브라우저](#tako는-어떤-브라우저를-지원하나요)
 
 [![GitHub release](https://img.shields.io/github/v/release/oovz/Tako?style=flat-square)](https://github.com/oovz/Tako/releases/latest) [![CI](https://img.shields.io/github/actions/workflow/status/oovz/Tako/ci.yml?branch=main&style=flat-square)](https://github.com/oovz/Tako/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -90,7 +91,7 @@ Tako는 아래 19개 사이트를 지원합니다. 사이트마다 어느 페이
 ### Tako는 어떤 브라우저를 지원하나요?
 
 - **Chrome 및 Microsoft Edge(150 이상).** Chrome 웹 스토어에서 설치하거나 GitHub Releases의 Chrome ZIP을 불러오세요. [설치 방법](https://github.com/oovz/Tako/wiki/Quick-Start.ko#tako-설치)
-- **데스크톱 Firefox(153 이상).** 일반 창과 기본 컨테이너를 사용하세요. Firefox를 다시 시작하면 임시 설치가 종료됩니다. [임시 설치 방법](CONTRIBUTING.md#load-tako-in-firefox-for-testing)
+- **데스크톱 Firefox(153 이상).** Firefox 부가 기능 사이트에서 Tako를 설치하세요. 일반 창과 기본 컨테이너를 사용하세요. [Firefox 부가 기능 사이트의 Tako](https://addons.mozilla.org/ko/firefox/addon/tako-manga-downloader/)
 - **기타 Chromium 기반 브라우저.** 다른 Chromium 계열 브라우저에서도 사용할 수 있으며, 사이드 패널과 사용자 지정 폴더 지원 여부는 브라우저에 따라 달라집니다.
 
 인터페이스는 한국어, 영어, 일본어, 중국어 간체와 번체를 지원합니다.

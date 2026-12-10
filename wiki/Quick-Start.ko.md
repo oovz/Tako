@@ -10,7 +10,7 @@ Tako Manga Downloader는 기본적으로 챕터마다 CBZ 파일을 하나씩 �
 
 - **Chrome 150 이상.** [Chrome 웹 스토어의 Tako](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)를 열고 **Chrome에 추가**를 선택하세요.
 - **Microsoft Edge 150 이상.** [Chrome 웹 스토어의 Tako](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)를 열고 **가져오기**를 선택하세요. 메시지가 표시되면 다른 스토어의 확장 프로그램을 허용한 다음 **확장 추가**를 선택하세요. [Microsoft 설치 안내](https://support.microsoft.com/ko-kr/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)
-- **데스크톱 Firefox 153 이상.** 일반 창과 기본 컨테이너를 사용하세요. [임시 설치 방법](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.md#load-tako-in-firefox-for-testing)에 따라 Tako를 불러오고, Firefox를 다시 시작하면 다시 불러오세요.
+- **데스크톱 Firefox 153 이상.** 일반 창의 기본 컨테이너에서 [Firefox 부가 기능 사이트의 Tako](https://addons.mozilla.org/ko/firefox/addon/tako-manga-downloader/)를 여세요. **Firefox에 추가**를 선택한 다음 설치를 확인하세요.
 
 브라우저의 확장 프로그램 메뉴에서 Tako 아이콘을 도구 모음에 고정할 수 있습니다. 다른 Chromium 계열 브라우저에서도 사용할 수 있으며, 사이드 패널과 사용자 지정 폴더 지원 여부는 브라우저에 따라 달라집니다.
 

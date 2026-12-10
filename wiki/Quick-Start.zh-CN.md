@@ -10,7 +10,7 @@ Tako Manga Downloader 默认每章存成一个 CBZ 文件。在支持的网站�
 
 - **Chrome 150 或更高版本。** 打开 [Tako 的 Chrome 应用商店页面](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)，点击**添加至 Chrome**。
 - **Microsoft Edge 150 或更高版本。** 打开 [Tako 的 Chrome 应用商店页面](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)，点击**获取**。如果看到提示，请允许来自其他应用商店的扩展，再选择**添加扩展**。[Microsoft 安装说明](https://support.microsoft.com/zh-cn/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)
-- **桌面版 Firefox 153 或更高版本。** 请使用普通窗口和默认容器，按[临时安装步骤](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.md#load-tako-in-firefox-for-testing)加载 Tako。重启 Firefox 后需要重新加载。
+- **桌面版 Firefox 153 或更高版本。** 在普通窗口的默认容器中打开 [Tako 的 Firefox 附加组件页面](https://addons.mozilla.org/zh-CN/firefox/addon/tako-manga-downloader/)，点击**添加到 Firefox**，然后确认安装。
 
 可以在浏览器扩展菜单里把 Tako 固定到工具栏。其他基于 Chromium 的浏览器也可以使用，是否支持侧边栏和自定义文件夹取决于对应浏览器。
 

@@ -12,7 +12,7 @@ Tako Manga Downloader 可以把支持网站上你能阅读的漫画按章保存�
 
 ## 获取 Tako
 
-Tako 支持桌面版 Chrome 和 Microsoft Edge 150 或更高版本，以及桌面版 Firefox 153 或更高版本。请参阅[各浏览器的安装步骤](Quick-Start.zh-CN#安装-tako)。界面支持简体中文、繁体中文、日语、韩语和英语。
+桌面版 Chrome 和 Microsoft Edge 150 或更高版本可从 [Chrome 应用商店](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb)安装 Tako。桌面版 Firefox 153 或更高版本可从 [Firefox 附加组件网站](https://addons.mozilla.org/zh-CN/firefox/addon/tako-manga-downloader/)安装。请参阅[各浏览器的安装步骤](Quick-Start.zh-CN#安装-tako)。界面支持简体中文、繁体中文、日语、韩语和英语。
 
 **[下载第一章漫画 →](Quick-Start.zh-CN)**
 

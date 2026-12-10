@@ -8,9 +8,10 @@
 
 Tako is a free, open-source browser extension for Chrome, Microsoft Edge, and Firefox. Queue chapters from 19 supported sites in the side panel or sidebar, and save them as reader-ready CBZ (with `ComicInfo.xml` and covers), ZIP, or individual page images.
 
-<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png" alt="Add Tako to Chrome or Edge" width="206" /></a>
+<a href="https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb"><img src="assets/readme/chrome-web-store-badge.png" alt="Add Tako to Chrome or Edge" width="206" /></a>
+<a href="https://addons.mozilla.org/en-US/firefox/addon/tako-manga-downloader/"><img src="assets/readme/firefox-add-ons-badge.svg" alt="Add Tako to Firefox" width="167" /></a>
 
-Works on Chrome and Microsoft Edge (150+) · [Firefox (153+) & other browsers](#which-browsers-does-tako-support)
+Chrome and Microsoft Edge (150+) · Desktop Firefox (153+) · [Other browsers](#which-browsers-does-tako-support)
 
 [![GitHub release](https://img.shields.io/github/v/release/oovz/Tako?style=flat-square)](https://github.com/oovz/Tako/releases/latest) [![CI](https://img.shields.io/github/actions/workflow/status/oovz/Tako/ci.yml?branch=main&style=flat-square)](https://github.com/oovz/Tako/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -90,7 +91,7 @@ Tako recognizes the 19 sites below. The [supported sites guide](https://github.c
 ### Which browsers does Tako support?
 
 - **Chrome and Microsoft Edge (150 or later).** Install Tako from the Chrome Web Store or load the Chrome ZIP from GitHub Releases. [Installation steps](https://github.com/oovz/Tako/wiki/Quick-Start#install-tako)
-- **Desktop Firefox (153 or later).** Use a regular window and the default container. The temporary installation ends when you restart Firefox. [Temporary installation steps](CONTRIBUTING.md#load-tako-in-firefox-for-testing)
+- **Desktop Firefox (153 or later).** Install Tako from Firefox Add-ons. Use a regular window and the default container. [Tako on Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/tako-manga-downloader/)
 - **Other Chromium-based browsers.** Tako also works on other Chromium-based browsers; side panel and custom folder support depend on what your browser provides.
 
 The interface is available in English, Japanese, Simplified Chinese, Traditional Chinese, and Korean.

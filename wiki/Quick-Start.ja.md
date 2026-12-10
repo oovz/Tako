@@ -10,11 +10,11 @@ Tako Manga Downloader は、初期設定では 1 話ずつ CBZ に保存しま�
 
 - **Chrome 150 以降。** [Chrome ウェブストアの Tako](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb) を開き、**Chrome に追加**を選びます。
 - **Microsoft Edge 150 以降。** [Chrome ウェブストアの Tako](https://chromewebstore.google.com/detail/tako-manga-downloader/hlodmckfkmbenkknmailfekehgajpmbb) を開き、**取得**を選びます。確認が表示されたら、ほかのストアの拡張機能を許可し、**拡張機能の追加**を選びます。[Microsoft のインストール手順](https://support.microsoft.com/ja-jp/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)
-- **デスクトップ版 Firefox 153 以降。** 通常ウィンドウと既定のコンテナーを使います。[一時インストールの手順](https://github.com/oovz/Tako/blob/main/CONTRIBUTING.md#load-tako-in-firefox-for-testing)に沿って追加し、Firefox を再起動したら読み込み直します。
+- **デスクトップ版 Firefox 153 以降。** 通常ウィンドウの既定のコンテナーで [Firefox 向けアドオンの Tako](https://addons.mozilla.org/ja/firefox/addon/tako-manga-downloader/) を開きます。**Firefox へ追加**を選び、確認画面で追加します。
 
 ブラウザの拡張機能メニューから Tako のアイコンをツールバーに固定できます。その他の Chromium 系ブラウザでも利用でき、サイドパネルやカスタムフォルダが使えるかどうかはブラウザの対応状況によります。
 
-一部の対応サイトには年齢制限のあるコンテンツがあります。ストアで Tako が成人向けと表示される場合は、対象年齢を満たす Google アカウントでログインしてください。
+一部の対応サイトには年齢制限のあるコンテンツがあります。Chrome ウェブストアで Tako が成人向けと表示される場合は、対象年齢を満たす Google アカウントでログインしてください。
 
 <details>
 <summary>Chrome または Edge に GitHub のリリースをインストールする</summary>
