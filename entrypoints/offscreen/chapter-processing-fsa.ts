@@ -16,17 +16,20 @@ export function getConflictPolicy(
   return opts.settingsSnapshot.conflictPolicy
 }
 
+type WriteProgress = (bytesWritten: number) => void | Promise<void>
+
 export async function writeFsaOutput(input: {
-  beginFsaWrite: () => Promise<void>
+  beginFsaWrite: ChapterProcessingRuntime["beginFsaWrite"]
   dir: FileSystemDirectoryHandle
   path: string
   blob: Blob
   collisionPolicy: ConflictPolicy
   signal?: AbortSignal
-  onBytesWritten?: (bytesWritten: number) => void | Promise<void>
+  onBytesWritten?: WriteProgress
 }): Promise<WriteBlobToPathResult> {
+  const settled = Promise.withResolvers<void>()
   try {
-    await input.beginFsaWrite()
+    await input.beginFsaWrite(settled.promise)
     return await writeBlobToPath(
       input.dir,
       input.path,
@@ -34,12 +37,34 @@ export async function writeFsaOutput(input: {
       input.collisionPolicy,
       {
         signal: input.signal,
-        onBytesWritten: input.onBytesWritten,
+        onBytesWritten: abortableProgress(input.onBytesWritten, input.signal),
       }
     )
   } catch (error) {
     if (input.signal?.aborted) throw error
     throw toFsaWriteError(error)
+  } finally {
+    settled.resolve()
+  }
+}
+
+// Cancellation can hold the background task gate that a progress reply needs.
+// Stop waiting for that reply so the stream can abort and clean up its file.
+function abortableProgress(
+  report?: WriteProgress,
+  signal?: AbortSignal
+): WriteProgress | undefined {
+  if (!report || !signal) return report
+  return async (bytes) => {
+    if (signal.aborted) return
+    const canceled = Promise.withResolvers<void>()
+    const onAbort = () => canceled.resolve()
+    signal.addEventListener("abort", onAbort, { once: true })
+    try {
+      await Promise.race([report(bytes), canceled.promise])
+    } finally {
+      signal.removeEventListener("abort", onAbort)
+    }
   }
 }
 

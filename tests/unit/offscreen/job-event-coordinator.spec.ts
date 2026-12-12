@@ -50,6 +50,7 @@ async function createRecord(): Promise<OffscreenJobRecord> {
     },
     integrationContext: undefined,
     controller: new AbortController(),
+    fsaWrites: new Set(),
     stage: "accepted",
     sequence: 0,
     status: "active",

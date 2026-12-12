@@ -395,6 +395,7 @@ export class OffscreenWorker {
             )
           : undefined,
       controller: taskControllerEntry.controller,
+      fsaWrites: new Set(),
       stage: "dispatching",
       sequence: 0,
       status: "active",
@@ -602,7 +603,7 @@ export class OffscreenWorker {
       job,
       rateLimitService,
       record.writableRoot,
-      () => this.beginFsaWrite(record)
+      (settled) => this.beginFsaWrite(record, settled)
     )
   }
 
@@ -662,7 +663,13 @@ export class OffscreenWorker {
     return outcome
   }
 
-  private async beginFsaWrite(record: OffscreenJobRecord): Promise<void> {
+  private async beginFsaWrite(
+    record: OffscreenJobRecord,
+    settled: Promise<void>
+  ): Promise<void> {
+    if (record.controller.signal.aborted) throw new Error("job-cancelled")
+    record.fsaWrites.add(settled)
+    void settled.then(() => record.fsaWrites.delete(settled))
     if (record.request.settingsSnapshot.allowChromeFallback !== true) return
     record.fsaWritePermit ??= (async () => {
       const response = await sendRuntimeMessage({
@@ -747,11 +754,16 @@ export class OffscreenWorker {
     return this.toJobState(record)
   }
 
-  cancelJob(
+  async cancelJob(
     input: OffscreenJobIncarnation
-  ): Omit<
-    Extract<RuntimeMessageResponse<"OFFSCREEN_CANCEL_JOB">, { success: true }>,
-    "success"
+  ): Promise<
+    Omit<
+      Extract<
+        RuntimeMessageResponse<"OFFSCREEN_CANCEL_JOB">,
+        { success: true }
+      >,
+      "success"
+    >
   > {
     const record = this.jobs.get(input.jobId)
     if (!record) {
@@ -765,23 +777,11 @@ export class OffscreenWorker {
     if (!this.matchesJobIncarnation(record, input)) {
       throw new Error("Job cancellation identity collision")
     }
-    if (record.status !== "active") {
-      return {
-        canceled: record.status === "canceled",
-        ...this.jobIncarnation(record),
-        status: record.status,
-        lastSequence: record.sequence,
-      }
-    }
-    record.status = "canceled"
-    record.updatedAt = Date.now()
-    this.stopJobHeartbeat(record)
-    record.controller.abort("User cancelled")
-    this.pruneTerminalJobs()
+    await this.jobEvents.loseJobAuthority(record, "User cancelled")
     return {
-      canceled: true,
+      canceled: record.status === "canceled",
       ...this.jobIncarnation(record),
-      status: "canceled",
+      status: record.status,
       lastSequence: record.sequence,
     }
   }
@@ -806,7 +806,7 @@ export class OffscreenWorker {
     job: JobExecutionContext,
     rateLimitService: RateLimitService,
     writableRoot: OffscreenJobRecord["writableRoot"],
-    beginFsaWrite: () => Promise<void>
+    beginFsaWrite: ChapterProcessingRuntime["beginFsaWrite"]
   ): Promise<ChapterOutcome> {
     const { abortSignal, onProgress } = opts
     const normalizeSettings: ArchiveNormalizationSettings = {
@@ -963,7 +963,7 @@ export class OffscreenWorker {
     job: JobExecutionContext,
     rateLimitService: RateLimitService,
     writableRoot: OffscreenJobRecord["writableRoot"],
-    beginFsaWrite: () => Promise<void>
+    beginFsaWrite: ChapterProcessingRuntime["beginFsaWrite"]
   ): ChapterProcessingRuntime {
     return {
       beginFsaWrite,

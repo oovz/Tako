@@ -46,7 +46,7 @@ function createWorker(initialize: () => Promise<void>): OffscreenWorkerRuntime {
     fetchCoverPreview: vi.fn(),
     cancelCoverPreview: vi.fn(() => true),
     cancelSeriesHtml: vi.fn(() => true),
-    cancelJob: vi.fn((identity) => ({
+    cancelJob: vi.fn(async (identity) => ({
       canceled: true,
       ...identity,
       status: "canceled" as const,

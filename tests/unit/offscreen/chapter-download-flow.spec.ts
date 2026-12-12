@@ -527,7 +527,7 @@ describe("OffscreenWorker Integration: NONE format failures", () => {
         .mockImplementation(async (opts: any) => {
           await opts.onProgress(10, "ready", { current: 0, total: 2 })
           await opts.onProgress(20, "downloading", { current: 1, total: 2 })
-          worker.cancelJob(cancellation.identity)
+          await worker.cancelJob(cancellation.identity)
           return {
             status: "completed",
             imagesFailed: 0,
@@ -844,7 +844,7 @@ describe("OffscreenWorker Integration: NONE format failures", () => {
     const acknowledgment = await worker.processDownloadChapter(dispatch)
     await vi.waitFor(() => expect(resolverSignal).toBeInstanceOf(AbortSignal))
 
-    expect(worker.cancelJob(acknowledgment)).toMatchObject({
+    expect(await worker.cancelJob(acknowledgment)).toMatchObject({
       canceled: true,
       status: "canceled",
     })

@@ -112,7 +112,7 @@ export type BrowserBlobDownloadResponse =
   RuntimeMessageResponse<"OFFSCREEN_OUTPUT_READY"> | undefined
 
 export interface ChapterProcessingRuntime {
-  beginFsaWrite: () => Promise<void>
+  beginFsaWrite: (settled: Promise<void>) => Promise<void>
   liveResourceLedger: OffscreenLiveResourceLedger
   rateLimitService: RateLimitService
   withImageRetries: <T>(

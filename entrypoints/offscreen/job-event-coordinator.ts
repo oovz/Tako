@@ -22,6 +22,7 @@ export type OffscreenJobRecord = {
   request: OffscreenDownloadChapterPayload
   integrationContext: JsonObject | undefined
   fsaWritePermit?: Promise<void>
+  fsaWrites: Set<Promise<void>>
   writableRoot?: Promise<
     | { status: "ready"; handle: FileSystemDirectoryHandle }
     | { status: "failed"; error: unknown }
@@ -100,7 +101,7 @@ export class OffscreenJobEventCoordinator {
       void this.sendJobHeartbeat(record)
         .catch((error) => {
           logger.debug("Job heartbeat delivery failed", error)
-          this.loseJobAuthority(record, error)
+          void this.loseJobAuthority(record, error)
         })
         .finally(() => {
           record.heartbeatInFlight = false
@@ -117,7 +118,7 @@ export class OffscreenJobEventCoordinator {
 
   async sendJobHeartbeat(record: OffscreenJobRecord): Promise<void> {
     await this.runJobEventExclusive(record, async () => {
-      if (record.status !== "active") return
+      if (record.status !== "active" || record.controller.signal.aborted) return
       const sequence = this.nextJobSequence(record)
       const response = await sendRuntimeMessage({
         target: "background",
@@ -167,7 +168,7 @@ export class OffscreenJobEventCoordinator {
     payload: UnsequencedProgressPayload
   ): Promise<void> {
     await this.runJobEventExclusive(record, async () => {
-      if (record.status !== "active") return
+      if (record.status !== "active" || record.controller.signal.aborted) return
       record.stage = payload.stage
       const sequence = this.nextJobSequence(record)
       const response = await sendRuntimeMessage({
@@ -242,7 +243,7 @@ export class OffscreenJobEventCoordinator {
   ): void {
     if (!response.success) {
       const error = new Error(response.error)
-      this.loseJobAuthority(record, error)
+      void this.loseJobAuthority(record, error)
       throw error
     }
     if (
@@ -254,16 +255,22 @@ export class OffscreenJobEventCoordinator {
     const error = new Error(
       `Offscreen job authority lost: ${response.disposition}`
     )
-    this.loseJobAuthority(record, error)
+    void this.loseJobAuthority(record, error)
     throw error
   }
 
-  loseJobAuthority(record: OffscreenJobRecord, reason: unknown): void {
+  async loseJobAuthority(
+    record: OffscreenJobRecord,
+    reason: unknown
+  ): Promise<void> {
     if (record.status !== "active") return
-    record.status = "canceled"
-    record.updatedAt = Date.now()
     this.stopJobHeartbeat(record)
     record.controller.abort(reason)
+    // Keep the job active for queries and repeated cancellation until every
+    // admitted writer has closed its stream or finished removing its new file.
+    if (record.fsaWrites.size) await Promise.all(record.fsaWrites)
+    record.status = "canceled"
+    record.updatedAt = Date.now()
     this.callbacks.pruneTerminalJobs()
   }
 }

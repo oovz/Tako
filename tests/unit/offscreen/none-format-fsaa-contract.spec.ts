@@ -259,7 +259,7 @@ describe("loose image saves to a custom folder", () => {
           fingerprint: payload.fingerprint,
           documentInstanceId: worker.documentInstanceId,
         }
-        if (result === "cancel") worker.cancelJob(identity)
+        if (result === "cancel") await worker.cancelJob(identity)
         if (result === "lost acknowledgement")
           reject(new Error("response lost"))
         else if (result === "background rejection")

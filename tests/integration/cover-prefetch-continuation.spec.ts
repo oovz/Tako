@@ -51,7 +51,7 @@ let offscreenEventHandlers: OffscreenEventHandlers | undefined
 let cancelOffscreenJob:
   | ((
       input: RuntimeMessageRequest<"OFFSCREEN_CANCEL_JOB">["payload"]
-    ) => object)
+    ) => Promise<object>)
   | undefined
 let resolveTerminal: ((payload: Record<string, unknown>) => void) | undefined
 
@@ -237,9 +237,9 @@ const sendMessage = vi.fn(async (message: OffscreenMessage) => {
     if (!cancelOffscreenJob) throw new Error("Offscreen worker is not ready")
     return {
       success: true,
-      ...cancelOffscreenJob(
+      ...(await cancelOffscreenJob(
         message.payload as RuntimeMessageRequest<"OFFSCREEN_CANCEL_JOB">["payload"]
-      ),
+      )),
     }
   }
 

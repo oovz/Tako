@@ -591,7 +591,8 @@ async function fixture() {
   async function teardownRuntime() {
     failCancel = false
     try {
-      for (const identity of dispatchedJobs.values()) worker.cancelJob(identity)
+      for (const identity of dispatchedJobs.values())
+        await worker.cancelJob(identity)
     } finally {
       contexts.resolve(
         documentExists ? [{ documentId: browserDocumentId }] : []

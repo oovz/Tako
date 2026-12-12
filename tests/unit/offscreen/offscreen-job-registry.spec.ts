@@ -417,13 +417,13 @@ describe("offscreen job registry", () => {
     const pending = worker.processDownloadChapter(payload)
     await vi.waitFor(() => expect(finish).toBeTypeOf("function"))
 
-    expect(() =>
+    await expect(
       worker.cancelJob({
         ...jobIdentity(worker, payload),
         attempt: 2,
       })
-    ).toThrow("Job cancellation identity collision")
-    expect(worker.cancelJob(jobIdentity(worker, payload))).toMatchObject({
+    ).rejects.toThrow("Job cancellation identity collision")
+    expect(await worker.cancelJob(jobIdentity(worker, payload))).toMatchObject({
       canceled: true,
       status: "canceled",
       jobId: "job-1",
@@ -671,7 +671,7 @@ describe("offscreen job registry", () => {
       "active"
     )
 
-    expect(worker.cancelJob(jobIdentity(worker, payload))).toMatchObject({
+    expect(await worker.cancelJob(jobIdentity(worker, payload))).toMatchObject({
       canceled: true,
       status: "canceled",
     })

@@ -37,9 +37,14 @@ export interface OffscreenWorkerRuntime {
   cancelSeriesHtml: (requestId: string) => boolean
   cancelJob: (
     input: RuntimeMessageRequest<"OFFSCREEN_CANCEL_JOB">["payload"]
-  ) => Omit<
-    Extract<RuntimeMessageResponse<"OFFSCREEN_CANCEL_JOB">, { success: true }>,
-    "success"
+  ) => Promise<
+    Omit<
+      Extract<
+        RuntimeMessageResponse<"OFFSCREEN_CANCEL_JOB">,
+        { success: true }
+      >,
+      "success"
+    >
   >
   revokeBlobUrl: (
     input: RuntimeMessageRequest<"REVOKE_BLOB_URL">["payload"]
@@ -96,9 +101,9 @@ export function createOffscreenRuntimeMessageHandlers(
       requestId: message.payload.requestId,
       job: worker.getJobState(message.payload.identity),
     }),
-    OFFSCREEN_CANCEL_JOB: (message) => ({
+    OFFSCREEN_CANCEL_JOB: async (message) => ({
       success: true,
-      ...worker.cancelJob(message.payload),
+      ...(await worker.cancelJob(message.payload)),
     }),
     OFFSCREEN_PARSE_SERIES_HTML: async (message) =>
       await worker.parseSeriesHtml(message.payload),
