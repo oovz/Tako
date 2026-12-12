@@ -16,6 +16,12 @@ export const CoverPreviewSourceSchema = z.discriminatedUnion("kind", [
     kind: z.literal("task"),
     taskId: z.string().min(1).max(2048),
   }),
+  z.strictObject({
+    kind: z.literal("history"),
+    siteIntegrationId: z.string().min(1).max(2048),
+    seriesId: z.string().min(1).max(2048),
+    chapterId: z.string().min(1).max(2048),
+  }),
 ])
 
 export const CoverPreviewResponseSchema = z.union([

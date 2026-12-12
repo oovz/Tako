@@ -6,6 +6,7 @@ import {
   clearAll,
   clearSeries,
   removeChapter,
+  rebuildSeriesHistory,
   selectHistoryRecord,
 } from "@/src/domain/history/cleanup-policy"
 import {
@@ -15,6 +16,7 @@ import {
 } from "@/src/domain/history/schema"
 import {
   composeDownloadedChapterKey,
+  composeSeriesHistoryKey,
   type DownloadedChapterRecord,
   type HistoryAggregate,
   type SeriesDownloadHistory,
@@ -34,23 +36,34 @@ function parseStoredHistory(stored: Record<string, unknown>): HistoryAggregate {
   return parseHistoryAggregate(document)
 }
 
+function historyClearedAt(
+  aggregate: HistoryAggregate,
+  record: DownloadedChapterRecord,
+  chapterKey: string
+): number {
+  const seriesKey = composeSeriesHistoryKey(
+    record.siteIntegrationId,
+    record.seriesId
+  )
+  return Math.max(
+    aggregate.clearCutoffs.allBefore ?? 0,
+    aggregate.clearCutoffs.bySeries[seriesKey] ?? 0,
+    aggregate.clearCutoffs.byChapter[chapterKey] ?? 0
+  )
+}
+
 function selectRecordForWrite(
   aggregate: HistoryAggregate,
   record: DownloadedChapterRecord,
   sourceLastUpdated: number
 ): DownloadedChapterRecord | undefined {
-  const seriesKey = `${record.siteIntegrationId}#${record.seriesId}`
   const chapterKey = composeDownloadedChapterKey(
     record.siteIntegrationId,
     record.seriesId,
     record.chapterId
   )
-  const clearedAt = Math.max(
-    aggregate.clearCutoffs.allBefore ?? 0,
-    aggregate.clearCutoffs.bySeries[seriesKey] ?? 0,
-    aggregate.clearCutoffs.byChapter[chapterKey] ?? 0
-  )
-  if (sourceLastUpdated <= clearedAt) return undefined
+  if (sourceLastUpdated <= historyClearedAt(aggregate, record, chapterKey))
+    return undefined
   const existing = aggregate.downloadedChapters.find(
     (candidate) =>
       composeDownloadedChapterKey(
@@ -106,6 +119,35 @@ export class HistoryRepository {
     sourceLastUpdated: number
   ): Promise<boolean> {
     return this.saveRecord(record, sourceLastUpdated)
+  }
+  async backfillChapterCovers(
+    sources: ReadonlyMap<string, DownloadedChapterRecord>
+  ): Promise<void> {
+    await this.mutations.run(async () => {
+      const aggregate = await this.loadAggregate()
+      let changed = false
+      for (const record of aggregate.downloadedChapters) {
+        if (record.seriesCoverUrl) continue
+        const key = composeDownloadedChapterKey(
+          record.siteIntegrationId,
+          record.seriesId,
+          record.chapterId
+        )
+        const source = sources.get(key)
+        if (
+          !source?.seriesCoverUrl ||
+          source.downloadedAt <= historyClearedAt(aggregate, record, key)
+        )
+          continue
+        record.seriesCoverUrl = source.seriesCoverUrl
+        changed = true
+      }
+      if (!changed) return
+      aggregate.seriesDownloadHistory = rebuildSeriesHistory(
+        aggregate.downloadedChapters
+      )
+      await this.persist(aggregate)
+    })
   }
   private async saveRecord(
     record: DownloadedChapterRecord,

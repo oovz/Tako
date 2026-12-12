@@ -7,6 +7,7 @@ import {
   stopBackgroundWorker,
 } from "./fixtures/extension"
 import { buildExampleUrl } from "./fixtures/test-domains-constants"
+import { createCommandEnvelope } from "@/src/runtime/command-envelope"
 import {
   getSessionState,
   getTabId,
@@ -121,11 +122,11 @@ function recentChapter(
   }
 }
 
-async function seedTasksFromPanel(
-  panel: Page,
+async function seedTasksFromPage(
+  page: Page,
   tasks: DownloadTaskState[]
 ): Promise<void> {
-  const response = await panel.evaluate(
+  const response = await page.evaluate(
     async (downloadQueue) =>
       await chrome.runtime.sendMessage({
         target: "e2e",
@@ -275,7 +276,7 @@ test("shares covers across the active Queue row and Recent, then reloads them wh
   })
   const saved = recentChapter(completed, savedAt)
   try {
-    await seedTasksFromPanel(panel, [active, completed])
+    await seedTasksFromPage(panel, [active, completed])
     const queueImage = panel.locator('[data-task-id="covered-active"] img')
     await expectDecodedCover(queueImage)
     const sharedUrl = await queueImage.getAttribute("src")
@@ -330,6 +331,65 @@ test("shares covers across the active Queue row and Recent, then reloads them wh
     await expect(restored).not.toHaveAttribute("src", sharedUrl!)
     expect(referers.length).toBeGreaterThan(initialRequests)
     expect(referers.every((referer) => referer === expectedReferer)).toBe(true)
+  } finally {
+    await panel.close()
+  }
+})
+
+test("Recent shows the saved cover in a narrow panel after task history is cleared", async ({
+  context,
+  extensionId,
+  page,
+  _extensionContextState,
+}) => {
+  serveCover(_extensionContextState.localMockServer!, () => {})
+  await requireProviderReferer(_extensionContextState.backgroundWorker)
+  await page.goto(`chrome-extension://${extensionId}/options.html`)
+  const savedAt = Date.now()
+  const task = makeTask({
+    id: "covered-history",
+    siteIntegrationId: "mycomic",
+    mangaId: "35937",
+    seriesTitle: "Saved cover",
+    status: "completed",
+    created: savedAt - 1000,
+    completed: savedAt,
+    seriesCoverUrl: coverUrl,
+    chapters: [
+      {
+        ...makeChapter("https://mycomic.com/cn/chapters/492178", "completed"),
+        title: "Saved chapter",
+        lastUpdated: savedAt,
+        outputDestination: "downloads-api",
+        saveConfirmedAt: savedAt,
+      },
+    ],
+  })
+  await seedTasksFromPage(page, [task])
+  const cleared = await page.evaluate(
+    (command) =>
+      chrome.runtime.sendMessage({
+        target: "background",
+        type: "CLEAR_ALL_HISTORY",
+        ...command,
+        payload: {},
+      }),
+    createCommandEnvelope()
+  )
+  expect(cleared).toEqual({ success: true })
+  await page.goto(buildExampleUrl("/"), { waitUntil: "domcontentloaded" })
+  const panel = await openSidepanelHarness(context, extensionId, page)
+  try {
+    await panel.setViewportSize({ width: 200, height: 720 })
+    await panel.getByRole("tab", { name: "Recent", exact: true }).click()
+    const row = panel.getByRole("listitem").filter({ hasText: "Saved chapter" })
+    await expectDecodedCover(row.locator("img"))
+    await expect(row.locator("img")).toBeVisible()
+    expect(
+      await row.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth
+      )
+    ).toBe(true)
   } finally {
     await panel.close()
   }
@@ -462,7 +522,7 @@ test("evicts unused cover Blob URLs after 32 distinct previews", async ({
     })
   )
   try {
-    await seedTasksFromPanel(panel, tasks)
+    await seedTasksFromPage(panel, tasks)
     await panel.getByRole("tab", { name: "Recent", exact: true }).click()
     const recent = panel.getByRole("tabpanel", { name: "Recent" })
     const ready = recent.locator('[data-preview-state="ready"] img')

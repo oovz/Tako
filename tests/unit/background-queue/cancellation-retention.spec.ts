@@ -109,6 +109,7 @@ async function setup(queue = [task()]) {
       historyRepository: {
         getDownloadedChapters: vi.fn(async () => []),
         restoreChapterFromCompletedTask: vi.fn(async () => true),
+        backfillChapterCovers: async () => undefined,
       },
     }
   )

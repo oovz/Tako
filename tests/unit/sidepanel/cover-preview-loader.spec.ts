@@ -561,7 +561,7 @@ describe("cover preview loader", () => {
     const gate = deferred<ReturnType<typeof imageResponse>>()
     io.fetchPreview.mockImplementation(async ({ source }) => {
       if (source.kind === "task") return gate.promise
-      return source.seriesRevision === 2
+      return source.kind === "series" && source.seriesRevision === 2
         ? imageResponse(identity)
         : { success: false, error: "Series revision is stale" }
     })

@@ -238,6 +238,7 @@ function PanelContent() {
         >
           <RecentDownloads
             chapters={data.downloadedChapters ?? []}
+            visible={visibleView === "recent"}
             coverTasks={[...queue.queueView, ...queue.historyTasks]}
             status={data.historyReadStatus}
             onRetry={data.retryHistory}

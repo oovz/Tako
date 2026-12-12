@@ -19,6 +19,7 @@ const sender = {
 }
 const getCurrentSeriesContext = vi.fn()
 const getTask = vi.fn()
+const getSeriesHistory = vi.fn()
 const getAll = vi.fn()
 const sendMessage = vi.fn()
 const contains = vi.fn()
@@ -32,6 +33,7 @@ function handlers() {
   return createBackgroundCoverPreviewMessageHandlers({
     getCurrentSeriesContext,
     queueRepository: { getTask },
+    historyRepository: { getSeriesHistory },
     siteIntegrationEnablementService: { getAll },
     rateLimitService,
     ensureNetworkReady,
@@ -142,6 +144,46 @@ describe("cover preview authority", () => {
         },
       }).success
     ).toBe(false)
+  })
+
+  it("fetches a retained chapter cover only while its exact history entry exists", async () => {
+    const source = {
+      kind: "history" as const,
+      siteIntegrationId: "mycomic",
+      seriesId: "123",
+      chapterId: "chapter-1",
+    }
+    const message = { ...request, payload: { requestId, source } }
+    const schema = runtimeMessageRegistry.GET_COVER_PREVIEW.request
+    expect(schema.parse(message)).toEqual(message)
+    expect(
+      schema.safeParse({
+        ...message,
+        payload: { requestId, source: { ...source, coverUrl } },
+      }).success
+    ).toBe(false)
+    getSeriesHistory.mockResolvedValue({
+      downloadedChapters: [{ ...source, seriesCoverUrl: coverUrl }],
+    })
+    const service = handlers()
+    expect(await service.GET_COVER_PREVIEW(message, sender)).toMatchObject({
+      success: true,
+      coverUrl,
+    })
+    expect(getSeriesHistory).toHaveBeenCalledWith("mycomic", "123")
+    expect(sendMessage.mock.calls[0]?.[0]).toMatchObject({
+      type: "OFFSCREEN_FETCH_COVER_PREVIEW",
+      payload: { integrationId: "mycomic", coverUrl },
+    })
+    getSeriesHistory.mockResolvedValue({
+      downloadedChapters: [
+        { ...source, chapterId: "other", seriesCoverUrl: coverUrl },
+      ],
+    })
+    expect(await service.GET_COVER_PREVIEW(message, sender)).toMatchObject({
+      success: false,
+    })
+    expect(sendMessage).toHaveBeenCalledOnce()
   })
 
   it("allows only the requesting document to cancel and releases admitted work", async () => {

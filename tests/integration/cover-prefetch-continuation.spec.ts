@@ -413,6 +413,7 @@ describe("cover prefetch and chapter processing", () => {
       const historyRepository = {
         getDownloadedChapters: vi.fn(async () => []),
         restoreChapterFromCompletedTask: vi.fn(async () => true),
+        backfillChapterCovers: async () => undefined,
         markChapterAsDownloaded: vi.fn(async () => undefined),
       }
       const finalizationDependencies: DownloadQueueFinalizationDependencies = {

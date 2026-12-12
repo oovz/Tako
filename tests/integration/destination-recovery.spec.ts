@@ -130,6 +130,7 @@ function createRuntime(
       historyRepository: {
         getDownloadedChapters: async () => [],
         restoreChapterFromCompletedTask: async () => true,
+        backfillChapterCovers: async () => undefined,
       },
     }
   )
@@ -165,6 +166,7 @@ function createRuntime(
       historyRepository: {
         getDownloadedChapters: async () => [],
         restoreChapterFromCompletedTask: async () => true,
+        backfillChapterCovers: async () => undefined,
       },
     }
   )

@@ -50,12 +50,15 @@ export function selectHistoryRecord(
   record: DownloadedChapterRecord
 ): DownloadedChapterRecord | undefined {
   if (!existing) return record
-  if (record.saveConfirmedAt === undefined) return undefined
   if (
-    existing.saveConfirmedAt === undefined ||
-    record.downloadedAt > existing.downloadedAt
+    record.saveConfirmedAt !== undefined &&
+    (existing.saveConfirmedAt === undefined ||
+      record.downloadedAt > existing.downloadedAt)
   )
-    return record
+    return {
+      ...record,
+      seriesCoverUrl: record.seriesCoverUrl ?? existing.seriesCoverUrl,
+    }
   return undefined
 }
 

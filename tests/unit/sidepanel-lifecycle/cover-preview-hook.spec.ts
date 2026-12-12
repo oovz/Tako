@@ -3,6 +3,8 @@
 import { act, createElement } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterEach, beforeEach, expect, it, vi } from "vitest"
+import { RecentDownloads } from "@/entrypoints/sidepanel/components/RecentDownloads"
+import type { DownloadedChapterRecord } from "@/src/domain/history/types"
 import { useCoverPreview } from "@/entrypoints/sidepanel/hooks/useCoverPreview"
 import type { CoverPreviewIdentity } from "@/entrypoints/sidepanel/services/cover-preview-loader"
 
@@ -170,4 +172,58 @@ it("keeps the replacement cover ready when another consumer's old shared cover f
   expect(create).toHaveBeenCalledTimes(2)
   expect(send).toHaveBeenCalledTimes(2)
   expect(revoke).not.toHaveBeenCalled()
+})
+
+it("shares a retained series cover with older chapters only on the same site", async () => {
+  const chapter: DownloadedChapterRecord = {
+    siteIntegrationId: "mycomic",
+    seriesId: "123",
+    chapterId: "one",
+    seriesTitle: "Series",
+    title: "First chapter",
+    url: "https://mycomic.com/cn/chapters/1",
+    downloadedAt: 1,
+    format: "cbz",
+  }
+  const covered = {
+    ...chapter,
+    chapterId: "two",
+    downloadedAt: 2,
+    seriesCoverUrl: identity.coverUrl,
+  }
+  const chapters = [
+    covered,
+    chapter,
+    { ...chapter, siteIntegrationId: "mangadex" },
+  ]
+  const render = (visible: boolean) =>
+    act(async () => {
+      root.render(
+        createElement(RecentDownloads, {
+          chapters,
+          visible,
+          onViewHistory: vi.fn(),
+        })
+      )
+    })
+  await render(false)
+  expect(send).not.toHaveBeenCalled()
+  await render(true)
+  const images = Array.from(container.querySelectorAll(".recent-row"), (row) =>
+    row.querySelector("img")?.getAttribute("src")
+  )
+  expect(images).toEqual(["blob:cover", "blob:cover", undefined])
+  expect(send).toHaveBeenCalledExactlyOnceWith({
+    target: "background",
+    type: "GET_COVER_PREVIEW",
+    payload: {
+      requestId: expect.any(String),
+      source: {
+        kind: "history",
+        siteIntegrationId: "mycomic",
+        seriesId: "123",
+        chapterId: "two",
+      },
+    },
+  })
 })

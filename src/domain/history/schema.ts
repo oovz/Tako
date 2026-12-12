@@ -17,6 +17,7 @@ const DownloadedChapterRecordSchema = z.strictObject({
   title: z.string(),
   seriesId: z.string().min(1),
   seriesTitle: z.string(),
+  seriesCoverUrl: z.url({ protocol: /^https$/ }).optional(),
   chapterNumber: z.number().finite().optional(),
   volumeNumber: z.number().finite().optional(),
   downloadedAt: z.number().finite().nonnegative(),

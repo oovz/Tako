@@ -21,17 +21,22 @@ export function awaitWhileActive<T>(
 }
 
 function sourceKey(source: CoverPreviewSource): string {
-  return JSON.stringify(
-    source.kind === "task"
-      ? [source.kind, source.taskId]
-      : [
-          source.kind,
-          source.windowId,
-          source.tabId,
-          source.seriesId,
-          source.seriesRevision,
-        ]
-  )
+  if (source.kind === "task")
+    return JSON.stringify([source.kind, source.taskId])
+  if (source.kind === "history")
+    return JSON.stringify([
+      source.kind,
+      source.siteIntegrationId,
+      source.seriesId,
+      source.chapterId,
+    ])
+  return JSON.stringify([
+    source.kind,
+    source.windowId,
+    source.tabId,
+    source.seriesId,
+    source.seriesRevision,
+  ])
 }
 
 type AuthorizedRequest = {

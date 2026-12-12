@@ -10,49 +10,49 @@ type PreviewState = CoverPreviewResult | { status: "loading" }
 interface SourceFields {
   kind?: CoverPreviewSource["kind"]
   taskId?: string
+  siteIntegrationId?: string
+  chapterId?: string
   tabId?: number
   windowId?: number
   seriesId?: string
   seriesRevision?: number
 }
 
-function sourceFields(source?: CoverPreviewSource): SourceFields {
-  if (source?.kind === "task")
-    return { kind: source.kind, taskId: source.taskId }
-  if (source?.kind === "series") return source
-  return {}
-}
-
-function previewSource(fields: SourceFields): CoverPreviewSource | undefined {
-  const { kind, taskId, tabId, windowId, seriesId, seriesRevision } = fields
-  if (kind === "task" && taskId) return { kind, taskId }
-  if (
-    kind === "series" &&
-    tabId !== undefined &&
-    windowId !== undefined &&
-    seriesId &&
-    seriesRevision !== undefined
-  ) {
-    return { kind, tabId, windowId, seriesId, seriesRevision }
-  }
-}
-
 function usePreviewRequest(identity?: CoverPreviewIdentity) {
   const { integrationId, coverUrl, source: rawSource } = identity ?? {}
-  const { kind, taskId, tabId, windowId, seriesId, seriesRevision } =
-    sourceFields(rawSource)
-  const source = useMemo(
-    () =>
-      previewSource({
-        kind,
-        taskId,
-        tabId,
-        windowId,
-        seriesId,
-        seriesRevision,
-      }),
-    [kind, taskId, tabId, windowId, seriesId, seriesRevision]
-  )
+  const {
+    kind,
+    taskId,
+    siteIntegrationId,
+    chapterId,
+    tabId,
+    windowId,
+    seriesId,
+    seriesRevision,
+  }: SourceFields = rawSource ?? {}
+  const source = useMemo<CoverPreviewSource | undefined>(() => {
+    if (kind === "task" && taskId) return { kind, taskId }
+    if (kind === "history" && siteIntegrationId && seriesId && chapterId)
+      return { kind, siteIntegrationId, seriesId, chapterId }
+    if (
+      kind === "series" &&
+      tabId !== undefined &&
+      windowId !== undefined &&
+      seriesId &&
+      seriesRevision !== undefined
+    ) {
+      return { kind, tabId, windowId, seriesId, seriesRevision }
+    }
+  }, [
+    kind,
+    taskId,
+    siteIntegrationId,
+    chapterId,
+    tabId,
+    windowId,
+    seriesId,
+    seriesRevision,
+  ])
   return useMemo(
     () =>
       integrationId && coverUrl && source

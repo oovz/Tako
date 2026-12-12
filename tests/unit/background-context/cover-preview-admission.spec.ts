@@ -61,6 +61,7 @@ function fixture() {
     ensureRuntimeReady,
     getCurrentSeriesContext,
     queueRepository: { getTask: async () => undefined },
+    historyRepository: { getSeriesHistory: async () => null },
     siteIntegrationEnablementService: {
       getAll: async () => ({ mycomic: true }),
     },

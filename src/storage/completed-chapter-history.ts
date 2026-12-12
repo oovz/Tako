@@ -6,16 +6,20 @@ import {
 import type { DownloadTaskState } from "@/src/domain/queue/state"
 import type { HistoryRepository } from "@/src/storage/history-repository"
 
+export type ChapterHistoryWriter = Pick<
+  HistoryRepository,
+  | "getDownloadedChapters"
+  | "restoreChapterFromCompletedTask"
+  | "backfillChapterCovers"
+>
+
 /**
  * Reconcile chapter history with completed task snapshots and their save evidence.
  * The repository enforces explicit clear cutoffs during each restoration.
  */
 export async function reconcileCompletedChapterHistory(
   tasks: DownloadTaskState[],
-  historyRepository: Pick<
-    HistoryRepository,
-    "getDownloadedChapters" | "restoreChapterFromCompletedTask"
-  >
+  historyRepository: ChapterHistoryWriter
 ): Promise<void> {
   const existing = await historyRepository.getDownloadedChapters()
   const persisted = new Map(
@@ -29,6 +33,7 @@ export async function reconcileCompletedChapterHistory(
     ])
   )
 
+  const coverSources = new Map<string, DownloadedChapterRecord>()
   for (const task of tasks) {
     for (const chapter of task.chapters) {
       if (chapter.status !== "completed") continue
@@ -45,6 +50,7 @@ export async function reconcileCompletedChapterHistory(
         title: chapter.title,
         seriesId: task.mangaId,
         seriesTitle: task.seriesTitle,
+        seriesCoverUrl: task.seriesCoverUrl,
         chapterNumber: chapter.chapterNumber,
         volumeNumber: chapter.volumeNumber,
         downloadedAt: chapter.lastUpdated,
@@ -53,8 +59,17 @@ export async function reconcileCompletedChapterHistory(
         fileSize: 0,
         format: task.settingsSnapshot.archiveFormat,
       }
-      const selected = selectHistoryRecord(persisted.get(key), record)
-      if (!selected) continue
+      const current = persisted.get(key)
+      const selected = selectHistoryRecord(current, record)
+      if (!selected) {
+        if (
+          !current?.seriesCoverUrl &&
+          record.seriesCoverUrl &&
+          record.downloadedAt > (coverSources.get(key)?.downloadedAt ?? 0)
+        )
+          coverSources.set(key, record)
+        continue
+      }
 
       const restored = await historyRepository.restoreChapterFromCompletedTask(
         record,
@@ -63,4 +78,6 @@ export async function reconcileCompletedChapterHistory(
       if (restored) persisted.set(key, selected)
     }
   }
+  if (coverSources.size)
+    await historyRepository.backfillChapterCovers(coverSources)
 }

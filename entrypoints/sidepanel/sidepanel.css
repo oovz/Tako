@@ -1628,11 +1628,7 @@
     --activity-inset: 9px;
   }
   .recent-row {
-    grid-template-columns: minmax(0, 1fr) auto;
     gap: 7px;
-  }
-  .recent-cover {
-    display: none;
   }
   .recent-result-label {
     position: absolute;
@@ -1717,7 +1713,7 @@
     -webkit-line-clamp: unset;
   }
   .recent-row {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 30px minmax(0, 1fr);
   }
   .recent-result:has(svg) {
     display: none;

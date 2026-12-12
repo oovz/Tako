@@ -267,6 +267,7 @@ const backgroundRuntimeHandlers = createBackgroundRuntimeMessageHandlers({
     getCurrentSeriesContext:
       tabContextCache.getCurrentSeriesContext.bind(tabContextCache),
     queueRepository,
+    historyRepository,
     siteIntegrationEnablementService,
     rateLimitService,
     ensureNetworkReady: (integrationId) =>

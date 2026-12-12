@@ -1,4 +1,5 @@
 import type { CurrentSeriesContext } from "./tab-cache"
+import type { HistoryRepository } from "@/src/storage/history-repository"
 import type { QueueRepository } from "@/src/storage/queue-repository"
 import type { SiteIntegrationEnablementService } from "@/src/storage/site-integration-enablement-service"
 import { getDefinition, isEnabled } from "@/src/site-integrations/catalog"
@@ -17,6 +18,7 @@ export interface CoverPreviewDependencies {
     windowId: number
   ) => Promise<CurrentSeriesContext | undefined>
   queueRepository: Pick<QueueRepository, "getTask">
+  historyRepository: Pick<HistoryRepository, "getSeriesHistory">
   siteIntegrationEnablementService: Pick<
     SiteIntegrationEnablementService,
     "getAll"
@@ -59,6 +61,24 @@ class BackgroundCoverPreviewHandlers {
     source: RuntimeMessageRequest<"GET_COVER_PREVIEW">["payload"]["source"]
   ) {
     if (source.kind === "task") return this.resolveTaskCover(source.taskId)
+    if (source.kind === "history") {
+      const history = await this.deps.historyRepository.getSeriesHistory(
+        source.siteIntegrationId,
+        source.seriesId
+      )
+      const chapter = history?.downloadedChapters.find(
+        (record) =>
+          record.siteIntegrationId === source.siteIntegrationId &&
+          record.seriesId === source.seriesId &&
+          record.chapterId === source.chapterId
+      )
+      return chapter?.seriesCoverUrl
+        ? {
+            integrationId: chapter.siteIntegrationId,
+            coverUrl: chapter.seriesCoverUrl,
+          }
+        : undefined
+    }
     const current = await this.deps.getCurrentSeriesContext(
       source.tabId,
       source.windowId

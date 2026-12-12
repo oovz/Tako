@@ -22,6 +22,7 @@ const persistenceMocks = vi.hoisted(() => ({
   ),
   markChapterAsDownloaded: vi.fn(async () => undefined),
   restoreChapterFromCompletedTask: vi.fn(async () => true),
+  backfillChapterCovers: async () => undefined,
 }))
 
 vi.mock("@/entrypoints/background/notification-service", () => ({

@@ -5,6 +5,7 @@ export interface DownloadedChapterRecord {
   title: string
   seriesId: string
   seriesTitle: string
+  seriesCoverUrl?: string
   chapterNumber?: number
   volumeNumber?: number
   downloadedAt: number

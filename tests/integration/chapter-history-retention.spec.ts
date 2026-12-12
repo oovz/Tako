@@ -36,6 +36,8 @@ function task(): DownloadTaskState {
 }
 
 describe("chapter history retention across task removal", () => {
+  const seriesCoverUrl =
+    "https://uploads.mangadex.org/covers/series-1/cover.jpg"
   let stored: Record<string, unknown>
   let history: HistoryRepository
   let queue: QueueRepository
@@ -157,6 +159,7 @@ describe("chapter history retention across task removal", () => {
     try {
       await history.clearAllDownloadHistory()
       const confirmed = task()
+      confirmed.seriesCoverUrl = seriesCoverUrl
       confirmed.chapters[0]!.outputDestination = "fsa"
       confirmed.chapters[0]!.saveConfirmedAt = 200
       stored[LOCAL_STORAGE_KEYS.downloadQueue] = [confirmed]
@@ -167,6 +170,82 @@ describe("chapter history retention across task removal", () => {
       now.mockRestore()
     }
   })
+
+  it("keeps the cover after clearing task history and saving the chapter again without artwork", async () => {
+    const source = { ...task(), seriesCoverUrl }
+    source.chapters[0]!.saveConfirmedAt = 200
+    stored[LOCAL_STORAGE_KEYS.downloadQueue] = [source]
+    await completeTask()
+    failHistory = true
+    await queue.clearTerminalHistory()
+    const cold = new HistoryRepository()
+    const [chapter] = await cold.getDownloadedChapters()
+    expect(chapter).toMatchObject({ seriesCoverUrl, saveConfirmedAt: 200 })
+
+    failHistory = false
+    const newer = task()
+    newer.chapters[0]!.lastUpdated = 300
+    newer.chapters[0]!.saveConfirmedAt = 300
+    await reconcileCompletedChapterHistory([newer], cold)
+    expect(await new HistoryRepository().getDownloadedChapters()).toMatchObject(
+      [{ seriesCoverUrl, saveConfirmedAt: 300 }]
+    )
+  })
+
+  it("does not copy a cover from before a history clear onto a later save", async () => {
+    const clock = vi.spyOn(Date, "now").mockReturnValue(250)
+    try {
+      await history.clearAllDownloadHistory()
+    } finally {
+      clock.mockRestore()
+    }
+    const newer = task()
+    newer.chapters[0].lastUpdated = 300
+    newer.chapters[0].saveConfirmedAt = 300
+    await reconcileCompletedChapterHistory([newer], history)
+    failHistory = true
+    await reconcileCompletedChapterHistory(
+      [{ ...task(), seriesCoverUrl }],
+      history
+    )
+    const [saved] = await new HistoryRepository().getDownloadedChapters()
+    expect(saved.saveConfirmedAt).toBe(300)
+    expect(saved.seriesCoverUrl).toBeUndefined()
+  })
+
+  it.each([undefined, 200])(
+    "backfills the cover once without replacing chapter metadata or save evidence (%s)",
+    async (saveConfirmedAt) => {
+      const existing = {
+        siteIntegrationId: "mangadex",
+        seriesId: "series-1",
+        seriesTitle: "Series",
+        chapterId: "chapter-1",
+        title: "Previously processed",
+        url: "https://mangadex.org/chapter/chapter-1",
+        downloadedAt: 200,
+        saveConfirmedAt,
+        format: "zip" as const,
+        fileSize: 42,
+        filePath: "saved.zip",
+      }
+      await history.markChapterAsDownloaded(existing)
+      const second = { ...existing, chapterId: "chapter-2" }
+      await history.markChapterAsDownloaded(second)
+      const source = { ...task(), seriesCoverUrl }
+      source.chapters[0]!.saveConfirmedAt = saveConfirmedAt
+      source.chapters.push({ ...source.chapters[0], id: second.chapterId })
+      vi.mocked(chrome.storage.local.set).mockClear()
+      await reconcileCompletedChapterHistory([source], history)
+      expect(chrome.storage.local.set).toHaveBeenCalledOnce()
+      failHistory = true
+      await reconcileCompletedChapterHistory([source], history)
+      expect(await new HistoryRepository().getDownloadedChapters()).toEqual([
+        { ...existing, seriesCoverUrl },
+        { ...second, seriesCoverUrl },
+      ])
+    }
+  )
 
   it("preserves the last confirmed source when newer retained work has no save proof", async () => {
     const confirmed = {

@@ -1,20 +1,19 @@
-import { reconcileCompletedChapterHistory } from "@/src/storage/completed-chapter-history"
+import {
+  type ChapterHistoryWriter,
+  reconcileCompletedChapterHistory,
+} from "@/src/storage/completed-chapter-history"
 import logger from "@/src/runtime/logger"
 import type { DispatchLeaseAuthority } from "@/src/domain/queue/state"
 import type { QueueRepository } from "@/src/storage/queue-repository"
 import { areNotificationsEnabled } from "@/entrypoints/background/notification-preferences"
 import { getNotificationService } from "@/entrypoints/background/notification-service"
 import type { SettingsRepository } from "@/src/storage/settings-repository"
-import type { HistoryRepository } from "@/src/storage/history-repository"
 import type { DownloadTaskState } from "@/src/domain/queue/state"
 import type { ChapterDispatchOutcome } from "@/src/domain/queue/task-lifecycle"
 
 export interface DownloadQueueFinalizationDependencies {
   settingsRepository: Pick<SettingsRepository, "getSettings">
-  historyRepository: Pick<
-    HistoryRepository,
-    "getDownloadedChapters" | "restoreChapterFromCompletedTask"
-  >
+  historyRepository: ChapterHistoryWriter
 }
 
 export async function finalizeDownloadTaskAfterDispatch(input: {

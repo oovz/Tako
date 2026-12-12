@@ -49,6 +49,7 @@ const finalizationDependencies = {
   historyRepository: {
     getDownloadedChapters: vi.fn(async () => []),
     restoreChapterFromCompletedTask: vi.fn(async () => true),
+    backfillChapterCovers: async () => undefined,
   },
 } satisfies DownloadQueueFinalizationDependencies
 
