@@ -33,7 +33,8 @@ describe("i18n infrastructure", () => {
       expect(t("common_cancel")).toBe("Cancel")
     })
 
-    it("returns the key as fallback when message is not found", () => {
+    it("returns the key when chrome.i18n returns an empty message", () => {
+      vi.stubGlobal("chrome", { i18n: { getMessage: () => "" } })
       expect(t("nonexistent_key")).toBe("nonexistent_key")
     })
 
@@ -48,19 +49,6 @@ describe("i18n infrastructure", () => {
 
     it("handles single string substitution", () => {
       expect(t("sidepanel_chaptersCount", "42")).toBe("42 Chapters")
-    })
-
-    it.each(["$$", "$&", "$`", "$'"])(
-      "preserves literal substitution %s",
-      (value) => {
-        expect(t("sidepanel_chaptersCount", value)).toBe(`${value} Chapters`)
-      }
-    )
-
-    it("does not expand placeholders inside substitutions", () => {
-      expect(t("options_chaptersCount", ["$TOTAL$", "10"])).toBe(
-        "$TOTAL$/10 chapters"
-      )
     })
   })
 
@@ -116,11 +104,7 @@ describe("i18n infrastructure", () => {
   })
 
   describe("manual UI language", () => {
-    it("loads the persisted Korean preference and substitutes its packaged messages", async () => {
-      const settings = parseSettingsDocument({
-        ...DEFAULT_SETTINGS,
-        uiLanguage: "ko",
-      })
+    function stubPackagedCatalogFetch() {
       const fetchMock = vi.fn(async (url: string) => {
         const pathname = new URL(url).pathname
         const content = await readFile(
@@ -135,6 +119,27 @@ describe("i18n infrastructure", () => {
           getURL: (path: string) => `chrome-extension://test/${path}`,
         },
       })
+      return fetchMock
+    }
+
+    it("preserves literal dollar signs and placeholders in substitutions", async () => {
+      stubPackagedCatalogFetch()
+      await applyUiLanguagePreference("en")
+
+      for (const value of ["$$", "$&", "$`", "$'"]) {
+        expect(t("sidepanel_chaptersCount", value)).toBe(`${value} Chapters`)
+      }
+      expect(t("options_chaptersCount", ["$TOTAL$", "10"])).toBe(
+        "$TOTAL$/10 chapters"
+      )
+    })
+
+    it("loads the persisted Korean preference and substitutes its packaged messages", async () => {
+      const settings = parseSettingsDocument({
+        ...DEFAULT_SETTINGS,
+        uiLanguage: "ko",
+      })
+      const fetchMock = stubPackagedCatalogFetch()
 
       await applyUiLanguagePreference(settings.uiLanguage)
 

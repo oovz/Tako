@@ -9,12 +9,8 @@ import { createTaskSettingsSnapshot } from "@/src/runtime/settings-snapshot"
 import { LOCAL_STORAGE_KEYS } from "@/src/runtime/storage-keys"
 import { QueueRepository } from "@/src/storage/queue-repository"
 import { QueueProjectionService } from "@/src/storage/queue-projection-service"
-import type {
-  DownloadTaskState,
-  QueueTaskSummary,
-} from "@/src/domain/queue/state"
+import type { DownloadTaskState } from "@/src/domain/queue/state"
 import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
-import { getRetryAvailability } from "@/entrypoints/sidepanel/components/CommandCenterQueue"
 import { SettingsRepository } from "@/src/storage/settings-repository"
 import type { MangaPageState } from "@/src/types/tab-state"
 
@@ -127,24 +123,6 @@ function makeStartContext(
   }
 }
 
-function makeQueueTask(overrides: Partial<QueueTaskSummary>): QueueTaskSummary {
-  return {
-    destination: { kind: "downloads-api" },
-    id: "task-1",
-    seriesKey: "mangadex#manga-123",
-    seriesTitle: "Series 1",
-    siteIntegration: "mangadex",
-    status: "partial_success",
-    chapters: { total: 3, completed: 2, unsuccessful: 1 },
-    timestamps: { created: Date.now(), completed: Date.now() },
-    failureCategory: undefined,
-    isRetried: false,
-    isRetryTask: false,
-    lastSuccessfulDownloadId: undefined,
-    ...overrides,
-  }
-}
-
 describe("multi-task same-series runtime behavior", () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -186,24 +164,5 @@ describe("multi-task same-series runtime behavior", () => {
     expect(createdTask.chapters.map((chapter) => chapter.url)).toEqual([
       "https://example.com/ch-1",
     ])
-  })
-
-  it("keeps retry available for partial-success tasks even when same-series task exists", () => {
-    const task = makeQueueTask({ status: "partial_success", isRetried: false })
-
-    const result = getRetryAvailability(task, true)
-
-    expect(result).toEqual({ canRetryFailed: true, retryBlockedMessage: null })
-  })
-
-  it("still reports non-retryable when task has no failed chapters", () => {
-    const task = makeQueueTask({
-      chapters: { total: 3, completed: 3, unsuccessful: 0 },
-    })
-
-    const result = getRetryAvailability(task, true)
-
-    expect(result.canRetryFailed).toBe(false)
-    expect(result.retryBlockedMessage).toBeNull()
   })
 })

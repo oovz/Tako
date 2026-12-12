@@ -8,8 +8,11 @@ import {
 } from "@/entrypoints/sidepanel/hooks/useChapterSelections"
 
 describe("useChapterSelections helpers", () => {
-  it("builds stable series key from site and series ids", () => {
+  it("builds a stable key from the site and series IDs", () => {
     expect(buildSeriesKey("mangadex", "series-1")).toBe("mangadex#series-1")
+    expect(buildSeriesKey("mangadex", "mangadex:abc")).toBe(
+      "mangadex#mangadex:abc"
+    )
     expect(buildSeriesKey(undefined, "series-1")).toBeUndefined()
     expect(buildSeriesKey("mangadex", undefined)).toBeUndefined()
   })
@@ -31,19 +34,19 @@ describe("useChapterSelections helpers", () => {
     ])
   })
 
-  it("deduplicates and preserves insertion order for a series selection set", () => {
+  it("deduplicates chapter IDs without trimming or reordering them", () => {
     const selections = setSelectionsForSeries({}, "mangadex#series-1", [
       "a",
       "b",
       "a",
-      "c",
+      "  ",
       "b",
     ])
 
     expect(getSelectionsForSeries(selections, "mangadex#series-1")).toEqual([
       "a",
       "b",
-      "c",
+      "  ",
     ])
   })
 

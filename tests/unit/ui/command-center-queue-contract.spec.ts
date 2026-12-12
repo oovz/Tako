@@ -49,6 +49,7 @@ describe("CommandCenterQueue retry availability policy", () => {
     const result = getRetryAvailability(task, true)
 
     expect(result.canRetryFailed).toBe(false)
+    expect(result.retryBlockedMessage).toBeNull()
   })
 
   it("blocks retry when no retry handler is available", () => {

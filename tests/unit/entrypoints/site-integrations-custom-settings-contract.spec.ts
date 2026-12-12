@@ -99,7 +99,7 @@ describe("Site integration custom settings contract", () => {
     expect(html).toContain("Image quality")
   })
 
-  it("renders the Site Integrations tab from manifest data before registry initialization", () => {
+  it("renders integration cards and contributors from the manifest before registry initialization", () => {
     const html = renderToStaticMarkup(
       React.createElement(SiteIntegrationsTab, {
         overrides: {},
@@ -114,6 +114,7 @@ describe("Site integration custom settings contract", () => {
 
     expect(html).toContain('data-testid="site-integration-card-mangadex"')
     expect(html).toContain('data-testid="site-integration-card-readmanga"')
+    expect(html).toContain("Contributor: TMD Team")
     expect(html).not.toContain("v1.0.0")
   })
 
@@ -159,21 +160,5 @@ describe("Site integration custom settings contract", () => {
     )
 
     expect(html).toContain("Contributors: Alice, Bob, Charlie")
-  })
-
-  it("renders contributors from manifest when rendering SiteIntegrationsTab", () => {
-    const html = renderToStaticMarkup(
-      React.createElement(SiteIntegrationsTab, {
-        overrides: {},
-        siteIntegrationEnablement: {},
-        globalSettings: DEFAULT_SETTINGS,
-        siteIntegrationSettingsByIntegration: {},
-        onSiteIntegrationSettingsChange: vi.fn(),
-        onSiteIntegrationEnablementChange: vi.fn(),
-        onChange: vi.fn(),
-      })
-    )
-
-    expect(html).toContain("Contributor: TMD Team")
   })
 })

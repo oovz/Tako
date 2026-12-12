@@ -24,24 +24,7 @@ describe("options save reconciliation", () => {
     })
   })
 
-  it("clears transient draft state when nothing changed during the save", () => {
-    const submitted = { settings: { archiveFormat: "zip" } }
-
-    expect(
-      reconcileOptionsSave({
-        submitted,
-        persisted: submitted,
-        submittedRevision: 7,
-        currentRevision: 7,
-      })
-    ).toEqual({
-      saved: submitted,
-      clearTransientDraft: true,
-      hasUnsavedChanges: false,
-    })
-  })
-
-  it("uses the authoritative normalized persistence result as the saved baseline", () => {
+  it("saves the normalized result and clears the draft when its revision is unchanged", () => {
     type SavedSettings = {
       retries: number
       customDirectoryHandleId: string | null

@@ -106,7 +106,7 @@ describe("resolveDownloadSeriesIdentity", () => {
 })
 
 describe("buildStartDownloadMessage", () => {
-  it("sends only the source tab, current revision, and selected IDs", () => {
+  it("sends the source context and selected chapter IDs in selection order", () => {
     const message = buildStartDownloadMessage({
       windowId: 11,
       tabId: 321,
@@ -114,7 +114,7 @@ describe("buildStartDownloadMessage", () => {
       siteIntegrationId: "mangadex",
       seriesId: "series-1",
       seriesRevision: 7,
-      selectedChapterIds: ["chapter-1"],
+      selectedChapterIds: ["chapter-2", "chapter-1"],
     })
 
     expect(message).toEqual({
@@ -129,7 +129,7 @@ describe("buildStartDownloadMessage", () => {
         siteIntegrationId: "mangadex",
         seriesId: "series-1",
         seriesRevision: 7,
-        selectedChapterIds: ["chapter-1"],
+        selectedChapterIds: ["chapter-2", "chapter-1"],
       },
     })
   })
@@ -146,23 +146,6 @@ describe("buildStartDownloadMessage", () => {
     })
 
     expect(message.payload.sourceTabId).toBe(0)
-  })
-
-  it("preserves selected ID order", () => {
-    const message = buildStartDownloadMessage({
-      windowId: 11,
-      tabId: 321,
-      sourceUrl: "https://mangadex.org/title/series-1",
-      siteIntegrationId: "mangadex",
-      seriesId: "series-1",
-      seriesRevision: 2,
-      selectedChapterIds: ["chapter-2", "chapter-1"],
-    })
-
-    expect(message.payload.selectedChapterIds).toEqual([
-      "chapter-2",
-      "chapter-1",
-    ])
   })
 })
 

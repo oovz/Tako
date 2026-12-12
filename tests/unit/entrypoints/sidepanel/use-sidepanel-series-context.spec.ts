@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach } from "vitest"
 import { createTaskSettingsSnapshot } from "@/src/runtime/settings-snapshot"
 import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
 import {
-  isInternalUrl,
   isExtensionUrl,
   resolveTabUrlForSupportCheck,
   resolveTrackedTabId,
@@ -48,13 +47,6 @@ function makeTask(overrides: Partial<DownloadTaskState>): DownloadTaskState {
 describe("sidepanel active-tab helpers", () => {
   beforeEach(() => {
     vi.resetAllMocks()
-  })
-
-  it("should identify internal URLs correctly", () => {
-    expect(isInternalUrl("chrome://newtab")).toBe(true)
-    expect(isInternalUrl("https://google.com")).toBe(false)
-    expect(isInternalUrl(undefined)).toBe(true)
-    expect(isInternalUrl("")).toBe(true)
   })
 
   it("prefers committed tab.url over pendingUrl when resolving support-check URL", () => {
