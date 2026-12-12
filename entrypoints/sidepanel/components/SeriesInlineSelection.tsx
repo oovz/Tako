@@ -347,6 +347,7 @@ export function SeriesInlineSelection({
         </div>
         {body && (
           <SelectionReview
+            siteId={data.siteId}
             container={body}
             ids={reviewIds}
             chapters={allChapters}

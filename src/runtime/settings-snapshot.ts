@@ -10,6 +10,13 @@ type SitePolicyDefaults = {
   chapter?: Partial<ExtensionSettings["globalPolicy"]["chapter"]>
 }
 
+export function resolveArchiveFormat(
+  settings: ExtensionSettings,
+  siteOverride: SiteOverrideRecord | undefined
+): TaskSettingsSnapshot["archiveFormat"] {
+  return siteOverride?.outputFormat ?? settings.downloads.defaultFormat
+}
+
 function resolveImagePolicy(
   settings: ExtensionSettings,
   siteOverride: SiteOverrideRecord | undefined,
@@ -83,8 +90,7 @@ export function createTaskSettingsSnapshot(
   } = options
   return {
     ...captureDestination(canonicalSettings),
-    archiveFormat:
-      siteOverride?.outputFormat ?? canonicalSettings.downloads.defaultFormat,
+    archiveFormat: resolveArchiveFormat(canonicalSettings, siteOverride),
     conflictPolicy: canonicalSettings.downloads.conflictPolicy,
     pathTemplate:
       siteOverride?.pathTemplate ?? canonicalSettings.downloads.pathTemplate,

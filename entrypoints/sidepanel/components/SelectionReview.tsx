@@ -5,15 +5,32 @@ import { useVirtualizer } from "@tanstack/react-virtual"
 import { SelectionChapterRow } from "./ChapterSelector"
 import { t } from "@/src/runtime/i18n"
 import { tBrowser } from "@/src/runtime/browser-i18n"
+import { resolveArchiveFormat } from "@/src/runtime/settings-snapshot"
 import { LOCAL_STORAGE_KEYS } from "@/src/runtime/storage-keys"
+import { isRecord } from "@/src/shared/type-guards"
+import {
+  parseSiteOverridesDocument,
+  SITE_OVERRIDES_STORAGE_KEY,
+} from "@/src/storage/site-overrides-service"
 import { parseSettingsDocument } from "@/src/domain/settings/schema"
 import { useChromeStorageValue } from "@/src/ui/shared/hooks/useChromeStorageValue"
 import type { SidePanelChapter } from "../types"
 
-const parseDefaults = (value: unknown) =>
-  value === undefined ? null : parseSettingsDocument(value)
+function parseReviewSettings(value: unknown) {
+  if (!isRecord(value) || !Object.hasOwn(value, LOCAL_STORAGE_KEYS.settings))
+    return null
+  return {
+    settings: parseSettingsDocument(value[LOCAL_STORAGE_KEYS.settings]),
+    overrides: parseSiteOverridesDocument(
+      Object.hasOwn(value, SITE_OVERRIDES_STORAGE_KEY)
+        ? value[SITE_OVERRIDES_STORAGE_KEY]
+        : {}
+    ),
+  }
+}
 
 export function SelectionReview({
+  siteId,
   ids,
   container,
   chapters,
@@ -24,6 +41,7 @@ export function SelectionReview({
   onClear,
   trigger,
 }: {
+  siteId: string | undefined
   ids: string[] | null
   container: HTMLElement
   chapters: SidePanelChapter[]
@@ -34,12 +52,16 @@ export function SelectionReview({
   onClear: () => void
   trigger: RefObject<HTMLButtonElement | null>
 }) {
-  const { value: settings, status } = useChromeStorageValue({
+  const { value: config, status } = useChromeStorageValue({
     areaName: "local",
-    key: LOCAL_STORAGE_KEYS.settings,
+    key: [LOCAL_STORAGE_KEYS.settings, SITE_OVERRIDES_STORAGE_KEY],
     initialValue: null,
-    parse: parseDefaults,
+    parse: parseReviewSettings,
   })
+  const format =
+    config && siteId
+      ? resolveArchiveFormat(config.settings, config.overrides[siteId])
+      : null
   const heading = useRef<HTMLHeadingElement>(null)
   const selected = chapters.filter((chapter) => chapter.selected).length
   const included = new Set(ids ?? [])
@@ -123,14 +145,14 @@ export function SelectionReview({
                 </button>
               </Dialog.Close>
             </div>
-            {settings && status === "ready" && (
+            {config && format && status === "ready" && (
               <p className="review-target">
-                {settings.downloads.defaultFormat === "none"
+                {format === "none"
                   ? t("sidepanel_images")
-                  : settings.downloads.defaultFormat.toUpperCase()}
+                  : format.toUpperCase()}
                 {" · "}
                 {!import.meta.env.FIREFOX &&
-                settings.downloads.destination === "file-system-access"
+                config.settings.downloads.destination === "file-system-access"
                   ? t("sidepanel_selectedFolder")
                   : tBrowser("sidepanel_chromeDownloads")}
               </p>

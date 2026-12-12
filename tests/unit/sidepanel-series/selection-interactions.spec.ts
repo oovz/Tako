@@ -2,6 +2,20 @@
 import { act, createElement, useState } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import {
+  buildStartDownloadTask,
+  loadStartDownloadSettingsInputs,
+} from "@/entrypoints/background/download-queue-enqueue"
+import { createDefaultSettings } from "@/src/domain/settings/defaults"
+import {
+  SettingsRepository,
+  SETTINGS_STORAGE_KEY,
+} from "@/src/storage/settings-repository"
+import { SiteIntegrationSettingsService } from "@/src/storage/site-integration-settings-service"
+import {
+  SiteOverridesService,
+  SITE_OVERRIDES_STORAGE_KEY,
+} from "@/src/storage/site-overrides-service"
 import { SeriesInlineSelection } from "@/entrypoints/sidepanel/components/SeriesInlineSelection"
 import type { ChapterSelectionsBySeries } from "@/entrypoints/sidepanel/hooks/useChapterSelections"
 import type { InlineSelectionPresentationBySeries } from "@/entrypoints/sidepanel/types"
@@ -147,6 +161,92 @@ describe("mounted series selection", () => {
       container.querySelector('[aria-label="Chapter one"]')?.closest("[inert]")
     ).not.toBeNull()
     expect(presentation["mangadex#one"].collapsedGroupIds).toEqual(["volume-1"])
+  })
+
+  it("shows the queued format when switching sites and clearing an override during review", async () => {
+    type Listener = Parameters<typeof chrome.storage.onChanged.addListener>[0]
+    const listeners = new Set<Listener>()
+    const local: Record<string, unknown> = {
+      [SETTINGS_STORAGE_KEY]: createDefaultSettings(),
+      [SITE_OVERRIDES_STORAGE_KEY]: { mangadex: { outputFormat: "none" } },
+    }
+    Object.assign(chrome.storage, {
+      local: {
+        get: async (keys: string | string[]) =>
+          Object.fromEntries(
+            [keys]
+              .flat()
+              .filter((key) => Object.hasOwn(local, key))
+              .map((key) => [key, local[key]])
+          ),
+      },
+      onChanged: {
+        addListener: (listener: Listener) => listeners.add(listener),
+        removeListener: (listener: Listener) => listeners.delete(listener),
+      },
+    })
+    async function updateLocal(key: string, newValue: unknown) {
+      local[key] = newValue
+      await act(async () =>
+        listeners.forEach((listener) =>
+          listener({ [key]: { newValue } }, "local")
+        )
+      )
+    }
+    const deps = {
+      settingsRepository: new SettingsRepository(),
+      siteOverridesService: new SiteOverridesService(),
+      siteIntegrationSettingsService: new SiteIntegrationSettingsService(),
+    }
+    const mangaDex = series()
+    const pixiv = series({
+      siteId: "pixiv-comic",
+      mangaState: { ...mangaDex.mangaState!, siteIntegrationId: "pixiv-comic" },
+    })
+    async function expectTarget(
+      data: SidepanelSeriesContextData,
+      format: string,
+      label: string
+    ) {
+      const context = data.mangaState!
+      const task = buildStartDownloadTask({
+        context,
+        selectedChapters: [context.chapters[0]],
+        settingsInputs: await loadStartDownloadSettingsInputs(
+          context.siteIntegrationId,
+          deps
+        ),
+        taskId: "reviewed",
+        now: 1,
+      })
+      expect(task.settingsSnapshot.archiveFormat).toBe(format)
+      expect(
+        container.querySelector('[role="dialog"] .review-target')?.textContent
+      ).toBe(label + " · Browser Downloads")
+    }
+
+    await render(mangaDex)
+    await click(checkbox("Chapter one"))
+    await click(button("Review selection"))
+    await expectTarget(mangaDex, "none", "Images")
+
+    await click(button("Close review"))
+    await render(pixiv)
+    await click(checkbox("Chapter one"))
+    await click(button("Review selection"))
+    await expectTarget(pixiv, "cbz", "CBZ")
+
+    await click(button("Close review"))
+    await render(mangaDex)
+    await click(button("Review selection"))
+    await expectTarget(mangaDex, "none", "Images")
+    await updateLocal(SITE_OVERRIDES_STORAGE_KEY, {})
+    await expectTarget(mangaDex, "cbz", "CBZ")
+
+    const settings = createDefaultSettings()
+    settings.downloads.defaultFormat = "zip"
+    await updateLocal(SETTINGS_STORAGE_KEY, settings)
+    await expectTarget(mangaDex, "zip", "ZIP")
   })
 
   it("shows a rejected enqueue inside the review sheet without losing its choices", async () => {
