@@ -88,6 +88,41 @@ describe("chapter history retention across task removal", () => {
     ).toMatchObject({ finalized: true, finalStatus: "completed" })
   }
 
+  it("skips equal and older confirmed chapters, including those just restored", async () => {
+    function confirmed(id: string, lastUpdated: number): DownloadTaskState {
+      const source = task()
+      source.id = id
+      source.chapters[0].lastUpdated = lastUpdated
+      source.chapters[0].saveConfirmedAt = lastUpdated - 1
+      source.chapters[0].outputDestination = "downloads-api"
+      return source
+    }
+
+    await reconcileCompletedChapterHistory(
+      [confirmed("original", 200)],
+      history
+    )
+    const restore = vi.spyOn(history, "restoreChapterFromCompletedTask")
+    await reconcileCompletedChapterHistory(
+      [
+        confirmed("same", 200),
+        confirmed("older", 100),
+        confirmed("newer", 300),
+        confirmed("duplicate", 300),
+      ],
+      history
+    )
+    expect(restore).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ downloadedAt: 300, saveConfirmedAt: 299 }),
+      300
+    )
+    await expect(
+      new HistoryRepository().getDownloadedChapters()
+    ).resolves.toMatchObject([
+      { chapterId: "chapter-1", downloadedAt: 300, saveConfirmedAt: 299 },
+    ])
+  })
+
   it("promotes older processed history only from a later confirmed save", async () => {
     const earlier = task()
     earlier.chapters[0]!.lastUpdated = 50

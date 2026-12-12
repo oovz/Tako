@@ -6,6 +6,7 @@ import {
   clearAll,
   clearSeries,
   removeChapter,
+  selectHistoryRecord,
 } from "@/src/domain/history/cleanup-policy"
 import {
   cloneHistoryAggregate,
@@ -33,11 +34,11 @@ function parseStoredHistory(stored: Record<string, unknown>): HistoryAggregate {
   return parseHistoryAggregate(document)
 }
 
-function canAcceptRecord(
+function selectRecordForWrite(
   aggregate: HistoryAggregate,
   record: DownloadedChapterRecord,
   sourceLastUpdated: number
-): boolean {
+): DownloadedChapterRecord | undefined {
   const seriesKey = `${record.siteIntegrationId}#${record.seriesId}`
   const chapterKey = composeDownloadedChapterKey(
     record.siteIntegrationId,
@@ -49,7 +50,7 @@ function canAcceptRecord(
     aggregate.clearCutoffs.bySeries[seriesKey] ?? 0,
     aggregate.clearCutoffs.byChapter[chapterKey] ?? 0
   )
-  if (sourceLastUpdated <= clearedAt) return false
+  if (sourceLastUpdated <= clearedAt) return undefined
   const existing = aggregate.downloadedChapters.find(
     (candidate) =>
       composeDownloadedChapterKey(
@@ -58,12 +59,7 @@ function canAcceptRecord(
         candidate.chapterId
       ) === chapterKey
   )
-  if (!existing) return true
-  if (record.saveConfirmedAt === undefined) return false
-  return (
-    existing.saveConfirmedAt === undefined ||
-    record.downloadedAt > existing.downloadedAt
-  )
+  return selectHistoryRecord(existing, record)
 }
 
 export class HistoryRepository {
@@ -103,21 +99,27 @@ export class HistoryRepository {
   async markChapterAsDownloaded(
     record: DownloadedChapterRecord
   ): Promise<void> {
-    await this.mutations.run(async () => {
-      const aggregate = await this.loadAggregate()
-      if (canAcceptRecord(aggregate, record, record.downloadedAt)) {
-        await this.persist(addOrReplaceRecord(aggregate, record))
-      }
-    })
+    await this.saveRecord(record, record.downloadedAt)
   }
   async restoreChapterFromCompletedTask(
     record: DownloadedChapterRecord,
     sourceLastUpdated: number
   ): Promise<boolean> {
+    return this.saveRecord(record, sourceLastUpdated)
+  }
+  private async saveRecord(
+    record: DownloadedChapterRecord,
+    sourceLastUpdated: number
+  ): Promise<boolean> {
     return this.mutations.run(async () => {
       const aggregate = await this.loadAggregate()
-      if (!canAcceptRecord(aggregate, record, sourceLastUpdated)) return false
-      await this.persist(addOrReplaceRecord(aggregate, record))
+      const selected = selectRecordForWrite(
+        aggregate,
+        record,
+        sourceLastUpdated
+      )
+      if (!selected) return false
+      await this.persist(addOrReplaceRecord(aggregate, selected))
       return true
     })
   }

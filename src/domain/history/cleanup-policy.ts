@@ -45,6 +45,20 @@ export function rebuildSeriesHistory(
   return histories
 }
 
+export function selectHistoryRecord(
+  existing: DownloadedChapterRecord | undefined,
+  record: DownloadedChapterRecord
+): DownloadedChapterRecord | undefined {
+  if (!existing) return record
+  if (record.saveConfirmedAt === undefined) return undefined
+  if (
+    existing.saveConfirmedAt === undefined ||
+    record.downloadedAt > existing.downloadedAt
+  )
+    return record
+  return undefined
+}
+
 export function addOrReplaceRecord(
   aggregate: HistoryAggregate,
   record: DownloadedChapterRecord
