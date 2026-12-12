@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test"
 import { test, expect } from "./fixtures/extension"
 import {
   openSidepanelHarness,
@@ -23,6 +24,22 @@ const author =
   "Aya Mori and Haruka Kazehaya-Matsumoto, with illustrations by the Observatory Studio"
 const chapterTitle =
   "A Storm in Blue and the Letter the Lighthouse Keeper Never Sent"
+
+async function waitForPanelMotion(sp: Page) {
+  await expect
+    .poll(() =>
+      sp.evaluate(
+        () =>
+          document
+            .getAnimations()
+            .filter(
+              (animation) =>
+                animation.playState === "running" || animation.pending
+            ).length
+      )
+    )
+    .toBe(0)
+}
 
 test("manages queued tasks, chapter selection, and history at supported panel widths", async ({
   context,
@@ -117,7 +134,15 @@ test("manages queued tasks, chapter selection, and history at supported panel wi
   )
 
   const waitingRows = sp.locator('[data-queued="true"]')
-  const draggedId = await waitingRows.first().getAttribute("data-task-id")
+  // Undo commits before its feedback and row transitions finish. Measure
+  // the drag target after the restored row is in its final position.
+  await expect(waitingRows.first()).toHaveAttribute(
+    "data-task-id",
+    "review-queued-1"
+  )
+  await expect(sp.locator(".queue-undo")).toHaveCount(0)
+  await waitForPanelMotion(sp)
+  const draggedId = "review-queued-1"
   const targetId = await waitingRows.nth(2).getAttribute("data-task-id")
   const targetBounds = await waitingRows.nth(2).boundingBox()
   await waitingRows
@@ -132,7 +157,7 @@ test("manages queued tasks, chapter selection, and history at supported panel wi
     const ids = state.downloadQueue
       .filter((task) => task.status === "queued")
       .map((task) => task.id)
-    return ids.indexOf(draggedId!) === ids.indexOf(targetId!) + 1
+    return ids.indexOf(draggedId) === ids.indexOf(targetId!) + 1
   })
 
   for (const width of [200, 360, 480]) {
@@ -144,19 +169,7 @@ test("manages queued tasks, chapter selection, and history at supported panel wi
           .evaluate((root) => root.scrollWidth <= root.clientWidth)
       )
       .toBe(true)
-    await expect
-      .poll(() =>
-        sp.evaluate(
-          () =>
-            document
-              .getAnimations()
-              .filter(
-                (animation) =>
-                  animation.playState === "running" || animation.pending
-              ).length
-        )
-      )
-      .toBe(0)
+    await waitForPanelMotion(sp)
   }
   const mangaUrl = buildMangadexUrl(
     "/title/" + MANGADEX_ORDER_TEST_SERIES_ID + "/review"
@@ -203,19 +216,7 @@ test("manages queued tasks, chapter selection, and history at supported panel wi
           .evaluate((root) => root.scrollWidth <= root.clientWidth)
       )
       .toBe(true)
-    await expect
-      .poll(() =>
-        sp.evaluate(
-          () =>
-            document
-              .getAnimations()
-              .filter(
-                (animation) =>
-                  animation.playState === "running" || animation.pending
-              ).length
-        )
-      )
-      .toBe(0)
+    await waitForPanelMotion(sp)
     if (width === 200) {
       await sp.getByRole("button", { name: "More details" }).click()
       await expect(sp.getByText(author, { exact: true })).toBeVisible()
@@ -310,19 +311,7 @@ test("manages queued tasks, chapter selection, and history at supported panel wi
   await sp.getByRole("tab", { name: "Recent" }).click()
   await expect(sp.locator(".recent-row")).toHaveCount(20)
   await expect(sp.locator(".recent-row").first()).toContainText("MangaDex")
-  await expect
-    .poll(() =>
-      sp.evaluate(
-        () =>
-          document
-            .getAnimations()
-            .filter(
-              (animation) =>
-                animation.playState === "running" || animation.pending
-            ).length
-      )
-    )
-    .toBe(0)
+  await waitForPanelMotion(sp)
   const optionsOpened = context.waitForEvent("page")
   await sp.getByRole("button", { name: "View history in Options" }).click()
   const options = await optionsOpened
