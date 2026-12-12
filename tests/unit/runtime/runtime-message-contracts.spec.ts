@@ -128,33 +128,23 @@ describe("runtime message registry", () => {
     ).toBe(false)
   })
 
-  it("requires a literal target and rejects unknown envelope fields", () => {
+  it("requires the exact OPEN_OPTIONS envelope", () => {
     const schema = runtimeMessageRegistry.OPEN_OPTIONS.request
+    const request = { target: "background", type: "OPEN_OPTIONS", payload: {} }
 
+    expect(schema.safeParse(request).success).toBe(true)
     expect(
       schema.safeParse({ target: "background", type: "OPEN_OPTIONS" }).success
     ).toBe(false)
     expect(
-      schema.safeParse({
-        target: "background",
-        type: "OPEN_OPTIONS",
-        payload: {},
-      }).success
-    ).toBe(true)
-    expect(schema.safeParse({ type: "OPEN_OPTIONS" }).success).toBe(false)
-    expect(
-      schema.safeParse({
-        target: "offscreen",
-        type: "OPEN_OPTIONS",
-      }).success
+      schema.safeParse({ type: "OPEN_OPTIONS", payload: {} }).success
     ).toBe(false)
-    expect(
-      schema.safeParse({
-        target: "background",
-        type: "OPEN_OPTIONS",
-        protocolVersion: 1,
-      }).success
-    ).toBe(false)
+    expect(schema.safeParse({ ...request, target: "offscreen" }).success).toBe(
+      false
+    )
+    expect(schema.safeParse({ ...request, protocolVersion: 1 }).success).toBe(
+      false
+    )
   })
 
   it("allows task deep links only on Activity and bounds their IDs", () => {
@@ -513,39 +503,38 @@ describe("runtime message registry", () => {
       ).success
     ).toBe(false)
 
-    const progress = {
-      target: "background",
-      type: "OFFSCREEN_DOWNLOAD_PROGRESS",
-      payload: {
-        ...EXACT_JOB_IDENTITY,
-        sequence: 1,
-        stage: "saving",
-        status: "completed",
-        outputsRequested: 1,
-        outputsFailedBeforeHandoff: 2,
-      },
-    }
-    expect(
-      runtimeMessageRegistry.OFFSCREEN_DOWNLOAD_PROGRESS.request.safeParse(
-        progress
-      ).success
-    ).toBe(false)
+    const acceptsProgress = (outputsFailedBeforeHandoff: number) =>
+      runtimeMessageRegistry.OFFSCREEN_DOWNLOAD_PROGRESS.request.safeParse({
+        target: "background",
+        type: "OFFSCREEN_DOWNLOAD_PROGRESS",
+        payload: {
+          ...EXACT_JOB_IDENTITY,
+          sequence: 1,
+          stage: "saving",
+          status: "failed",
+          outputsRequested: 1,
+          outputsFailedBeforeHandoff,
+          outputsCommitted: 0,
+        },
+      }).success
+    expect(acceptsProgress(1)).toBe(true)
+    expect(acceptsProgress(2)).toBe(false)
 
-    const impossibleOutcome = {
-      ...EXACT_JOB_IDENTITY,
-      status: "terminal",
-      stage: "saving",
-      sequence: 1,
-      outcome: {
-        status: "completed",
-        outputsRequested: 1,
-        outputsFailedBeforeHandoff: 0,
-        outputsCommitted: 2,
-      },
-    }
-    expect(OffscreenJobStateSchema.safeParse(impossibleOutcome).success).toBe(
-      false
-    )
+    const acceptsOutcome = (outputsCommitted: number) =>
+      OffscreenJobStateSchema.safeParse({
+        ...EXACT_JOB_IDENTITY,
+        status: "terminal",
+        stage: "saving",
+        lastSequence: 1,
+        outcome: {
+          status: "completed",
+          outputsRequested: 1,
+          outputsFailedBeforeHandoff: 0,
+          outputsCommitted,
+        },
+      }).success
+    expect(acceptsOutcome(1)).toBe(true)
+    expect(acceptsOutcome(2)).toBe(false)
   })
 
   it("accepts a normalized metadata snapshot and rejects an extra title", () => {

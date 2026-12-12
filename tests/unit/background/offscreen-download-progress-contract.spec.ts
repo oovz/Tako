@@ -100,8 +100,8 @@ describe("offscreen download progress messages", () => {
     expect(normalizeActiveTaskProgress(projection)).toEqual(projection)
   })
 
-  it("rejects non-canonical waiting status in progress message schema", () => {
-    const parsed =
+  it("accepts downloading and rejects waiting as a progress status", () => {
+    const acceptsStatus = (status: string) =>
       runtimeMessageRegistry.OFFSCREEN_DOWNLOAD_PROGRESS.request.safeParse({
         target: "background",
         type: "OFFSCREEN_DOWNLOAD_PROGRESS",
@@ -110,13 +110,19 @@ describe("offscreen download progress messages", () => {
           attempt: 1,
           taskId: "task-1",
           chapterId: "chapter-1",
+          fingerprint: "a".repeat(64),
+          documentInstanceId: "document-1",
           sequence: 1,
           stage: "downloading",
-          status: "waiting",
+          status,
+          outputsRequested: 0,
+          outputsFailedBeforeHandoff: 0,
+          outputsCommitted: 0,
         },
-      })
+      }).success
 
-    expect(parsed.success).toBe(false)
+    expect(acceptsStatus("downloading")).toBe(true)
+    expect(acceptsStatus("waiting")).toBe(false)
   })
 
   it("dispatches one completion notification call per completion event", () => {
