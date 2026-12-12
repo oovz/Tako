@@ -6,7 +6,7 @@ import {
   type SeriesDownloadHistory,
 } from "./types"
 
-export function rebuildSeriesHistory(
+export function groupSeriesHistory(
   records: DownloadedChapterRecord[]
 ): Record<string, SeriesDownloadHistory> {
   const histories: Record<string, SeriesDownloadHistory> = {}
@@ -24,9 +24,16 @@ export function rebuildSeriesHistory(
         lastUpdated: record.downloadedAt,
         downloadedChapters: [],
       })
-    history.downloadedChapters.push(structuredClone(record))
+    history.downloadedChapters.push(record)
     history.lastUpdated = Math.max(history.lastUpdated, record.downloadedAt)
   }
+  return histories
+}
+
+export function rebuildSeriesHistory(
+  records: DownloadedChapterRecord[]
+): Record<string, SeriesDownloadHistory> {
+  const histories = groupSeriesHistory(structuredClone(records))
   for (const history of Object.values(histories)) {
     history.downloadedChapters.sort((a, b) =>
       a.title.localeCompare(b.title, undefined, {

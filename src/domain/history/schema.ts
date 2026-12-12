@@ -1,13 +1,14 @@
 import { z } from "zod"
 
 import {
-  composeDownloadedChapterKey,
   type DownloadHistoryClearCutoffs,
   type DownloadedChapterRecord,
   type HistoryAggregate,
   type SeriesDownloadHistory,
 } from "./types"
-import { rebuildSeriesHistory } from "./cleanup-policy"
+import { HistoryDocumentError, validateHistoryIndex } from "./invariants"
+
+export { HistoryDocumentError }
 
 const DownloadedChapterRecordSchema = z.strictObject({
   siteIntegrationId: z.string().min(1),
@@ -45,13 +46,6 @@ const DownloadHistoryClearCutoffsSchema = z.strictObject({
   byChapter: z.record(z.string().min(1), z.number().finite().nonnegative()),
 })
 
-export class HistoryDocumentError extends Error {
-  constructor(message: string) {
-    super(`Stored download history is invalid: ${message}`)
-    this.name = "HistoryDocumentError"
-  }
-}
-
 function parseRecords(raw: unknown): DownloadedChapterRecord[] {
   const parsed = z.array(DownloadedChapterRecordSchema).safeParse(raw)
   if (!parsed.success) throw new HistoryDocumentError("downloaded chapters")
@@ -68,35 +62,6 @@ function parseCutoffs(raw: unknown): DownloadHistoryClearCutoffs {
   const parsed = DownloadHistoryClearCutoffsSchema.safeParse(raw)
   if (!parsed.success) throw new HistoryDocumentError("clear cutoffs")
   return parsed.data
-}
-
-function validateInvariants(aggregate: HistoryAggregate): void {
-  const chapterKeys = new Set<string>()
-  for (const chapter of aggregate.downloadedChapters) {
-    const key = composeDownloadedChapterKey(
-      chapter.siteIntegrationId,
-      chapter.seriesId,
-      chapter.chapterId
-    )
-    if (chapterKeys.has(key))
-      throw new HistoryDocumentError("duplicate chapter")
-    chapterKeys.add(key)
-  }
-
-  const expectedHistory = rebuildSeriesHistory(aggregate.downloadedChapters)
-  const actualKeys = Object.keys(aggregate.seriesDownloadHistory).sort()
-  const expectedKeys = Object.keys(expectedHistory).sort()
-  if (JSON.stringify(actualKeys) !== JSON.stringify(expectedKeys)) {
-    throw new HistoryDocumentError("series history keys")
-  }
-  for (const key of expectedKeys) {
-    if (
-      JSON.stringify(aggregate.seriesDownloadHistory[key]) !==
-      JSON.stringify(expectedHistory[key])
-    ) {
-      throw new HistoryDocumentError("series history divergence")
-    }
-  }
 }
 
 export function parseHistoryAggregate(
@@ -123,7 +88,10 @@ export function parseHistoryAggregate(
     seriesDownloadHistory: parseHistoryMap(raw.seriesDownloadHistory),
     clearCutoffs: parseCutoffs(raw.clearCutoffs),
   }
-  validateInvariants(aggregate)
+  validateHistoryIndex(
+    aggregate.downloadedChapters,
+    aggregate.seriesDownloadHistory
+  )
   return aggregate
 }
 

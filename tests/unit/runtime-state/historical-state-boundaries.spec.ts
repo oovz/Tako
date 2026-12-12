@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { rebuildSeriesHistory } from "@/src/domain/history/cleanup-policy"
 import type { DownloadedChapterRecord } from "@/src/domain/history/types"
 import { parseHistoryAggregate } from "@/src/runtime/state-schema-migration-history-schema"
+import { validateSaveEvidenceHistory } from "@/src/runtime/state-schema-migration-save-evidence"
 import { parseEpoch5NativeOutputState } from "@/src/runtime/state-schema-migration-native-schema"
 import { migrateDurableStateForCurrentSchema } from "@/src/runtime/state-schema-migration"
 
@@ -32,6 +33,48 @@ describe("historical history aggregate validation", () => {
     expect(() =>
       parseHistoryAggregate(history([record, { ...record, downloadedAt: 20 }]))
     ).toThrow()
+  })
+
+  it("accepts a different chapter order in retained history and save evidence", () => {
+    const records = [
+      record,
+      { ...record, chapterId: "two", title: "Chapter 2" },
+    ]
+    const legacy = history(records)
+    legacy.seriesDownloadHistory["mangadex#series"].downloadedChapters.reverse()
+    expect(parseHistoryAggregate(legacy)).toEqual(legacy)
+
+    const confirmed = history(
+      records.map((chapter) => ({
+        ...chapter,
+        saveConfirmedAt: chapter.downloadedAt,
+      }))
+    )
+    const indexed =
+      confirmed.seriesDownloadHistory["mangadex#series"].downloadedChapters
+    indexed.reverse()
+    expect(() => validateSaveEvidenceHistory(confirmed)).not.toThrow()
+    indexed[0].saveConfirmedAt = 99
+    expect(() => validateSaveEvidenceHistory(confirmed)).toThrow()
+  })
+
+  it("rejects missing or duplicate chapters in the series index", () => {
+    const raw = history([record, { ...record, chapterId: "two" }])
+    const indexed =
+      raw.seriesDownloadHistory["mangadex#series"].downloadedChapters
+    indexed.pop()
+    expect(() => parseHistoryAggregate(raw)).toThrow()
+    indexed.push(indexed[0])
+    expect(() => parseHistoryAggregate(raw)).toThrow()
+  })
+
+  it("rejects chapters indexed under the wrong series even when chapter IDs match", () => {
+    const raw = history([record, { ...record, seriesId: "other" }])
+    const first = raw.seriesDownloadHistory["mangadex#series"]
+    const second = raw.seriesDownloadHistory["mangadex#other"]
+    first.downloadedChapters = [raw.downloadedChapters[1]]
+    second.downloadedChapters = [raw.downloadedChapters[0]]
+    expect(() => parseHistoryAggregate(raw)).toThrow()
   })
 
   it.each([

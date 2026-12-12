@@ -1,5 +1,6 @@
 import { z } from "zod"
 
+import { validateHistoryIndex } from "@/src/domain/history/invariants"
 import { rebuildSeriesHistory } from "@/src/domain/history/cleanup-policy"
 import {
   composeDownloadedChapterKey,
@@ -17,6 +18,7 @@ import {
   DownloadedChapterRecordSchema,
   SeriesDownloadHistorySchema,
   parseHistoryAggregate,
+  parseCutoffs,
 } from "./state-schema-migration-history-schema"
 import { readIndexedNativeState } from "./state-schema-migration-output"
 
@@ -51,32 +53,8 @@ export function validateSaveEvidenceHistory(
   const series = z
     .record(z.string().min(1), SeriesSchema)
     .parse(raw.seriesDownloadHistory)
-  const stripProof = (record: DownloadedChapterRecord) => {
-    const copy = { ...record }
-    delete copy.saveConfirmedAt
-    return copy
-  }
-  parseHistoryAggregate({
-    downloadedChapters: records.map(stripProof),
-    seriesDownloadHistory: Object.fromEntries(
-      Object.entries(series).map(([key, value]) => [
-        key,
-        {
-          ...value,
-          downloadedChapters: value.downloadedChapters.map(stripProof),
-        },
-      ])
-    ),
-    clearCutoffs: raw.clearCutoffs,
-  })
-  const expected = rebuildSeriesHistory(records)
-  for (const key of Object.keys(expected)) {
-    if (JSON.stringify(series[key]) !== JSON.stringify(expected[key])) {
-      throw new Error(
-        "Stored history save evidence diverges between aggregates"
-      )
-    }
-  }
+  parseCutoffs(raw.clearCutoffs)
+  validateHistoryIndex(records, series)
 }
 
 export function readEpoch5NativeOutputState(

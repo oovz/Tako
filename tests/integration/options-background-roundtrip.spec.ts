@@ -170,6 +170,69 @@ describe("Options client background round trips", () => {
     )
   })
 
+  it.each(["ja-JP", "en-US"])(
+    "loads, appends to and clears history indexed under %s",
+    async (locale) => {
+      const harness = createHarness()
+      harness.ready.resolve()
+      const records: DownloadedChapterRecord[] = [
+        "第1話",
+        "特別編",
+        "最終話",
+      ].map((title, index) => ({
+        siteIntegrationId: "mangadex",
+        seriesId: "series",
+        chapterId: String(index),
+        seriesTitle: "Series",
+        title,
+        url: `https://mangadex.org/chapter/${index}`,
+        downloadedAt: 100 + index,
+        saveConfirmedAt: 100 + index,
+        format: "cbz",
+      }))
+      const collator = new Intl.Collator(locale, {
+        numeric: true,
+        sensitivity: "base",
+      })
+      await harness.storage.set({
+        downloadedChapters: records,
+        seriesDownloadHistory: {
+          "mangadex#series": {
+            siteIntegrationId: "mangadex",
+            seriesId: "series",
+            seriesTitle: "Series",
+            lastUpdated: 102,
+            downloadedChapters: [...records].sort((a, b) =>
+              collator.compare(a.title, b.title)
+            ),
+          },
+        },
+        downloadHistoryClearCutoffs: { bySeries: {}, byChapter: {} },
+      })
+
+      await expect(harness.client.load()).resolves.toMatchObject({
+        historyStats: { totalChapters: 3, totalSeries: 1 },
+        historySeries: [{ seriesId: "series", chapterCount: 3 }],
+      })
+      const appended = {
+        ...records[0],
+        chapterId: "next",
+        title: "第2話",
+        url: "https://mangadex.org/chapter/next",
+        downloadedAt: 200,
+        saveConfirmedAt: 200,
+      }
+      await harness.history.markChapterAsDownloaded(appended)
+      await expect(
+        new HistoryRepository().getDownloadedChapters()
+      ).resolves.toEqual([...records, appended])
+      await OptionsConfigurationClient.clearHistory({ scope: "all" })
+      await expect(
+        new HistoryRepository().getDownloadedChapters()
+      ).resolves.toEqual([])
+    }
+  )
+
   it("acknowledges committed series and all-history clears while preserving the other series", async () => {
     const harness = createHarness()
     harness.ready.resolve()
