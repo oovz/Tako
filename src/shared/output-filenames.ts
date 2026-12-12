@@ -13,6 +13,18 @@ type ImageFilenameInput = {
   imagePaddingDigits: "auto" | 2 | 3 | 4 | 5
 }
 
+export function getArchiveImageLayout(
+  pageCount: number,
+  includeCover: boolean
+) {
+  const coverCount = includeCover ? 1 : 0
+  return {
+    coverCount,
+    totalImages: pageCount + coverCount,
+    pageIndex: (index: number) => index + coverCount,
+  }
+}
+
 export function buildArchiveImageFilename(input: ImageFilenameInput): string {
   if (input.normalizeImageFilenames) return buildImageOutputFilename(input)
 

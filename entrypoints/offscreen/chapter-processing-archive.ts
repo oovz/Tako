@@ -1,6 +1,7 @@
 import logger from "@/src/runtime/logger"
 import { redactDiagnosticText } from "@/src/runtime/diagnostic-redaction"
 import { sanitizeFilename } from "@/src/shared/filename-sanitizer"
+import { getArchiveImageLayout } from "@/src/shared/output-filenames"
 import { assertNonemptyImagePayload } from "@/src/shared/site-integration-utils"
 import { MAX_ARCHIVE_BYTES } from "@/src/constants/timeouts"
 import type { OffscreenLiveResourceLease } from "@/src/runtime/offscreen-live-resource-ledger"
@@ -102,8 +103,7 @@ function incompleteArchiveOutcome(
 /** Owns archive production, binary allocations and one final destination save. */
 export class ArchiveFormatChapterOutput {
   private readonly opts: ArchiveFormatChapterInput["opts"]
-  private readonly coverCount: number
-  private readonly archivePageCount: number
+  private readonly images: ReturnType<typeof getArchiveImageLayout>
   private readonly finalPath: string
   private writableRoot: FileSystemDirectoryHandle | null = null
   private resultLease: OffscreenLiveResourceLease | undefined
@@ -114,9 +114,11 @@ export class ArchiveFormatChapterOutput {
     private readonly input: ArchiveFormatChapterInput
   ) {
     this.opts = input.opts
-    this.coverCount = this.opts.coverImage ? 1 : 0
-    this.archivePageCount = input.urls.length + this.coverCount
-    assertChapterImageCount(this.archivePageCount)
+    this.images = getArchiveImageLayout(
+      input.urls.length,
+      Boolean(this.opts.coverImage)
+    )
+    assertChapterImageCount(this.images.totalImages)
     if (this.opts.coverImage)
       assertNonemptyImagePayload(this.opts.coverImage.data)
     this.finalPath =
@@ -170,7 +172,7 @@ export class ArchiveFormatChapterOutput {
       chapter,
       format,
       normalizeSettings: this.input.normalizeSettings,
-      totalImages: this.archivePageCount,
+      totalImages: this.images.totalImages,
     })
     addComicInfoToArchiveWorker({
       session,
@@ -178,9 +180,9 @@ export class ArchiveFormatChapterOutput {
       chapter,
       seriesTitle,
       seriesMetadata,
-      pageCount: this.archivePageCount,
+      pageCount: this.images.totalImages,
       comicInfoVersion,
-      hasCoverImage: this.coverCount > 0,
+      hasCoverImage: this.images.coverCount > 0,
     })
     addCoverToArchiveWorker(session, `${jobId}:archive-input:cover`, coverImage)
   }
@@ -202,7 +204,7 @@ export class ArchiveFormatChapterOutput {
       onImageDownloaded: this.opts.onImageDownloaded,
       downloadImage: this.input.downloadImage,
       initialAggregateBytes: this.opts.coverImage?.data.byteLength ?? 0,
-      mapImageIndex: (index) => index + this.coverCount,
+      mapImageIndex: this.images.pageIndex,
       stopOnFailure: true,
       onDownloaded: ({ index, result }) => {
         const buffer = result.data
@@ -224,7 +226,7 @@ export class ArchiveFormatChapterOutput {
           taskId: this.opts.taskId,
           chapterId: this.opts.chapter.id,
           integrationId: this.input.integrationId,
-          page: index - this.coverCount + 1,
+          page: index - this.images.coverCount + 1,
           url,
           attempts,
           error,
@@ -282,9 +284,9 @@ export class ArchiveFormatChapterOutput {
         `Archive creation failed: ${message} (${batch.succeeded}/${batch.total} images, ${batch.failed} failed)`
       )
     }
-    if (result.imageCount !== this.archivePageCount) {
+    if (result.imageCount !== this.images.totalImages) {
       throw new Error(
-        `Archive creation failed: image count mismatch: expected ${this.archivePageCount}, got ${result.imageCount}`
+        `Archive creation failed: image count mismatch: expected ${this.images.totalImages}, got ${result.imageCount}`
       )
     }
   }

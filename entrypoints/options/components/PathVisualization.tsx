@@ -11,12 +11,10 @@ import {
 import type { ExtensionSettings } from "@/src/domain/settings/types"
 import { createMockContext } from "@/src/shared/template-expander"
 import {
-  normalizeImageFilename,
-  sanitizeFilename,
-} from "@/src/shared/filename-sanitizer"
-import {
-  buildImageOutputFilename,
+  buildArchiveImageFilename,
   buildCoverOutputFilename,
+  buildImageOutputFilename,
+  getArchiveImageLayout,
 } from "@/src/shared/output-filenames"
 import { createPathPreview } from "./PathVisualization-preview"
 import { t } from "@/src/runtime/i18n"
@@ -66,24 +64,34 @@ export function PathVisualization({
     files.push({ index, name: output.fullPath.slice(split + 1) })
     groups.set(directory, files)
   })
+  const pageCount = 12
+  const mimeType = "image/jpeg"
+  const archive = getArchiveImageLayout(
+    pageCount,
+    fileOptions.includeCoverImage
+  )
+  const archiveFilename = (index: number, originalFilename: string) =>
+    buildArchiveImageFilename({
+      ...fileOptions,
+      index,
+      originalFilename,
+      mimeType,
+      totalImages: archive.totalImages,
+    })
+  const originalCover = buildCoverOutputFilename(mimeType)
+  const cover =
+    format === "none" ? originalCover : archiveFilename(0, originalCover)
   const images = [0, 1, 2].map((index) => {
     const originalFilename = `scan-${index + 1}.jpg`
-    if (format === "none")
-      return buildImageOutputFilename({
-        index,
-        totalImages: 12,
-        originalFilename,
-        mimeType: "image/jpeg",
-        ...fileOptions,
-      })
-    return fileOptions.normalizeImageFilenames
-      ? normalizeImageFilename(
-          index,
-          12,
-          "image/jpeg",
-          fileOptions.imagePaddingDigits
-        )
-      : sanitizeFilename(originalFilename)
+    if (format !== "none")
+      return archiveFilename(archive.pageIndex(index), originalFilename)
+    return buildImageOutputFilename({
+      ...fileOptions,
+      index,
+      originalFilename,
+      mimeType,
+      totalImages: pageCount,
+    })
   })
   const preview = useOptionsPreview(
     JSON.stringify([outputs, destinationName, fileOptions])
@@ -152,7 +160,7 @@ export function PathVisualization({
                       {fileOptions.includeCoverImage && (
                         <li title={t("options_includeCoverDesc")}>
                           <Image aria-hidden="true" />
-                          <span>{buildCoverOutputFilename("image/jpeg")}</span>
+                          <span>{cover}</span>
                         </li>
                       )}
                       {images.map((filename) => (
@@ -162,7 +170,9 @@ export function PathVisualization({
                         </li>
                       ))}
                       <li className="options-output-more">
-                        {t("options_moreExampleImages", ["9"])}
+                        {t("options_moreExampleImages", [
+                          String(pageCount - images.length),
+                        ])}
                       </li>
                       {fileOptions.includeComicInfo && (
                         <li>

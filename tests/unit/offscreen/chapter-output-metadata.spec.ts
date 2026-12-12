@@ -256,6 +256,37 @@ describe("chapter artifact metadata and browser output identities", () => {
     }
   )
 
+  it.each([
+    [false, "1.png", "2.png", "9.png"],
+    [true, "01.png", "02.png", "10.png"],
+  ] as const)(
+    "uses the archive image count for automatic padding with nine pages and cover=%s",
+    async (includeCover, first, second, last) => {
+      const { opts, runtime, downloadImage, requestBrowserBlobDownload } =
+        createHarness("cbz", includeCover)
+      const outcome = await processArchiveFormatChapter(runtime, {
+        opts: { ...opts, includeComicInfo: false },
+        urls: Array.from(
+          { length: 9 },
+          (_, index) => `https://images.example/${index}.png`
+        ),
+        integrationId: "mycomic",
+        downloadImage,
+        normalizeSettings: {
+          normalizeImageFilenames: true,
+          imagePaddingDigits: "auto",
+        },
+      })
+
+      expect(outcome.status).toBe("completed")
+      const [[output]] = requestBrowserBlobDownload.mock.calls
+      const entries = unzipSync(new Uint8Array(await output.blob.arrayBuffer()))
+      const names = Object.keys(entries)
+      expect(names.slice(0, 2)).toEqual([first, second])
+      expect(names.at(-1)).toBe(last)
+    }
+  )
+
   it("preserves Japanese right-to-left reading order in archived ComicInfo", async () => {
     const harness = createHarness("cbz", false)
     harness.opts.seriesMetadata = { language: "ja", readingDirection: "rtl" }
