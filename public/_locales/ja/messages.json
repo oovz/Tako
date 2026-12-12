@@ -1393,6 +1393,14 @@
   "options_invalidTemplate": {
     "message": "無効なテンプレート"
   },
+  "options_invalidSitePathTemplate": {
+    "message": "$NAME$ の保存先内のフォルダーパスを修正してください。空欄にするとグローバルパスが使われます。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
   "options_exampleOutput": {
     "message": "出力例"
   },

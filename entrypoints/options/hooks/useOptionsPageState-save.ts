@@ -116,10 +116,7 @@ export function useOptionsSave(options: OptionsSaveDependencies) {
   async function saveConfiguration(): Promise<void> {
     const { saved, draft, draftRevision } = options.configuration
     if (!saved || !draft) return
-    if (
-      !canSubmit(options) ||
-      !validateOptionsDraft(draft.settings, options.folder)
-    )
+    if (!canSubmit(options) || !validateOptionsDraft(draft, options.folder))
       return
     const submitted = captureSubmission(
       draft,

@@ -339,6 +339,35 @@ it.each(["template", "settings", "folder"])(
   }
 )
 
+it("keeps a saved invalid site path editable and blocks saving until it is repaired", async () => {
+  const loaded = projection()
+  loaded.configuration.overrides.mangadex = {
+    pathTemplate: "Library/<SERES_TITLE>",
+  }
+  boundary.send.mockResolvedValueOnce({ success: true, data: loaded })
+  await mount()
+  expect(state.overrides.mangadex.pathTemplate).toBe("Library/<SERES_TITLE>")
+  await act(async () => state.handleSettingsChange({ notifications: false }))
+  const before = boundary.send.mock.calls.length
+  await act(async () => state.saveConfiguration())
+  expect(boundary.send).toHaveBeenCalledTimes(before)
+  expect(state.hasUnsavedChanges).toBe(true)
+  const { toast } = await import("sonner")
+  expect(toast.error).toHaveBeenCalledWith(
+    expect.stringMatching(/subfolder path.*MangaDex/i)
+  )
+
+  await act(async () =>
+    state.handleOverrideChange("mangadex", {
+      pathTemplate: "Library/<SERIES_TITLE>",
+    })
+  )
+  await act(async () => state.saveConfiguration())
+  expect(state.settings?.notifications).toBe(false)
+  expect(state.overrides.mangadex.pathTemplate).toBe("Library/<SERIES_TITLE>")
+  expect(state.hasUnsavedChanges).toBe(false)
+})
+
 it("discards a local draft and clears its pending folder without reloading", async () => {
   const handle = { name: "Discarded", kind: "directory" } as DirHandle
   vi.stubGlobal(

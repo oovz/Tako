@@ -14,6 +14,7 @@ import {
   normalizeRetryOverride,
 } from "@/entrypoints/options/hooks/rate-policy-override"
 import type { SiteOverrideRecord } from "@/src/domain/site-integrations/storage-schemas"
+import { sitePathTemplateError } from "../site-path-template"
 import { RateLimitingForm } from "./RateLimitingForm"
 import { CustomSettingField } from "./CustomSettingField"
 import { SettingSourceLabel } from "./SettingSourceLabel"
@@ -31,6 +32,10 @@ export function SiteIntegrationOutputSettings({
   globalDefaults,
   updateOverride,
 }: OverrideSectionProps) {
+  const pathError = sitePathTemplateError(
+    siteIntegration.id,
+    override?.pathTemplate
+  )
   return (
     <div className="flex flex-col gap-3">
       <h4 className="text-sm font-semibold">{t("options_downloadSettings")}</h4>
@@ -74,13 +79,16 @@ export function SiteIntegrationOutputSettings({
         />
         <p
           id={`${siteIntegration.id}-path-help`}
-          className="options-template-help"
+          className={
+            pathError ? "text-sm text-destructive" : "options-template-help"
+          }
         >
-          {t("options_directoryPathTemplateDesc")}
+          {pathError ?? t("options_directoryPathTemplateDesc")}
         </p>
         <Input
           id={`${siteIntegration.id}-path`}
           aria-describedby={`${siteIntegration.id}-path-source ${siteIntegration.id}-path-help`}
+          aria-invalid={pathError !== null}
           value={override?.pathTemplate ?? ""}
           onChange={(e) =>
             updateOverride({

@@ -1393,6 +1393,14 @@
   "options_invalidTemplate": {
     "message": "無效範本"
   },
+  "options_invalidSitePathTemplate": {
+    "message": "請修正 $NAME$ 的儲存子資料夾路徑，或清空此欄位以使用全域路徑。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
   "options_exampleOutput": {
     "message": "輸出範例"
   },

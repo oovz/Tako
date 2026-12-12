@@ -1393,6 +1393,14 @@
   "options_invalidTemplate": {
     "message": "잘못된 템플릿"
   },
+  "options_invalidSitePathTemplate": {
+    "message": "$NAME$의 저장 하위 폴더 경로를 수정하세요. 이 항목을 비워 두면 전체 설정의 경로를 사용합니다.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
   "options_exampleOutput": {
     "message": "출력 예시"
   },

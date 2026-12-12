@@ -1396,6 +1396,14 @@
   "options_invalidTemplate": {
     "message": "Invalid Template"
   },
+  "options_invalidSitePathTemplate": {
+    "message": "Fix the save subfolder path for $NAME$ or clear it to use the global path.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
   "options_exampleOutput": {
     "message": "Example output"
   },
