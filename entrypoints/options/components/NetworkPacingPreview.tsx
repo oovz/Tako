@@ -1,9 +1,6 @@
-import { useState, type CSSProperties } from "react"
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import { BookOpen, Image, ArrowRight, RotateCcw, Timer } from "lucide-react"
-import {
-  useOptionsPreview,
-  useOptionsMotionEnabled,
-} from "../hooks/useOptionsMotion"
+import { useOptionsMotionEnabled } from "../hooks/useOptionsMotion"
 import { t } from "@/src/runtime/i18n"
 
 export function NetworkPacingPreview({
@@ -17,14 +14,16 @@ export function NetworkPacingPreview({
 }) {
   const [replay, setReplay] = useState(0)
   const motionEnabled = useOptionsMotionEnabled()
-  const values = [imageDelay, concurrency, chapterDelay].join(":")
-  const preview = useOptionsPreview(values)
+  const flow = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    // Only Replay mounts a fresh diagram. Keep edits, including new slots, still.
+    flow.current?.setAttribute("data-static", "")
+  }, [imageDelay, concurrency, chapterDelay, motionEnabled])
   const timeScale = Math.min(1, 1000 / Math.max(1, imageDelay, chapterDelay))
   const beat = imageDelay * timeScale
   const starts = imageDelay > 0 ? [0, imageDelay, imageDelay * 2] : [0]
   return (
     <div
-      ref={preview}
       className="options-pacing-preview"
       role="group"
       aria-label={t("options_pacingPreview")}
@@ -47,7 +46,7 @@ export function NetworkPacingPreview({
       <p className="mt-1 text-xs text-muted-foreground">
         {t("options_pacingPreviewDesc")}
       </p>
-      <div key={values + ":" + replay} className="options-flow">
+      <div ref={flow} key={replay} className="options-flow">
         <div className="options-flow-chapter">
           <BookOpen aria-hidden="true" />
           <span>{t("options_currentChapter")}</span>

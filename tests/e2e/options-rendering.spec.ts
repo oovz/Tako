@@ -671,9 +671,19 @@ test("replays a finite pacing example and stops motion when the OS preference ch
   await selectPacing(page, "Global fallback")
   await page.getByTestId("request-delay-input").fill("1000")
   await page.getByTestId("chapter-delay-input").fill("2000")
-  await page
-    .getByRole("slider", { name: "Image Concurrency", exact: true })
-    .press("End")
+  const slider = page.getByRole("slider", {
+    name: "Image Concurrency",
+    exact: true,
+  })
+  const flow = preview.locator(".options-flow")
+  for (const key of ["ArrowRight", "ArrowRight", "ArrowLeft", "End"]) {
+    await slider.press(key)
+    expect(
+      await flow.evaluate(
+        (element) => element.getAnimations({ subtree: true }).length
+      )
+    ).toBe(0)
+  }
   await expect(preview.locator(".options-image-slot")).toHaveCount(10)
   await expect(preview.getByRole("listitem")).toHaveText([
     "0 ms",
@@ -684,18 +694,16 @@ test("replays a finite pacing example and stops motion when the OS preference ch
     name: "Replay example",
     exact: true,
   })
-  const running = await replay.evaluate(async (button) => {
-    if (!(button instanceof HTMLButtonElement))
-      throw new Error("Expected replay button")
-    button.click()
-    await new Promise(requestAnimationFrame)
-    return document
-      .getAnimations()
-      .some(
-        (animation) => animation.playState === "running" || animation.pending
-      )
-  })
-  expect(running).toBe(true)
+  await replay.click()
+  expect(
+    await flow.evaluate((element) =>
+      element
+        .getAnimations({ subtree: true })
+        .some(
+          (animation) => animation.playState === "running" || animation.pending
+        )
+    )
+  ).toBe(true)
   await expect
     .poll(
       () =>

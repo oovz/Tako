@@ -135,6 +135,7 @@ it("changes image concurrency in integral steps through the slider keyboard", as
   await renderTab("network")
   await choose("#pacing-site", t("options_globalPacing"))
   const slider = container.querySelector<HTMLElement>('[role="slider"]')!
+  const diagram = container.querySelector(".options-flow")!
   await act(async () => {
     slider.focus()
     slider.dispatchEvent(
@@ -142,6 +143,8 @@ it("changes image concurrency in integral steps through the slider keyboard", as
     )
   })
   expect(slider.getAttribute("aria-valuenow")).toBe("3")
+  expect(diagram.isConnected).toBe(true)
+  expect(diagram.querySelectorAll(".options-image-slot")).toHaveLength(3)
   expect(onChange).toHaveBeenLastCalledWith({
     globalPolicy: {
       image: { concurrency: 3, delayMs: 500 },

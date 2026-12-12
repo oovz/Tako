@@ -893,19 +893,22 @@
     .output-disclosure {
     transition: transform var(--options-switch) var(--options-ease);
   }
-  html:not([data-tako-motion="reduce"]) .options-flow-pulse {
-    animation: options-flow-down 450ms var(--options-ease) 1;
-  }
-  html:not([data-tako-motion="reduce"]) .options-image-slot {
-    animation: options-slot-arrive 600ms var(--options-ease) var(--slot-delay) 1;
-  }
-  html:not([data-tako-motion="reduce"]) .options-flow .options-request-dot {
-    animation: options-request-start 500ms var(--options-ease)
-      var(--start-delay) 1;
-  }
-  html:not([data-tako-motion="reduce"]) .options-next-arrow {
-    animation: options-flow-next var(--chapter-duration) var(--options-ease)
-      var(--chapter-start) 1;
+  html:not([data-tako-motion="reduce"]) .options-flow:not([data-static]) {
+    .options-flow-pulse {
+      animation: options-flow-down 450ms var(--options-ease) 1;
+    }
+    .options-image-slot {
+      animation: options-slot-arrive 600ms var(--options-ease) var(--slot-delay)
+        1;
+    }
+    .options-request-dot {
+      animation: options-request-start 500ms var(--options-ease)
+        var(--start-delay) 1;
+    }
+    .options-next-arrow {
+      animation: options-flow-next var(--chapter-duration) var(--options-ease)
+        var(--chapter-start) 1;
+    }
   }
 }
 @keyframes options-flow-down {
