@@ -10,6 +10,8 @@ import {
   adoptDownloadRootHandle,
 } from "@/src/storage/fs-access"
 import { t } from "@/src/runtime/i18n"
+import { getDefinitions, isEnabled } from "@/src/site-integrations/catalog"
+import { hasIntegrationOptionalHostPermission } from "@/src/site-integrations/host-permission-service"
 import type { SettingsRepository } from "@/src/storage/settings-repository"
 import { type HistoryRepository } from "@/src/storage/history-repository"
 import { applySettingsSideEffects } from "@/src/storage/settings-subscriber"
@@ -112,6 +114,10 @@ export class OptionsConfigurationService {
           try {
             await this.validateDestination(submitted.settings)
             const previous = await this.deps.configurationRepository.get()
+            await this.validateNewEnablement(
+              previous.enablement,
+              submitted.enablement
+            )
             const previousId =
               previous.settings.downloads.customDirectoryHandleId
             if (previousId) await adoptDownloadRootHandle(previousId)
@@ -138,6 +144,21 @@ export class OptionsConfigurationService {
       }
     }
   }
+
+  private async validateNewEnablement(
+    previous: OptionsConfigurationSnapshot["enablement"],
+    next: OptionsConfigurationSnapshot["enablement"]
+  ): Promise<void> {
+    for (const { id, name } of getDefinitions()) {
+      if (!isEnabled(id, next) || isEnabled(id, previous)) continue
+      if (!(await hasIntegrationOptionalHostPermission(id))) {
+        throw new Error(
+          t("options_toastIntegrationHostPermissionDenied", [name])
+        )
+      }
+    }
+  }
+
   private async validateDestination(
     settings: OptionsConfigurationSnapshot["settings"]
   ): Promise<void> {

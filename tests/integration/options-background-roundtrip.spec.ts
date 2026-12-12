@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { createBackgroundRuntimeMessageHandlers } from "@/entrypoints/background/background-runtime-message-handlers"
 import { OptionsConfigurationService } from "@/entrypoints/background/options-configuration-service"
 import { OptionsConfigurationClient } from "@/entrypoints/options/controllers/options-configuration-client"
+import { OptionsHostPermissionController } from "@/entrypoints/options/controllers/options-host-permission-controller"
 import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
 import type { DownloadedChapterRecord } from "@/src/domain/history/types"
 import { dispatchRuntimeMessage } from "@/src/runtime/runtime-message-dispatcher"
@@ -19,6 +20,10 @@ import {
 } from "@/src/storage/settings-repository"
 import { applySettingsSideEffects } from "@/src/storage/settings-subscriber"
 import { SiteIntegrationEnablementService } from "@/src/storage/site-integration-enablement-service"
+import {
+  OPTIONAL_BROAD_HTTPS_ORIGIN,
+  reconcileOptionalHostPermissionEnablement,
+} from "@/src/site-integrations/host-permission-service"
 
 function outsideOptionsScope(): never {
   throw new Error("Unexpected dependency outside the Options message workflow")
@@ -132,7 +137,84 @@ function createHarness() {
 
 afterEach(() => vi.unstubAllGlobals())
 
+async function wakeWithMangaDexDraft() {
+  const harness = createHarness()
+  harness.ready.resolve()
+  const { configuration } = await harness.client.load()
+  const contexts = [
+    { documentUrl: chrome.runtime.getURL("options.html?tab=integrations") },
+  ]
+  const origins = new Set<string>()
+  vi.stubGlobal("chrome", {
+    ...chrome,
+    runtime: {
+      ...chrome.runtime,
+      getContexts: async () => contexts,
+      getManifest: () => ({
+        optional_host_permissions: [OPTIONAL_BROAD_HTTPS_ORIGIN],
+      }),
+    },
+    permissions: {
+      request: async (grant: chrome.permissions.Permissions) => {
+        grant.origins?.forEach((origin) => origins.add(origin))
+        return true
+      },
+      contains: async ({
+        origins: requested = [],
+      }: chrome.permissions.Permissions) =>
+        requested.every((origin) => origins.has(origin)),
+      getAll: async () => ({ origins: [...origins] }),
+      remove: async (grant: chrome.permissions.Permissions) => {
+        grant.origins?.forEach((origin) => origins.delete(origin))
+        return true
+      },
+    },
+  })
+  const controller = new OptionsHostPermissionController()
+  configuration.enablement.mangadex =
+    await controller.requestForEnablement("mangadex")
+  const wake = () =>
+    reconcileOptionalHostPermissionEnablement(
+      new SiteIntegrationEnablementService()
+    )
+  await wake()
+  expect(origins.has(OPTIONAL_BROAD_HTTPS_ORIGIN)).toBe(true)
+  return {
+    ...harness,
+    configuration,
+    controller,
+    origins,
+    closeAndWake: () => {
+      contexts.pop()
+      return wake()
+    },
+  }
+}
+
 describe("Options client background round trips", () => {
+  it("keeps MangaDex access through a worker wake, Save and reload", async () => {
+    const draft = await wakeWithMangaDexDraft()
+    await draft.client.save(draft.configuration)
+    await draft.closeAndWake()
+    expect((await draft.coldConfiguration().get()).enablement.mangadex).toBe(
+      true
+    )
+    expect(draft.origins.has(OPTIONAL_BROAD_HTTPS_ORIGIN)).toBe(true)
+  })
+
+  it("lets Options release the grant when the draft is discarded", async () => {
+    const draft = await wakeWithMangaDexDraft()
+    const saved = await draft.coldConfiguration().get()
+    await draft.controller.removeUnused(saved.enablement)
+    expect(draft.origins.has(OPTIONAL_BROAD_HTTPS_ORIGIN)).toBe(false)
+  })
+
+  it("releases an abandoned grant on the next wake after Options closes", async () => {
+    const draft = await wakeWithMangaDexDraft()
+    await draft.closeAndWake()
+    expect(draft.origins.has(OPTIONAL_BROAD_HTTPS_ORIGIN)).toBe(false)
+  })
+
   it("loads usable authoritative configuration after readiness and saves a valid edited document durably", async () => {
     const harness = createHarness()
     const loading = harness.client.load()

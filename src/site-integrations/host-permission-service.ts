@@ -228,9 +228,9 @@ export async function reconcileOptionalHostPermissionEnablement(
   }
 
   try {
-    // An Options draft can hold new grants across a Firefox event-page wake.
-    // Options owns unused-grant cleanup while the reader is editing it.
-    if (!import.meta.env.FIREFOX || !(await hasOpenOptionsDocument())) {
+    // An unsaved Options draft can hold a grant across a background restart.
+    // Options handles cleanup on save or discard while it stays open.
+    if (!(await hasOpenOptionsDocument())) {
       await removeUnusedHostPermissions(
         disabledIntegrationIds.length > 0 ? next : current
       )

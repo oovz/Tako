@@ -47,7 +47,11 @@ describe("site integration optional host permissions", () => {
     remove.mockResolvedValue(true)
     getAll.mockResolvedValue({ origins: [] })
     vi.stubGlobal("chrome", {
-      runtime: { getManifest },
+      runtime: {
+        getManifest,
+        getURL: (path: string) => `chrome-extension://test/${path}`,
+        getContexts: async () => [],
+      },
       permissions: { contains, request, remove, getAll },
     })
   })

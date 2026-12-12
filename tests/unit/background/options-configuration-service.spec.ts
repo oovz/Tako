@@ -2,7 +2,7 @@ import {
   DirectoryNotFoundError,
   PermissionExpiredError,
 } from "@/src/types/errors"
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import {
   OptionsConfigurationService,
@@ -34,6 +34,8 @@ beforeEach(() => {
   folders.check.mockReset()
   folders.check.mockResolvedValue(undefined)
 })
+
+afterEach(() => vi.unstubAllGlobals())
 
 function configuration(
   overrides: Partial<OptionsConfigurationSnapshot> = {}
@@ -269,6 +271,10 @@ describe("OptionsConfigurationService", () => {
   })
 
   it("performs one exact four-key durable write before publication", async () => {
+    vi.stubGlobal("chrome", {
+      ...chrome,
+      permissions: { contains: async () => true },
+    })
     const storage = {
       get: vi.fn(async () => storedConfiguration()),
       set: vi.fn(async () => undefined),
@@ -296,6 +302,25 @@ describe("OptionsConfigurationService", () => {
       vi.mocked(deps.settingsRepository.acceptExternalDocument).mock
         .invocationCallOrder[0]
     ).toBeGreaterThan(vi.mocked(storage.set).mock.invocationCallOrder[0])
+  })
+
+  it("rejects newly enabled MangaDex before saving if its grant was revoked", async () => {
+    vi.stubGlobal("chrome", {
+      ...chrome,
+      permissions: { contains: async () => false },
+    })
+    const storage = {
+      get: vi.fn(async () => storedConfiguration()),
+      set: vi.fn(),
+    }
+    const deps = createDependencies(storage)
+    const service = new OptionsConfigurationService(deps)
+    const next = configuration({ enablement: { mangadex: true } })
+    await expect(service.saveConfiguration(next)).rejects.toThrow(/MangaDex/)
+    expect(storage.set).not.toHaveBeenCalled()
+    expect(
+      deps.settingsRepository.acceptExternalDocument
+    ).not.toHaveBeenCalled()
   })
 
   it("does not publish caches or side effects when the durable write fails", async () => {
