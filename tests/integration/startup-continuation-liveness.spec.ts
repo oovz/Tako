@@ -30,6 +30,38 @@ afterEach(async () => {
 })
 
 describe("startup and watchdog continuation", () => {
+  it("dispatches a task queued while the idle processing document is closing", async () => {
+    const runtime = await backgroundOutputRuntime()
+    const closing = Promise.withResolvers<void>()
+    const release = Promise.withResolvers<void>()
+    const close = chrome.offscreen.closeDocument
+    vi.spyOn(chrome.offscreen, "closeDocument").mockImplementationOnce(
+      async () => {
+        closing.resolve()
+        await release.promise
+        await close()
+      }
+    )
+
+    const drain = runtime.scheduler.activate()
+    await closing.promise
+    let activation: Promise<void>
+    try {
+      await runtime.enqueue("late-task")
+      runtime.holdProgress()
+      activation = runtime.scheduler.activate()
+    } finally {
+      release.resolve()
+    }
+    await Promise.all([drain, activation])
+
+    expect(runtime.dispatches).toHaveLength(1)
+    expect(await runtime.queue.getActiveDispatchLease()).toMatchObject({
+      taskId: "late-task",
+      documentInstanceId: runtime.worker.documentInstanceId,
+    })
+  })
+
   it("continues to a queued successor after publishing an interrupted unaccepted dispatch", async () => {
     runtime = await backgroundOutputRuntime()
     await runtime.settingsRepository.replaceSettings({

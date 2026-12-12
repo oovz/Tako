@@ -9,6 +9,7 @@ import type {
 
 export class QueueScheduler {
   private activationInFlight: Promise<void> | null = null
+  private activationRequested = false
   private continuationScheduled = false
 
   constructor(
@@ -17,18 +18,13 @@ export class QueueScheduler {
     private readonly onQueueDrained: () => Promise<void>
   ) {}
 
-  async activate(): Promise<void> {
-    if (this.activationInFlight) return await this.activationInFlight
-
-    const activation = this.runActivation()
-    this.activationInFlight = activation
-    try {
-      await activation
-    } finally {
-      if (this.activationInFlight === activation) {
-        this.activationInFlight = null
-      }
-    }
+  activate(): Promise<void> {
+    this.activationRequested = true
+    // Let concurrent callers share the first snapshot.
+    this.activationInFlight ??= Promise.resolve().then(() =>
+      this.runActivation()
+    )
+    return this.activationInFlight
   }
 
   requestContinuation(): void {
@@ -68,30 +64,39 @@ export class QueueScheduler {
   }
 
   private async runActivation(): Promise<void> {
-    while (true) {
-      const [queue, activeLease] = await Promise.all([
-        this.queueRepository.getQueue(),
-        this.queueRepository.getActiveDispatchLease(),
-      ])
-      const plan = planQueueScheduling({
-        queue,
-        activeLease,
-      })
-
-      if (plan.kind === "drained") {
-        await this.onQueueDrained()
-        return
+    try {
+      while (this.activationRequested) {
+        this.activationRequested = false
+        await this.runSchedulingPass()
       }
-      if (plan.kind === "wait") return
-
-      logger.info("▶️ [Queue] Dispatching next queued task", {
-        event: "PROCESSING",
-        taskId: plan.taskId,
-      })
-      const result: TaskExecutionResult = await this.taskExecutor.execute(
-        plan.taskId
-      )
-      if (result !== "queue-continuation") return
+    } finally {
+      this.activationInFlight = null
     }
+  }
+
+  private async runSchedulingPass(): Promise<void> {
+    const [queue, activeLease] = await Promise.all([
+      this.queueRepository.getQueue(),
+      this.queueRepository.getActiveDispatchLease(),
+    ])
+    const plan = planQueueScheduling({
+      queue,
+      activeLease,
+    })
+
+    if (plan.kind === "drained") {
+      await this.onQueueDrained()
+      return
+    }
+    if (plan.kind === "wait") return
+
+    logger.info("▶️ [Queue] Dispatching next queued task", {
+      event: "PROCESSING",
+      taskId: plan.taskId,
+    })
+    const result: TaskExecutionResult = await this.taskExecutor.execute(
+      plan.taskId
+    )
+    if (result === "queue-continuation") this.activationRequested = true
   }
 }
