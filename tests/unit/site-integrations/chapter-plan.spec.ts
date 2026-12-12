@@ -24,6 +24,7 @@ describe("ChapterImagePlanSchema", () => {
     { imageUrls: [] },
     { imageUrls: ["data:image/png;base64,AA=="] },
     { imageUrls: ["not-a-url"] },
+    { imageUrls: ["https://cdn.example.test/1.jpg", "not-a-url"] },
     { imageUrls: ["https://cdn.example.test/1.jpg"], obsolete: true },
   ])("rejects malformed plan %#", (plan) => {
     expect(() => ChapterImagePlanSchema.parse(plan)).toThrow()

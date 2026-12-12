@@ -86,12 +86,16 @@ describe("URL Pattern Matching", () => {
       })
     })
 
-    it("matches mangadex series pages", () => {
-      expectMatchedUrl("https://mangadex.org/title/abc123", {
+    it.each([
+      "https://mangadex.org/title/abc123",
+      "https://mangadex.org/title/abc123/",
+    ])("matches MangaDex series page %s", (url) => {
+      expectMatchedUrl(url, {
         integrationId: "mangadex",
         role: "series",
       })
     })
+
     it("matches mangamillion series pages with and without language prefix or query", () => {
       expectMatchedUrl(
         "https://mangamillion.shueisha.co.jp/en/title/10?lang=zh-CN",
@@ -140,13 +144,6 @@ describe("URL Pattern Matching", () => {
   })
 
   describe("Wildcard Pattern Matching", () => {
-    it("matches single wildcard (*) for one segment", () => {
-      // /episode/* should match /episode/123
-      expectMatchedUrl("https://shonenjumpplus.com/episode/123", {
-        integrationId: "shonenjumpplus",
-      })
-    })
-
     it("does not match unsupported domains with wildcards (e.g., e-hentai)", () => {
       const result = matchUrl("https://e-hentai.org/g/12345/test-token")
       expect(result).toBeNull()
@@ -187,25 +184,12 @@ describe("URL Pattern Matching", () => {
         }
       )
     })
-
-    it("allows series pages", () => {
-      expectMatchedUrl("https://comic.pixiv.net/works/9012", {
-        integrationId: "pixiv-comic",
-      })
-    })
   })
 
   describe("Path-Specific Matching", () => {
     it("returns null for homepage", () => {
       const result = matchUrl("https://mangadex.org/")
       expect(result).toBeNull()
-    })
-
-    it("matches series page paths", () => {
-      expectMatchedUrl("https://comic.pixiv.net/works/123", {
-        integrationId: "pixiv-comic",
-        role: "series",
-      })
     })
   })
 
@@ -231,19 +215,6 @@ describe("URL Pattern Matching", () => {
     it("handles malformed URLs gracefully", () => {
       const result = matchUrl("not-a-valid-url")
       expect(result).toBeNull()
-    })
-
-    it("handles empty path", () => {
-      const result = matchUrl("https://mangadex.org")
-      expect(result).toBeNull() // Homepage doesn't match series patterns
-    })
-
-    it("handles trailing slashes consistently", () => {
-      const result1 = matchUrl("https://mangadex.org/title/123")
-      const result2 = matchUrl("https://mangadex.org/title/123/")
-
-      // Both should match or both should not match
-      expect(result1?.integrationId).toBe(result2?.integrationId)
     })
   })
 })

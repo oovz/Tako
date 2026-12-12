@@ -67,17 +67,20 @@ describe("site integration enablement initialization", () => {
     expect(getEnablementMap()).toEqual({})
   })
 
-  it("loads offscreen enablement without registering mutable runtime metadata", async () => {
+  it("applies enablement overrides from the background during offscreen initialization", async () => {
     vi.stubGlobal("chrome", {
       runtime: {
-        sendMessage: vi.fn(async () => ({ success: true, enablement: {} })),
+        sendMessage: vi.fn(async () => ({
+          success: true,
+          enablement: { mangadex: true },
+        })),
       },
     })
     const { initializeOffscreenSiteIntegrations } =
       await import("@/src/runtime/site-integration-offscreen-initialization")
     await initializeOffscreenSiteIntegrations()
     const { getEnablementMap } = await import("@/src/site-integrations/catalog")
-    expect(getEnablementMap()).toEqual({})
+    expect(getEnablementMap()).toEqual({ mangadex: true })
   })
 })
 

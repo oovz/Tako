@@ -11,7 +11,6 @@ import {
   downloadComicNettaiChapterImage as downloadComicNettaiChapterImageImpl,
   resolveComicNettaiChapterImageUrls as resolveComicNettaiChapterImageUrlsImpl,
 } from "@/src/site-integrations/comictropics/chapter-api"
-import { ChapterImagePlanSchema } from "@/src/site-integrations/chapter-plan"
 import {
   buildPublusPageTileRects,
   descramblePublusImage,
@@ -420,13 +419,7 @@ describe("Comic Nettai site integration", () => {
     })
   })
 
-  it("rejects malformed chapter plans and images without reconstruction metadata", async () => {
-    expect(() =>
-      ChapterImagePlanSchema.parse({
-        imageUrls: ["https://cdn.comicnettai.com/page.jpeg", "not-a-url"],
-      })
-    ).toThrow()
-
+  it("rejects images without reconstruction metadata before fetching them", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(

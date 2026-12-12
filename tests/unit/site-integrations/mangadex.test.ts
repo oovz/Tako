@@ -13,7 +13,6 @@ import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
 import { backgroundSiteAdapter } from "@/src/site-integrations/mangadex/background-runtime"
 import { offscreenSiteAdapter as offscreenSiteAdapterImpl } from "@/src/site-integrations/mangadex/offscreen-runtime"
 import { fetchMangadexSeriesMetadata } from "@/src/site-integrations/mangadex/series-api"
-import { ChapterImagePlanSchema } from "@/src/site-integrations/chapter-plan"
 import {
   parseMangadexPagePreferences,
   resolveMangadexImageQuality,
@@ -1735,17 +1734,6 @@ describe("MangaDex site integration", () => {
         })
       ).rejects.toThrow()
       expect(logger.default.error).toHaveBeenCalled()
-    })
-
-    it("rejects malformed chapter plans", () => {
-      expect(() =>
-        ChapterImagePlanSchema.parse({
-          imageUrls: [
-            "https://valid-url.mangadex.org/page1.jpg",
-            "not-a-valid-url",
-          ],
-        })
-      ).toThrow()
     })
   })
 

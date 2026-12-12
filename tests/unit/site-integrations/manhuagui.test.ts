@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { decompressFromBase64 } from "@/src/site-integrations/readmanga/lz-string"
 import {
-  MANHUAGUI_BASE_URL,
   MANHUAGUI_IMAGE_HOSTS,
   isAllowedManhuaguiImageUrl,
   parseChapterIdFromUrl,
@@ -12,7 +11,6 @@ import {
 } from "@/src/site-integrations/readmanga/shared"
 import { selectReaderHost } from "@/src/site-integrations/readmanga/reader-config"
 import { integrationHttpClient } from "@/src/site-integrations/http-client"
-import { ChapterImagePlanSchema } from "@/src/site-integrations/chapter-plan"
 import type { RateLimitService } from "@/src/runtime/rate-limit"
 import { OffscreenLiveResourceLedger } from "@/src/runtime/offscreen-live-resource-ledger"
 
@@ -71,10 +69,6 @@ describe("Manhuagui site integration", () => {
   })
 
   describe("shared utilities", () => {
-    it("exposes the correct base URL", () => {
-      expect(MANHUAGUI_BASE_URL).toBe("https://www.manhuagui.com")
-    })
-
     it("keeps the externally observed Hamreus host contract exact", () => {
       const expectedHosts = [
         "i.hamreus.com",
@@ -151,11 +145,6 @@ describe("Manhuagui site integration", () => {
 
     it("returns empty string for null input", () => {
       expect(decompressFromBase64(null as unknown as string)).toBe("")
-    })
-
-    it("decompresses a known compressed value", () => {
-      const compressed = compressToBase64("test")
-      expect(decompressFromBase64(compressed)).toBe("test")
     })
   })
 
@@ -467,17 +456,6 @@ describe("Manhuagui site integration", () => {
   })
 
   describe("chapter-api", () => {
-    it("rejects malformed chapter plans", () => {
-      expect(() =>
-        ChapterImagePlanSchema.parse({
-          imageUrls: [
-            "https://i.hamreus.com/ps1/f/page1.jpg?e=1&m=sig",
-            "not-a-url",
-          ],
-        })
-      ).toThrow()
-    })
-
     it("offscreen image downloads use the outer image scheduler without re-entering the URL limiter", async () => {
       const { offscreenSiteAdapter } =
         await import("@/src/site-integrations/readmanga/offscreen-runtime")

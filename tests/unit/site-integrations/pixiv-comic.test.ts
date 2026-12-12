@@ -9,7 +9,6 @@ import {
   createPixivAppHeaders,
   sanitizePixivHtmlText,
 } from "@/src/site-integrations/pixiv-comic/shared"
-import { ChapterImagePlanSchema } from "@/src/site-integrations/chapter-plan"
 import type { RateLimitService } from "@/src/runtime/rate-limit"
 import { OffscreenLiveResourceLedger } from "@/src/runtime/offscreen-live-resource-ledger"
 
@@ -164,14 +163,10 @@ describe("Pixiv Comic site integration", () => {
   })
 
   describe("shared utilities", () => {
-    it("exposes the correct base URL", () => {
-      expect(PIXIV_BASE_URL).toBe("https://comic.pixiv.net")
-    })
-
     it("creates app headers with required Pixiv Comic fields", () => {
       const headers = createPixivAppHeaders()
       expect(headers["x-requested-with"]).toBe("pixivcomic")
-      expect(headers["x-referer"]).toBe(PIXIV_BASE_URL)
+      expect(headers["x-referer"]).toBe("https://comic.pixiv.net")
     })
 
     it("sanitizes HTML text by stripping tags and collapsing whitespace", () => {
@@ -360,14 +355,6 @@ describe("Pixiv Comic site integration", () => {
   })
 
   describe("chapter-api utilities", () => {
-    it("rejects malformed chapter plans", () => {
-      expect(() =>
-        ChapterImagePlanSchema.parse({
-          imageUrls: ["https://img.pixiv.net/page1.jpg", "not-a-url"],
-        })
-      ).toThrow()
-    })
-
     it("offscreen image downloads use the declared image endpoint client", async () => {
       const { offscreenSiteAdapter } =
         await import("@/src/site-integrations/pixiv-comic/offscreen-runtime")
