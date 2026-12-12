@@ -1,24 +1,32 @@
+import { useState } from "react"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { NumberStepper } from "../components/primitives/NumberStepper"
+import { GlobalPacingControls } from "../components/GlobalPacingControls"
+import { resolveRatePolicyField } from "../components/RateLimitingForm-policy"
+import { SettingSourceLabel } from "../components/SettingSourceLabel"
 import { NetworkPacingPreview } from "../components/NetworkPacingPreview"
 
-import { Input } from "@/components/ui/input"
-import { Slider } from "@/components/ui/slider"
 import type { ExtensionSettings } from "@/src/domain/settings/types"
 import type {
   SiteIntegrationEnablementMap,
   SiteOverridesMap,
 } from "@/src/domain/site-integrations/storage-schemas"
 import { getDefinitions, isEnabled } from "@/src/site-integrations/catalog"
-import type { RateScopePolicy } from "@/src/types/rate-policy"
 import { t } from "@/src/runtime/i18n"
-import {
-  clampRatePolicyInteger,
-  RATE_POLICY_LIMITS,
-} from "@/src/shared/rate-policy-limits"
 import { SettingsGroup } from "../components/primitives/SettingsGroup"
 import { SettingsRow } from "../components/primitives/SettingsRow"
 import { SettingsSectionHeader } from "../components/primitives/SettingsSectionHeader"
 import { RetryLimitWarning } from "../components/RetryLimitWarning"
+
+const GLOBAL_PACING = ":global"
 
 interface NetworkTabProps {
   settings: ExtensionSettings
@@ -33,17 +41,40 @@ export function NetworkTab({
   siteIntegrationEnablement = {},
   onChange,
 }: NetworkTabProps) {
-  const updateGlobalPolicy = (
-    scope: "image" | "chapter",
-    policy: Partial<RateScopePolicy>
-  ) => {
-    onChange({
-      globalPolicy: {
-        ...settings.globalPolicy,
-        [scope]: { ...settings.globalPolicy[scope], ...policy },
-      },
-    })
-  }
+  const sites = getDefinitions()
+    .filter((site) => site.shipped)
+    .sort((a, b) => a.name.localeCompare(b.name))
+  const [selection, setSelection] = useState(
+    () =>
+      sites.find((site) => isEnabled(site.id, siteIntegrationEnablement))?.id ??
+      sites[0]?.id ??
+      GLOBAL_PACING
+  )
+  const site = sites.find((site) => site.id === selection)
+  const override = site && overrides[site.id]
+  const defaults = site?.policyDefaults
+  const { image, chapter } = settings.globalPolicy
+  const concurrency = resolveRatePolicyField(
+    override?.imagePolicy?.concurrency,
+    defaults?.image?.concurrency,
+    image.concurrency
+  )
+  const imageDelay = resolveRatePolicyField(
+    override?.imagePolicy?.delayMs,
+    defaults?.image?.delayMs,
+    image.delayMs
+  )
+  const chapterDelay = resolveRatePolicyField(
+    override?.chapterPolicy?.delayMs,
+    defaults?.chapter?.delayMs,
+    chapter.delayMs
+  )
+
+  const pacingFields = [
+    ["options_imageConcurrency", concurrency],
+    ["options_imageRequestDelay", imageDelay],
+    ["options_chapterDelay", chapterDelay],
+  ] as const
 
   const updateGlobalRetries = (
     updates: Partial<ExtensionSettings["globalRetries"]>
@@ -51,16 +82,13 @@ export function NetworkTab({
     onChange({ globalRetries: { ...settings.globalRetries, ...updates } })
   }
 
-  const imagePolicy = settings.globalPolicy.image
-  const chapterPolicy = settings.globalPolicy.chapter
   const retries = settings.globalRetries
   const retryWarnings = (scope: "image" | "chapter") =>
-    getDefinitions().flatMap((provider) => {
+    sites.flatMap((provider) => {
       const limit = provider.retryWarningThresholds?.[scope]
       return limit !== undefined &&
         retries[scope] > limit &&
         overrides[provider.id]?.retries?.[scope] === undefined &&
-        provider.shipped &&
         isEnabled(provider.id, siteIntegrationEnablement)
         ? [
             <RetryLimitWarning
@@ -86,165 +114,73 @@ export function NetworkTab({
         <div className="@container">
           <div className="options-pacing-layout">
             <div className="min-w-0 divide-y divide-border/70">
-              {/* Image Concurrency Slider */}
               <SettingsRow
-                title={
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span>{t("options_imageConcurrency")}</span>
-                    <span className="text-xs tabular-nums text-foreground font-semibold">
-                      {imagePolicy.concurrency}
-                    </span>
-                  </div>
-                }
+                title={t("options_pacingFor")}
+                htmlFor="pacing-site"
                 description={
-                  <div className="flex flex-col gap-2 mt-2">
-                    <p className="text-xs text-muted-foreground">
-                      {t("options_imageConcurrencyDesc")}
-                    </p>
-                    <Slider
-                      thumbAriaLabel={t("options_imageConcurrency")}
-                      id="image-concurrency-slider"
-                      data-testid="image-concurrency-slider"
-                      value={[imagePolicy.concurrency]}
-                      min={RATE_POLICY_LIMITS.MIN_CONCURRENCY}
-                      max={RATE_POLICY_LIMITS.MAX_CONCURRENCY}
-                      step={1}
-                      onValueChange={([value]) =>
-                        updateGlobalPolicy("image", { concurrency: value })
-                      }
-                      className="py-2 max-w-md"
-                    />
-                  </div>
+                  <span id="pacing-site-description">
+                    {t(
+                      site
+                        ? "options_sitePacingHelp"
+                        : "options_globalPacingHelp"
+                    )}
+                  </span>
                 }
-                align="start"
-              />
-
-              {/* Image Request Delay */}
-              <SettingsRow
-                title={t("options_imageRequestDelay")}
-                description={
-                  <div className="flex flex-col gap-2 mt-1">
-                    <p className="text-xs text-muted-foreground">
-                      {t("options_imageRequestDelayDesc")}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                      {[
-                        { label: "0ms", val: 0 },
-                        { label: "200ms", val: 200 },
-                        { label: "500ms", val: 500 },
-                        { label: "1000ms", val: 1000 },
-                      ].map((preset) => (
-                        <button
-                          key={preset.val}
-                          type="button"
-                          onClick={() =>
-                            updateGlobalPolicy("image", { delayMs: preset.val })
-                          }
-                          aria-pressed={imagePolicy.delayMs === preset.val}
-                          className="inline-flex min-h-6 cursor-pointer items-center rounded-md border bg-muted/60 px-2 tabular-nums text-xs transition-colors duration-150 hover:bg-accent aria-pressed:border-primary aria-pressed:bg-accent aria-pressed:text-accent-foreground"
-                        >
-                          {preset.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                }
-                htmlFor="image-request-delay"
-                align="start"
                 control={
-                  <div className="flex items-center gap-1.5">
-                    <Input
-                      id="image-request-delay"
-                      data-testid="request-delay-input"
-                      type="number"
-                      min={RATE_POLICY_LIMITS.MIN_DELAY_MS}
-                      max={RATE_POLICY_LIMITS.MAX_DELAY_MS}
-                      step={100}
-                      value={imagePolicy.delayMs}
-                      onChange={(e) =>
-                        updateGlobalPolicy("image", {
-                          delayMs: clampRatePolicyInteger(
-                            Number(e.target.value),
-                            RATE_POLICY_LIMITS.MIN_DELAY_MS,
-                            RATE_POLICY_LIMITS.MAX_DELAY_MS
-                          ),
-                        })
-                      }
-                      className="tabular-nums w-28"
-                    />
-                    <span className="text-xs text-muted-foreground tabular-nums">
-                      ms
-                    </span>
-                  </div>
+                  <Select value={selection} onValueChange={setSelection}>
+                    <SelectTrigger
+                      id="pacing-site"
+                      aria-describedby="pacing-site-description"
+                      className="w-48"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {sites.map((site) => (
+                          <SelectItem key={site.id} value={site.id}>
+                            {site.name}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                      <SelectSeparator />
+                      <SelectItem value={GLOBAL_PACING}>
+                        {t("options_globalPacing")}
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
                 }
               />
-
-              {/* Chapter Delay */}
-              <SettingsRow
-                title={t("options_chapterDelay")}
-                description={
-                  <div className="flex flex-col gap-2 mt-1">
-                    <p className="text-xs text-muted-foreground">
-                      {t("options_chapterDelayDesc")}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                      {[
-                        { label: "0ms", val: 0 },
-                        { label: "500ms", val: 500 },
-                        { label: "1000ms", val: 1000 },
-                        { label: "2000ms", val: 2000 },
-                      ].map((preset) => (
-                        <button
-                          key={preset.val}
-                          type="button"
-                          onClick={() =>
-                            updateGlobalPolicy("chapter", {
-                              delayMs: preset.val,
-                            })
-                          }
-                          aria-pressed={chapterPolicy.delayMs === preset.val}
-                          className="inline-flex min-h-6 cursor-pointer items-center rounded-md border bg-muted/60 px-2 tabular-nums text-xs transition-colors duration-150 hover:bg-accent aria-pressed:border-primary aria-pressed:bg-accent aria-pressed:text-accent-foreground"
-                        >
-                          {preset.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                }
-                htmlFor="chapter-delay"
-                align="start"
-                control={
-                  <div className="flex items-center gap-1.5">
-                    <Input
-                      id="chapter-delay"
-                      data-testid="chapter-delay-input"
-                      type="number"
-                      min={RATE_POLICY_LIMITS.MIN_DELAY_MS}
-                      max={RATE_POLICY_LIMITS.MAX_DELAY_MS}
-                      step={100}
-                      value={chapterPolicy.delayMs}
-                      onChange={(e) =>
-                        updateGlobalPolicy("chapter", {
-                          delayMs: clampRatePolicyInteger(
-                            Number(e.target.value),
-                            RATE_POLICY_LIMITS.MIN_DELAY_MS,
-                            RATE_POLICY_LIMITS.MAX_DELAY_MS
-                          ),
-                        })
-                      }
-                      className="tabular-nums w-28"
-                    />
-                    <span className="text-xs text-muted-foreground tabular-nums">
-                      ms
-                    </span>
-                  </div>
-                }
-              />
+              {site ? (
+                pacingFields.map(([key, field]) => (
+                  <SettingsRow
+                    key={key}
+                    title={
+                      <SettingSourceLabel
+                        id={key}
+                        label={t(key)}
+                        source={field.source}
+                      />
+                    }
+                    control={
+                      <output
+                        id={key}
+                        aria-describedby={key + "-source"}
+                        className="text-sm font-semibold tabular-nums"
+                      >
+                        {field.value}
+                      </output>
+                    }
+                  />
+                ))
+              ) : (
+                <GlobalPacingControls settings={settings} onChange={onChange} />
+              )}
             </div>
             <NetworkPacingPreview
-              imageDelay={imagePolicy.delayMs}
-              concurrency={imagePolicy.concurrency}
-              chapterDelay={chapterPolicy.delayMs}
+              imageDelay={imageDelay.value}
+              concurrency={concurrency.value}
+              chapterDelay={chapterDelay.value}
             />
           </div>
         </div>

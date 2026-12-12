@@ -456,6 +456,29 @@ describe("queued settings isolation", () => {
     })
   })
 
+  it("uses global pacing only for fields missing from both the site and its overrides", () => {
+    const settings = makeSettings({
+      globalPolicy: {
+        image: { concurrency: 7, delayMs: 600 },
+        chapter: { delayMs: 1250 },
+      },
+      globalRetries: { image: 0, chapter: 5 },
+    })
+    const snapshot = createTaskSettingsSnapshot(settings, "custom-site", {
+      sitePolicyDefaults: {
+        image: { concurrency: 3 },
+        chapter: { delayMs: 1000 },
+      },
+      siteOverride: { chapterPolicy: { delayMs: 0 } },
+    })
+
+    expect(snapshot.rateLimitSettings).toEqual({
+      image: { concurrency: 3, delayMs: 600 },
+      chapter: { concurrency: 1, delayMs: 0 },
+    })
+    expect(snapshot.retrySettings).toEqual({ image: 0, chapter: 5 })
+  })
+
   it("rejects an invalid current settings document", () => {
     const settings = makeSettings({
       globalPolicy: {

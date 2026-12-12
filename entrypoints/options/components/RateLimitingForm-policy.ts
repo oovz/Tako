@@ -4,12 +4,11 @@ export type RatePolicySource = "override" | "siteIntegration" | "global"
 export function resolveRatePolicyField(
   override: number | undefined,
   siteIntegrationDefault: number | undefined,
-  globalDefault: number | undefined,
-  fallback: number
+  globalDefault: number
 ): { value: number; source: RatePolicySource } {
   if (override != null) return { value: override, source: "override" }
   if (siteIntegrationDefault != null) {
     return { value: siteIntegrationDefault, source: "siteIntegration" }
   }
-  return { value: globalDefault ?? fallback, source: "global" }
+  return { value: globalDefault, source: "global" }
 }

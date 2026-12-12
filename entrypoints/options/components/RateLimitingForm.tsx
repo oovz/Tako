@@ -60,8 +60,7 @@ function NumericPolicyField({
   const effective = resolveRatePolicyField(
     value[field],
     siteIntegrationDefault?.[field],
-    globalValue?.[field],
-    definition.fallback
+    globalValue?.[field] ?? definition.fallback
   )
   const labelScope =
     scope === "image" ? t("options_imageScope") : t("options_chapter")

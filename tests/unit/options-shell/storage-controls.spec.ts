@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { StorageTab } from "@/entrypoints/options/tabs/StorageTab"
 import { NetworkTab } from "@/entrypoints/options/tabs/NetworkTab"
+import { GlobalPacingControls } from "@/entrypoints/options/components/GlobalPacingControls"
 import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
 import { RATE_POLICY_LIMITS } from "@/src/shared/rate-policy-limits"
 import { OptionsPage } from "@/entrypoints/options/main-options-page"
@@ -158,7 +159,10 @@ it("changes metadata switches without replacing unrelated download settings", as
 it("bounds image and chapter delays independently and retains the other policy fields", async () => {
   await act(async () =>
     root.render(
-      createElement(NetworkTab, { settings: DEFAULT_SETTINGS, onChange })
+      createElement(GlobalPacingControls, {
+        settings: DEFAULT_SETTINGS,
+        onChange,
+      })
     )
   )
   await enter("#image-request-delay", "-100")
@@ -191,6 +195,14 @@ it("bounds image and chapter delays independently and retains the other policy f
       chapter: { ...DEFAULT_SETTINGS.globalPolicy.chapter, delayMs: 0 },
     },
   })
+})
+
+it("updates global retries independently of the previewed site", async () => {
+  await act(async () =>
+    root.render(
+      createElement(NetworkTab, { settings: DEFAULT_SETTINGS, onChange })
+    )
+  )
   await enter("#image-retries", "")
   expect(onChange).toHaveBeenLastCalledWith({
     globalRetries: { ...DEFAULT_SETTINGS.globalRetries, image: 0 },

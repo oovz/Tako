@@ -57,6 +57,8 @@ Both actions use the task’s original filenames, save location, and file-confli
 
 A folder-save error ends the task and skips the remaining chapters. Already saved files stay on disk. Turn on **Use Browser Downloads if the folder is unavailable** before creating a task to allow it to switch destinations. Tako can switch only before the first attempt to write to the folder.
 
+To check how many images a site downloads at once and how long it waits between requests, choose the site under **Options → Network & Speed → Pacing for**. To change these values, open the site in **Site Integrations**. All current sites have their own defaults, so changing **Global fallback** alone has no effect on them.
+
 Set **Image Retries** and **Chapter Retries** under **Options → Network & Speed**. For a single site, set an override under **Site Integrations**. You can save a value above a site’s recommended limit. Changes apply to newly queued tasks.
 
 How retries behave by format:

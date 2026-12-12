@@ -1404,6 +1404,18 @@
   "options_exampleOutput": {
     "message": "出力例"
   },
+  "options_pacingFor": {
+    "message": "ダウンロード間隔のプレビュー"
+  },
+  "options_sitePacingHelp": {
+    "message": "変更するには、「サイト統合」でこのサイトの設定を開いてください。"
+  },
+  "options_globalPacing": {
+    "message": "共通の既定値"
+  },
+  "options_globalPacingHelp": {
+    "message": "現在、この値を使うサイトはありません。サイトの既定値も個別設定もない場合にのみ使われます。"
+  },
   "options_pacingPreview": {
     "message": "リクエストの間隔"
   },

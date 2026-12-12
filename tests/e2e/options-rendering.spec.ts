@@ -1,4 +1,10 @@
+import type { Page } from "@playwright/test"
 import { test, expect } from "./fixtures/extension"
+
+async function selectPacing(page: Page, name: string) {
+  await page.getByRole("combobox", { name: "Pacing for" }).click()
+  await page.getByRole("option", { name, exact: true }).click()
+}
 
 test.describe("Options Page", () => {
   test("opens General settings", async ({ page, extensionId }) => {
@@ -66,7 +72,7 @@ test.describe("Options Page", () => {
     ).toHaveCount(0)
   })
 
-  test("persists chapter delay without exposing chapter concurrency", async ({
+  test("keeps saved fallback delays separate from site pacing", async ({
     page,
     extensionId,
   }) => {
@@ -77,9 +83,13 @@ test.describe("Options Page", () => {
 
     await expect(page.locator("#root")).toBeVisible({ timeout: 10000 })
 
+    await selectPacing(page, "Global fallback")
     await expect(
       page.locator('[data-testid="concurrent-chapters-slider"]')
     ).toHaveCount(0)
+    await expect(
+      page.getByText(/No current site uses these values/)
+    ).toBeVisible()
     const input = page.locator('[data-testid="chapter-delay-input"]')
     await input.fill("1250")
     const preview = page.getByRole("group", {
@@ -118,6 +128,18 @@ test.describe("Options Page", () => {
     expect("maxConcurrentChapters" in settings.downloads).toBe(false)
     expect("maxConcurrentDownloads" in settings.downloads).toBe(false)
     expect(settings.globalPolicy.chapter.concurrency).toBe(1)
+
+    await selectPacing(page, "pixivコミック")
+    await expect(input).toBeHidden()
+    await expect(preview.getByRole("listitem")).toHaveText([
+      "0 ms",
+      "1,000 ms",
+      "2,000 ms",
+    ])
+    await expect(preview.locator(".options-chapter-gap")).toContainText(
+      "2,000 ms"
+    )
+    await expect(page.getByText(/open Site Integrations/)).toBeVisible()
   })
 
   test("keeps download destination controls in Storage instead of General", async ({
@@ -398,6 +420,7 @@ test("keeps moving selection surfaces aligned after rapid changes and responsive
   await expect(
     page.getByRole("button", { name: "Replay example", exact: true })
   ).toHaveAttribute("aria-disabled", "true")
+  await selectPacing(page, "Global fallback")
   await page.getByTestId("request-delay-input").fill("700")
   await expect
     .poll(() =>
@@ -645,6 +668,7 @@ test("replays a finite pacing example and stops motion when the OS preference ch
     name: "Request pattern",
     exact: true,
   })
+  await selectPacing(page, "Global fallback")
   await page.getByTestId("request-delay-input").fill("1000")
   await page.getByTestId("chapter-delay-input").fill("2000")
   await page

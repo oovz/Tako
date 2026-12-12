@@ -1407,6 +1407,18 @@
   "options_exampleOutput": {
     "message": "Example output"
   },
+  "options_pacingFor": {
+    "message": "Pacing for"
+  },
+  "options_sitePacingHelp": {
+    "message": "To change these values, open Site Integrations and configure this site."
+  },
+  "options_globalPacing": {
+    "message": "Global fallback"
+  },
+  "options_globalPacingHelp": {
+    "message": "No current site uses these values. They apply only when a site has no default or override."
+  },
   "options_pacingPreview": {
     "message": "Request pattern"
   },

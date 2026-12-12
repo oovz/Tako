@@ -1404,6 +1404,18 @@
   "options_exampleOutput": {
     "message": "輸出範例"
   },
+  "options_pacingFor": {
+    "message": "下載節奏"
+  },
+  "options_sitePacingHelp": {
+    "message": "如要調整這些數值，請前往「網站整合」設定此網站。"
+  },
+  "options_globalPacing": {
+    "message": "全域預設值"
+  },
+  "options_globalPacingHelp": {
+    "message": "目前沒有網站使用這些數值。只有在網站沒有預設值且你未個別設定時，才會使用全域預設值。"
+  },
   "options_pacingPreview": {
     "message": "請求節奏"
   },

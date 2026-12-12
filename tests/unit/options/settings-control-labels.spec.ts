@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 
 import { ArchiveFormatPicker } from "@/entrypoints/options/components/ArchiveFormatPicker"
-import { NetworkTab } from "@/entrypoints/options/tabs/NetworkTab"
+import { GlobalPacingControls } from "@/entrypoints/options/components/GlobalPacingControls"
 import { GeneralTab } from "@/entrypoints/options/tabs/GeneralTab"
 import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
 import { PathVisualization } from "@/entrypoints/options/components/PathVisualization"
@@ -64,7 +64,7 @@ describe("options control labels", () => {
 
   it("gives the image concurrency slider thumb an accessible name", () => {
     const markup = renderToStaticMarkup(
-      createElement(NetworkTab, {
+      createElement(GlobalPacingControls, {
         settings: DEFAULT_SETTINGS,
         onChange: vi.fn(),
       })

@@ -1404,6 +1404,18 @@
   "options_exampleOutput": {
     "message": "输出示例"
   },
+  "options_pacingFor": {
+    "message": "下载节奏"
+  },
+  "options_sitePacingHelp": {
+    "message": "要调整这些数值，请在“站点集成”中配置该站点。"
+  },
+  "options_globalPacing": {
+    "message": "全局默认值"
+  },
+  "options_globalPacingHelp": {
+    "message": "目前没有站点使用这些数值。只有站点未提供默认值且你未单独设置时，才会使用全局默认值。"
+  },
   "options_pacingPreview": {
     "message": "请求节奏"
   },

@@ -9,6 +9,8 @@ import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
 import { ExtensionSettingsSchema } from "@/src/domain/settings/schema"
 import type { ExtensionSettings } from "@/src/domain/settings/types"
 import { t } from "@/src/runtime/i18n"
+import { createTaskSettingsSnapshot } from "@/src/runtime/settings-snapshot"
+import { getDefinition } from "@/src/site-integrations/catalog"
 
 let root: Root
 let container: HTMLDivElement
@@ -79,8 +81,59 @@ async function choose(selector: string, label: string) {
   await act(async () => option!.click())
 }
 
+it("previews the selected site's defaults and overrides as they apply to a new task", async () => {
+  const site = getDefinition("pixiv-comic")!
+  const override = {
+    imagePolicy: { concurrency: 4 },
+    chapterPolicy: { delayMs: 0 },
+  }
+  const snapshot = createTaskSettingsSnapshot(DEFAULT_SETTINGS, site.id, {
+    sitePolicyDefaults: site.policyDefaults,
+    siteOverride: override,
+  })
+  await act(async () =>
+    root.render(
+      createElement(NetworkTab, {
+        settings: DEFAULT_SETTINGS,
+        overrides: { [site.id]: override },
+        onChange,
+      })
+    )
+  )
+  await choose("#pacing-site", site.name)
+  expect(onChange).not.toHaveBeenCalled()
+  expect(container.querySelector('[role="slider"]')).toBeNull()
+
+  const { image, chapter } = snapshot.rateLimitSettings
+  expect(image).toEqual({ concurrency: 4, delayMs: 1000 })
+  expect(chapter).toEqual({ concurrency: 1, delayMs: 0 })
+  const values = Array.from(container.querySelectorAll("output"), (output) => [
+    output.textContent,
+    document.getElementById(output.getAttribute("aria-describedby")!)
+      ?.textContent,
+  ])
+  expect(values).toEqual([
+    [String(image.concurrency), t("options_override")],
+    [String(image.delayMs), t("options_siteIntegrationDefault")],
+    [String(chapter.delayMs), t("options_override")],
+  ])
+  const preview = container.querySelector(
+    `[aria-label="${t("options_pacingPreview")}"]`
+  )!
+  expect(preview.querySelectorAll(".options-image-slot")).toHaveLength(
+    image.concurrency
+  )
+  expect(
+    Array.from(preview.querySelectorAll("li"), (item) => item.textContent)
+  ).toEqual(
+    [0, 1, 2].map((index) => `${(image.delayMs * index).toLocaleString()} ms`)
+  )
+  expect(preview.querySelector("strong")?.textContent).toBe("0 ms")
+})
+
 it("changes image concurrency in integral steps through the slider keyboard", async () => {
   await renderTab("network")
+  await choose("#pacing-site", t("options_globalPacing"))
   const slider = container.querySelector<HTMLElement>('[role="slider"]')!
   await act(async () => {
     slider.focus()
@@ -108,6 +161,7 @@ it("changes image concurrency in integral steps through the slider keyboard", as
 
 it("applies zero-delay presets while preserving the other policy fields", async () => {
   await renderTab("network")
+  await choose("#pacing-site", t("options_globalPacing"))
   const buttons = Array.from(container.querySelectorAll("button")).filter(
     (button) => button.textContent === "0ms"
   )
