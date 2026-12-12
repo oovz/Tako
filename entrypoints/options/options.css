@@ -142,7 +142,7 @@
   --primary: #20221f;
   --primary-foreground: #fff;
   --border: #e2e3dc;
-  --input: #c7c9c0;
+  --input: #85877e;
   --ring: #1d5fbf;
   --sidebar: #f6f6f3;
   --download-progress: #34634e;
@@ -250,6 +250,10 @@
   font-size: 13px;
   background: var(--background);
   box-shadow: none;
+}
+.tako-options :where(input, select, button[role="combobox"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 .options-choices {
   padding: 3px;
@@ -644,7 +648,8 @@
   --primary: #eeeee8;
   --primary-foreground: #20211f;
   --border: #393c33;
-  --input: #62685a;
+  --input: #919789;
+  --ring: #90baff;
   --sidebar: #191a18;
   --options-canvas: #191a18;
   --options-well: #272923;

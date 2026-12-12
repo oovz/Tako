@@ -7,16 +7,22 @@ async function selectPacing(page: Page, name: string) {
 }
 
 test.describe("Options Page", () => {
-  test("opens General settings", async ({ page, extensionId }) => {
+  test("shows keyboard focus when tabbing from navigation to the language selector", async ({
+    page,
+    extensionId,
+  }) => {
     await page.goto(`chrome-extension://${extensionId}/options.html`)
-    await page.waitForLoadState("domcontentloaded")
-
-    // Wait for page content to load
-    await expect(page.locator("#root")).toBeVisible({ timeout: 10000 })
-
-    // Verify options page loaded - check for sidebar navigation
-    await expect(page.getByText("Tako Settings")).toBeVisible()
-    await expect(page.getByRole("button", { name: "General" })).toBeVisible()
+    const navigation = page.getByRole("navigation", { name: "Tako Settings" })
+    await expect(
+      navigation.getByRole("button", { name: "General" })
+    ).toHaveAttribute("aria-current", "page")
+    const language = page.getByRole("combobox", { name: "Language" })
+    await expect(language).toBeVisible()
+    await navigation.getByRole("button").last().focus()
+    await page.keyboard.press("Tab")
+    await expect(language).toBeFocused()
+    await expect(language).not.toHaveCSS("outline-style", "none")
+    await expect(language).not.toHaveCSS("outline-width", "0px")
   })
 
   test("displays download format selector", async ({ page, extensionId }) => {
