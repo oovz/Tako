@@ -2,6 +2,7 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 import { strFromU8, unzipSync } from "fflate"
+import capturedEpisode from "@/tests/fixtures/site-integrations/shonenjumpplus/captured-episode.json"
 
 type WorkerResponse =
   | { type: "input-consumed"; inputId: string }
@@ -227,6 +228,65 @@ describe("zip.worker streaming archive protocol", () => {
     expect(files["001.jpg"]).toEqual(new Uint8Array([0xff, 0xd8, 0xff, 0xe0]))
     expect(files["002.png"]).toEqual(new Uint8Array([0x89, 0x50, 0x4e, 0x47]))
   })
+
+  it.each([
+    ["cbz", false],
+    ["zip", true],
+  ] as const)(
+    "keeps Shonen Jump+ pages in order with the final image extensions in %s (numbered=%s)",
+    async (extension, normalizeImageFilenames) => {
+      await installWorkerRuntime()
+      const stems = capturedEpisode.readableProduct.pageStructure.pages
+        .filter((page) => page.type === "main")
+        .map((page) => new URL(page.src!).pathname.split("/").pop()!)
+      const images = [
+        ["000-cover.jpg", "image/jpeg"],
+        ["scan.1.jpg", "image/webp"],
+        ["title.JPEG", "image/jpeg"],
+        ...stems.map((stem) => [stem, "image/png"]),
+      ]
+      sendMessage({
+        type: "init",
+        chapterTitle: "Pages",
+        extension,
+        normalizeImageFilenames,
+        totalImages: images.length,
+      })
+      images.forEach(([filename, mimeType], index) =>
+        sendMessage({
+          type: "addImage",
+          filename,
+          mimeType,
+          index,
+          buffer: new Uint8Array([index]).buffer,
+        })
+      )
+      sendMessage({ type: "finalize" })
+
+      const terminal = await waitForTerminalMessage()
+      expect(terminal.success).toBe(true)
+      if (!terminal.success) return
+      const entries = unzipSync(new Uint8Array(terminal.buffer))
+      expect(Object.keys(entries)).toEqual(
+        normalizeImageFilenames
+          ? [
+              "01.jpg",
+              "02.webp",
+              "03.jpg",
+              ...stems.map((_, i) => `${String(i + 4).padStart(2, "0")}.png`),
+            ]
+          : [
+              "000-cover.jpg",
+              "scan.1.webp",
+              "title.JPEG",
+              ...stems.map((stem) => `${stem}.png`),
+            ]
+      )
+      expect(Object.values(entries).map((bytes) => bytes[0])).toEqual(
+        images.map((_, index) => index)
+      )
+    }
+  )
 
   it("resets archive state between chapters", async () => {
     await installWorkerRuntime()

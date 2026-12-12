@@ -1,7 +1,7 @@
 // Web Worker: create ZIP/CBZ archives from images and metadata using fflate streaming
 // Runs CPU-heavy zipping off the main offscreen thread with streaming compression.
 import { Zip, ZipDeflate, ZipPassThrough, strToU8 } from "fflate"
-import { normalizeImageFilename } from "@/src/shared/filename-sanitizer"
+import { buildArchiveImageFilename } from "@/src/shared/output-filenames"
 import { assertNonemptyImagePayload } from "@/src/shared/site-integration-utils"
 import { MAX_ARCHIVE_BYTES } from "@/src/constants/timeouts"
 
@@ -22,9 +22,8 @@ type AddImageMsg = {
   inputId?: string
   filename: string
   buffer: ArrayBuffer
-  // Additional data for normalization
-  index?: number // Image index (0-based)
-  mimeType?: string // Image MIME type for extension detection
+  index: number // Image index (0-based)
+  mimeType: string
 }
 type FinalizeMsg = { type: "finalize" }
 type ResetMsg = { type: "reset" }
@@ -221,19 +220,14 @@ class ZipArchiveRuntime {
     const zip = this.ensureZip()
     const bytes = new Uint8Array(message.buffer)
     assertNonemptyImagePayload(message.buffer)
-    let filename = message.filename
-    if (
-      this.state.normalizeImageFilenames &&
-      message.index !== undefined &&
-      message.mimeType
-    ) {
-      filename = normalizeImageFilename(
-        message.index,
-        this.state.totalImages,
-        message.mimeType,
-        this.state.imagePaddingDigits
-      )
-    }
+    const filename = buildArchiveImageFilename({
+      originalFilename: message.filename,
+      mimeType: message.mimeType,
+      index: message.index,
+      totalImages: this.state.totalImages,
+      normalizeImageFilenames: this.state.normalizeImageFilenames,
+      imagePaddingDigits: this.state.imagePaddingDigits,
+    })
     const image = new ZipPassThrough(filename)
     zip.add(image)
     image.push(bytes, true)

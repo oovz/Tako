@@ -4,14 +4,32 @@ import {
 } from "./filename-sanitizer"
 import { normalizeAllowedImageMimeType } from "./site-integration-utils"
 
-export function buildImageOutputFilename(input: {
+type ImageFilenameInput = {
   index: number
   totalImages: number
   originalFilename: string
   mimeType: string
   normalizeImageFilenames: boolean
   imagePaddingDigits: "auto" | 2 | 3 | 4 | 5
-}): string {
+}
+
+export function buildArchiveImageFilename(input: ImageFilenameInput): string {
+  if (input.normalizeImageFilenames) return buildImageOutputFilename(input)
+
+  const { originalFilename, mimeType } = input
+  const extension = getExtensionFromMimeType(
+    normalizeAllowedImageMimeType(mimeType)
+  )
+  const suffix = originalFilename.match(/\.(jpe?g|png|webp|gif|avif)$/i)
+  if (!suffix) return `${originalFilename}.${extension}`
+
+  const current = suffix[1].toLowerCase()
+  if (current === extension || (current === "jpeg" && extension === "jpg"))
+    return originalFilename
+  return `${originalFilename.slice(0, -suffix[0].length)}.${extension}`
+}
+
+export function buildImageOutputFilename(input: ImageFilenameInput): string {
   const {
     index,
     totalImages,
