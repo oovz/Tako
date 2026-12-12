@@ -7,7 +7,10 @@ import {
   E2E_SEED_TAB_CONTEXT_MESSAGE,
   registerE2EStateSeedListener,
 } from "@/entrypoints/background/e2e-state-seed"
-import { buildStartDownloadTask } from "@/entrypoints/background/download-queue-enqueue"
+import {
+  buildStartDownloadTask,
+  loadStartDownloadSettingsInputs,
+} from "@/entrypoints/background/download-queue-enqueue"
 import { resolveDownloadPlan } from "@/entrypoints/background/queue-helpers"
 import {
   canAdmitChapterDispatch,
@@ -31,6 +34,8 @@ import { runtimeMessageRegistry } from "@/src/runtime/runtime-message-contracts"
 import { SESSION_STORAGE_KEYS } from "@/src/runtime/storage-keys"
 import { createDefaultSettings } from "@/src/domain/settings/defaults"
 import { setEnablementMap } from "@/src/site-integrations/catalog"
+import { SiteIntegrationSettingsService } from "@/src/storage/site-integration-settings-service"
+import type { ActiveDispatchLease } from "@/src/domain/queue/state"
 import { QueueRepository } from "@/src/storage/queue-repository"
 import { QueueProjectionService } from "@/src/storage/queue-projection-service"
 import { HistoryRepository } from "@/src/storage/history-repository"
@@ -442,6 +447,97 @@ describe("canonical series state across real consumers", () => {
         request
       )
     ).toBe(true)
+  })
+
+  it("keeps MangaDex quality through lease replay and later chapters while new tasks use the edited setting", async () => {
+    const series = readySeed()
+    series.chapters[1].locked = false
+    expect(await seed(series)).toEqual({ success: true })
+    const { context } = (await cache.getCurrentSeriesContext(7, 2))!
+    const settings = new SiteIntegrationSettingsService()
+
+    async function enqueue(taskId: string) {
+      const settingsInputs = await loadStartDownloadSettingsInputs("mangadex", {
+        settingsRepository: { reload: async () => createDefaultSettings() },
+        siteOverridesService: { getAll: async () => ({}) },
+        siteIntegrationSettingsService: settings,
+      })
+      const task = buildStartDownloadTask({
+        context,
+        selectedChapters: context.chapters,
+        settingsInputs,
+        taskId,
+        now: Date.now(),
+      })
+      expect((await queue.enqueueDownloadTask(task)).outcome).toBe("applied")
+    }
+
+    async function message(
+      taskId: string,
+      index: number,
+      reusableLease?: ActiveDispatchLease
+    ) {
+      const latestTask = (await queue.getTask(taskId))!
+      const plan = await resolveDownloadPlan(latestTask)
+      const chapter = plan.chapters[index]
+      const identity = {
+        jobId: `${taskId}-${index}`,
+        taskId,
+        chapterId: chapter.id,
+        attempt: 1,
+      }
+      const { payload } = await createChapterDispatchMessage(
+        {
+          plan,
+          chapter,
+          taskChapter: latestTask.chapters[index],
+          latestTask,
+          destination: latestTask.settingsSnapshot.destination,
+          saveMode: "downloads-api",
+        },
+        { identity, reusableLease },
+        latestTask.settingsSnapshot,
+        settings
+      )
+      return payload
+    }
+
+    await settings.updateForSite("mangadex", { imageQuality: "data" })
+    session.mangadexUserPreferencesBySeries = {
+      [`mangadex#${seriesId}`]: { dataSaver: false, filteredLanguages: ["en"] },
+    }
+    const taskId = "original"
+    await enqueue(taskId)
+    await queue.startDownloadTask({ taskId, now: Date.now() })
+    const first = await message(taskId, 0)
+    expect(first.integrationContext?.data.mangadexConfiguredImageQuality).toBe(
+      "data"
+    )
+    const lease = createDispatchLease({ ...first, chapterId: first.chapter.id })
+    await expect(
+      queue.beginChapterDispatch({
+        taskId,
+        chapterId: first.chapter.id,
+        lease,
+        expectedPreviousLease: null,
+        now: Date.now(),
+      })
+    ).resolves.toMatchObject({ outcome: "applied" })
+
+    await settings.updateForSite("mangadex", { imageQuality: "data-saver" })
+    delete session.mangadexUserPreferencesBySeries
+    await queue.initialize()
+    const recovered = (await queue.getActiveDispatchLease())!
+    const replay = await message(taskId, 0, recovered)
+    expect(replay.fingerprint).toBe(first.fingerprint)
+    const second = await message(taskId, 1)
+    expect(second.integrationContext).toEqual(first.integrationContext)
+
+    await enqueue("new")
+    const next = await message("new", 0)
+    expect(next.integrationContext?.data.mangadexConfiguredImageQuality).toBe(
+      "data-saver"
+    )
   })
 
   it("rejects a schema-valid provider/source mismatch through public test seeding without changing state", async () => {

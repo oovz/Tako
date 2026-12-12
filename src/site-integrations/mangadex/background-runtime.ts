@@ -4,7 +4,6 @@ import type {
   SeriesDataResolutionResult,
   ServiceWorkerIntegration,
 } from "@/src/types/site-integrations"
-import { prepareMangadexDispatchContext } from "./dispatch-context"
 import {
   fetchMangadexChapterList,
   fetchMangadexSeriesMetadata,
@@ -152,13 +151,15 @@ const background: ServiceWorkerIntegration<MangadexDispatchContext> = {
     getCatalogOrigin: () => MANGADEX_API_BASE,
     resolveSeriesData: resolveMangadexSeriesData,
   },
-  async prepareDispatchContext(
-    input
-  ): Promise<MangadexDispatchContext | undefined> {
-    return prepareMangadexDispatchContext({
-      seriesKey: input.seriesKey,
-      siteIntegrationSettingsReader: input.siteIntegrationSettingsReader,
-    })
+  prepareDispatchContext({ settingsSnapshot }) {
+    // Only the captured quality affects chapter output. Live page preferences
+    // would change the dispatch fingerprint even when quality stays the same.
+    const { imageQuality } = settingsSnapshot.siteSettings
+    return Promise.resolve(
+      imageQuality === "data" || imageQuality === "data-saver"
+        ? { mangadexConfiguredImageQuality: imageQuality }
+        : undefined
+    )
   },
 }
 

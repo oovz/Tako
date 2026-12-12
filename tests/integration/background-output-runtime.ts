@@ -449,13 +449,13 @@ export async function backgroundOutputRuntime(
   })
   documentExists = true
   await worker.initialize()
-  function task(
+  async function task(
     id: string,
     integrationId = "mycomic",
     chapterIds = integrationId === "mangadex"
       ? ["22222222-2222-4222-8222-222222222222"]
       : ["492177"]
-  ): DownloadTaskState {
+  ): Promise<DownloadTaskState> {
     return {
       id,
       siteIntegrationId: integrationId,
@@ -478,7 +478,9 @@ export async function backgroundOutputRuntime(
         status: "queued",
         lastUpdated: Date.now(),
       })),
-      settingsSnapshot: createTaskSettingsSnapshot(settings, integrationId),
+      settingsSnapshot: createTaskSettingsSnapshot(settings, integrationId, {
+        siteSettings: await siteSettings.getForSite(integrationId),
+      }),
     }
   }
   async function enqueue(
@@ -486,7 +488,7 @@ export async function backgroundOutputRuntime(
     integrationId = "mycomic",
     chapterIds?: string[]
   ) {
-    const value = task(id, integrationId, chapterIds)
+    const value = await task(id, integrationId, chapterIds)
     expect((await queue.enqueueDownloadTask(value)).outcome).toBe("applied")
     return value
   }

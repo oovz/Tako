@@ -23,10 +23,7 @@ import {
   isMangadexTransientHttpStatus,
   type MangadexRetryBudget,
 } from "./api"
-import {
-  getContextMangadexPreferences,
-  resolveMangadexImageQuality,
-} from "./preferences"
+import { resolveMangadexImageQuality } from "./preferences"
 import { fetchImageWithStallDetection } from "@/src/runtime/fetch-image"
 import { integrationHttpClient } from "../http-client"
 import type {
@@ -216,9 +213,7 @@ export async function resolveMangadexChapterImageUrls(
     chapterUrl: summarizeUrlForDiagnostics(chapter.url),
     quality,
     urlCount: urls.length,
-    preferencesSource: getContextMangadexPreferences(context)
-      ? "integrationContext"
-      : "inProcessCache",
+    preferencesSource: context ? "integrationContext" : "default",
   })
 
   if (urls.length === 0) {

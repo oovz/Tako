@@ -14,7 +14,10 @@ import { backgroundSiteAdapter } from "@/src/site-integrations/mangadex/backgrou
 import { offscreenSiteAdapter as offscreenSiteAdapterImpl } from "@/src/site-integrations/mangadex/offscreen-runtime"
 import { fetchMangadexSeriesMetadata } from "@/src/site-integrations/mangadex/series-api"
 import { ChapterImagePlanSchema } from "@/src/site-integrations/chapter-plan"
-import { parseMangadexPagePreferences } from "@/src/site-integrations/mangadex/preferences"
+import {
+  parseMangadexPagePreferences,
+  resolveMangadexImageQuality,
+} from "@/src/site-integrations/mangadex/preferences"
 import type { RateLimitService } from "@/src/runtime/rate-limit"
 import { OffscreenLiveResourceLedger } from "@/src/runtime/offscreen-live-resource-ledger"
 
@@ -910,99 +913,53 @@ describe("MangaDex site integration", () => {
       ).toThrow()
     })
 
-    it("prepareDispatchContext forwards cached per-series preferences when auto-read is enabled", async () => {
-      siteIntegrationSettingsReader.getForSite.mockResolvedValue({
-        autoReadMangaDexSettings: true,
-      })
-
-      global.chrome = {
-        storage: {
-          session: {
-            get: vi.fn(async () => ({
-              mangadexUserPreferencesBySeries: {
-                "mangadex#series-1": {
-                  dataSaver: false,
-                  filteredLanguages: ["ja", "en"],
-                },
-              },
-            })),
-          },
+    it.each([
+      {
+        siteSettings: { autoReadMangaDexSettings: true, imageQuality: "data" },
+        expected: "data",
+      },
+      {
+        siteSettings: {
+          autoReadMangaDexSettings: false,
+          imageQuality: "data-saver",
         },
-      } as unknown as typeof chrome
+        expected: "data-saver",
+      },
+      { siteSettings: {}, expected: "data-saver" },
+    ])(
+      "uses $expected for captured settings $siteSettings without reading live preferences",
+      async ({ siteSettings, expected }) => {
+        const get = vi.fn()
+        global.chrome = {
+          storage: { session: { get } },
+        } as unknown as typeof chrome
 
-      const context =
-        await backgroundSiteAdapter.background.prepareDispatchContext?.({
-          taskId: "task-1",
-          seriesKey: "mangadex#series-1",
-          chapter: {
-            id: "ch-1",
-            url: "https://mangadex.org/chapter/ch-1",
-            title: "Chapter 1",
-            comicInfo: {},
-          },
-          settingsSnapshot: {
-            ...createTaskSettingsSnapshot(DEFAULT_SETTINGS, "mangadex"),
-          },
-          siteIntegrationSettingsReader,
-        })
+        const context =
+          await backgroundSiteAdapter.background.prepareDispatchContext?.({
+            taskId: "task-1",
+            seriesKey: "mangadex#series-1",
+            chapter: {
+              id: "ch-1",
+              url: "https://mangadex.org/chapter/ch-1",
+              title: "Chapter 1",
+              comicInfo: {},
+            },
+            settingsSnapshot: createTaskSettingsSnapshot(
+              DEFAULT_SETTINGS,
+              "mangadex",
+              { siteSettings }
+            ),
+            siteIntegrationSettingsReader,
+          })
 
-      expect(context).toEqual({
-        mangadexUserPreferences: {
-          dataSaver: false,
-          filteredLanguages: ["ja", "en"],
-        },
-      })
-      expect(chrome.storage.session.get).toHaveBeenCalledWith(
-        "mangadexUserPreferencesBySeries"
-      )
-    })
+        expect(resolveMangadexImageQuality(context)).toBe(expected)
+        expect(siteIntegrationSettingsReader.getForSite).not.toHaveBeenCalled()
+        expect(get).not.toHaveBeenCalled()
+      }
+    )
 
-    it("prepareDispatchContext does not read session preferences when auto-read is disabled", async () => {
-      siteIntegrationSettingsReader.getForSite.mockResolvedValue({
-        autoReadMangaDexSettings: false,
-      })
-
-      global.chrome = {
-        storage: {
-          session: {
-            get: vi.fn(async () => ({
-              mangadexUserPreferencesBySeries: {
-                "mangadex#series-1": {
-                  dataSaver: false,
-                  filteredLanguages: ["ja", "en"],
-                },
-              },
-            })),
-          },
-        },
-      } as unknown as typeof chrome
-
-      vi.resetModules()
-      const context =
-        await backgroundSiteAdapter.background.prepareDispatchContext?.({
-          taskId: "task-1",
-          seriesKey: "mangadex#series-1",
-          chapter: {
-            id: "ch-1",
-            url: "https://mangadex.org/chapter/ch-1",
-            title: "Chapter 1",
-            comicInfo: {},
-          },
-          settingsSnapshot: {
-            ...createTaskSettingsSnapshot(DEFAULT_SETTINGS, "mangadex"),
-          },
-          siteIntegrationSettingsReader,
-        })
-
-      expect(context).toBeUndefined()
-      expect(chrome.storage.session.get).not.toHaveBeenCalled()
-    })
-
-    it("rejects malformed stored per-series preferences instead of dropping them", async () => {
-      siteIntegrationSettingsReader.getForSite.mockResolvedValue({
-        autoReadMangaDexSettings: true,
-      })
-
+    it("rejects malformed cached preferences before writing another series", async () => {
+      const set = vi.fn()
       global.chrome = {
         storage: {
           session: {
@@ -1015,68 +972,18 @@ describe("MangaDex site integration", () => {
                 },
               },
             })),
+            set,
           },
         },
       } as unknown as typeof chrome
 
       await expect(
-        backgroundSiteAdapter.background.prepareDispatchContext?.({
-          taskId: "task-1",
-          seriesKey: "mangadex#series-1",
-          chapter: {
-            id: "ch-1",
-            url: "https://mangadex.org/chapter/ch-1",
-            title: "Chapter 1",
-            comicInfo: {},
-          },
-          settingsSnapshot: {
-            ...createTaskSettingsSnapshot(DEFAULT_SETTINGS, "mangadex"),
-          },
-          siteIntegrationSettingsReader,
+        backgroundSiteAdapter.background.persistPageProbeData?.({
+          seriesId: "series-2",
+          pageProbeData: { dataSaver: true },
         })
       ).rejects.toThrow()
-    })
-
-    it("prepareDispatchContext forwards configured MangaDex imageQuality when offscreen cannot read storage directly", async () => {
-      siteIntegrationSettingsReader.getAll.mockResolvedValue({
-        mangadex: {
-          imageQuality: "data",
-        },
-      })
-      siteIntegrationSettingsReader.getForSite.mockResolvedValue({
-        autoReadMangaDexSettings: false,
-        imageQuality: "data",
-      })
-
-      global.chrome = {
-        storage: {
-          session: {
-            get: vi.fn(async () => ({
-              mangadexUserPreferencesBySeries: {},
-            })),
-          },
-        },
-      } as unknown as typeof chrome
-
-      const context =
-        await backgroundSiteAdapter.background.prepareDispatchContext?.({
-          taskId: "task-1",
-          seriesKey: "mangadex#series-1",
-          chapter: {
-            id: "ch-1",
-            url: "https://mangadex.org/chapter/ch-1",
-            title: "Chapter 1",
-            comicInfo: {},
-          },
-          settingsSnapshot: {
-            ...createTaskSettingsSnapshot(DEFAULT_SETTINGS, "mangadex"),
-          },
-          siteIntegrationSettingsReader,
-        })
-
-      expect(context).toEqual({
-        mangadexConfiguredImageQuality: "data",
-      })
+      expect(set).not.toHaveBeenCalled()
     })
 
     it("resolveChapterPlan honors typed MangaDex dispatch preferences for quality selection", async () => {
