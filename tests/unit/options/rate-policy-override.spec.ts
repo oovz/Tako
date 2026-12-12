@@ -6,6 +6,13 @@ import {
 } from "@/entrypoints/options/hooks/rate-policy-override"
 
 describe("image rate policy override normalization", () => {
+  it.each([
+    [{ concurrency: 4, delayMs: undefined }, { concurrency: 4 }],
+    [{ concurrency: undefined, delayMs: 0 }, { delayMs: 0 }],
+  ])("omits cleared image policy keys when saving %o", (input, expected) => {
+    expect(normalizeImagePolicyOverride(input)).toStrictEqual(expected)
+  })
+
   it("preserves an explicit zero delay", () => {
     expect(normalizeImagePolicyOverride({ delayMs: 0 })).toEqual({
       delayMs: 0,
