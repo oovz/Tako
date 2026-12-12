@@ -73,6 +73,6 @@ To queue another batch, open a different series or select more chapters, then cl
 - Use **Retry failed chapters** to try the unfinished parts of a task again. A partially saved chapter starts again from the beginning.
 - Use **Restart task** to download every chapter in that task again.
 - Use **Cancel download** to stop the task’s remaining work. Files already saved stay on disk, and transfers already accepted by your browser continue.
-- Open **Activity & History** in Options to see older tasks and chapter records.
+- Open **Options → Activity & History** to see every retained task. In **Chapter history**, select **Older entries** to go back 20 chapters at a time. Clearing task history leaves these chapter records in place.
 
 For folder access errors, interrupted work, or **Previously processed** results, see [Troubleshooting](Troubleshooting).

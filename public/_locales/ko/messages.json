@@ -1425,6 +1425,18 @@
   "options_noDownloadTasks": {
     "message": "다운로드 작업 없음"
   },
+  "options_queueAndTaskHistory": {
+    "message": "대기열 및 작업 기록"
+  },
+  "options_chapterHistory": {
+    "message": "챕터 기록"
+  },
+  "options_newerChapters": {
+    "message": "최신 기록"
+  },
+  "options_olderChapters": {
+    "message": "이전 기록"
+  },
   "options_historyBySite": {
     "message": "사이트별 챕터 기록"
   },

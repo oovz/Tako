@@ -1428,6 +1428,18 @@
   "options_noDownloadTasks": {
     "message": "No download tasks"
   },
+  "options_queueAndTaskHistory": {
+    "message": "Queue and task history"
+  },
+  "options_chapterHistory": {
+    "message": "Chapter history"
+  },
+  "options_newerChapters": {
+    "message": "Newer entries"
+  },
+  "options_olderChapters": {
+    "message": "Older entries"
+  },
   "options_historyBySite": {
     "message": "Chapter history by site"
   },

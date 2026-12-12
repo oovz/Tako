@@ -313,7 +313,9 @@ test.describe("Side panel queue behavior", () => {
       existingOptionsPage.getByRole("button", { name: /Activity/i })
     ).toBeVisible()
     await expect(
-      existingOptionsPage.getByText("Active Downloads", { exact: true })
+      existingOptionsPage.getByRole("heading", {
+        name: "Queue and task history",
+      })
     ).toBeVisible()
     await sp.close()
     await existingOptionsPage.close()

@@ -1425,6 +1425,18 @@
   "options_noDownloadTasks": {
     "message": "沒有下載任務"
   },
+  "options_queueAndTaskHistory": {
+    "message": "下載佇列與任務記錄"
+  },
+  "options_chapterHistory": {
+    "message": "章節記錄"
+  },
+  "options_newerChapters": {
+    "message": "上一頁"
+  },
+  "options_olderChapters": {
+    "message": "下一頁"
+  },
   "options_historyBySite": {
     "message": "依網站查看章節記錄"
   },

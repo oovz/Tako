@@ -40,13 +40,12 @@ export function ActivityTabQueue({
   } = partitionDownloadTasks(tasks)
   return (
     <>
-      {/* Live Download Queue Monitor */}
       {readStatus !== "error" && (
         <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between px-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-semibold text-foreground tracking-tight">
-                {t("options_activeDownloads")}
+                {t("options_queueAndTaskHistory")}
               </h2>
               <Badge
                 variant="secondary"

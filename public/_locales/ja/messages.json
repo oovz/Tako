@@ -1425,6 +1425,18 @@
   "options_noDownloadTasks": {
     "message": "ダウンロードタスクはありません"
   },
+  "options_queueAndTaskHistory": {
+    "message": "キューとタスク履歴"
+  },
+  "options_chapterHistory": {
+    "message": "章の履歴"
+  },
+  "options_newerChapters": {
+    "message": "新しい履歴へ"
+  },
+  "options_olderChapters": {
+    "message": "古い履歴へ"
+  },
   "options_historyBySite": {
     "message": "サイト別の章の履歴"
   },

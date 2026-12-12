@@ -139,6 +139,51 @@ it("opens Activity normally if the linked download was removed", async () => {
   expect(document.activeElement).toBe(document.body)
 })
 
+it("pages through all chapters by save time even after task history is removed", async () => {
+  chapters = Array.from({ length: 21 }, (_, index) => ({
+    ...chapter,
+    chapterId: String(index),
+    title: `Chapter ${index}`,
+    downloadedAt: 100 + index,
+  }))
+  chapters[1] = {
+    ...chapters[1],
+    seriesTitle: "",
+    title: "",
+    outputDestination: "fsa",
+    saveConfirmedAt: 500,
+  }
+  const normal = sendMessage.getMockImplementation()!
+  sendMessage.mockImplementation((message) =>
+    message.type === "GET_OPTIONS_DOWNLOAD_STATE"
+      ? { success: true, data: { tasks: [], queueStorageBytes: 0 } }
+      : normal(message)
+  )
+  await mount(defaults())
+  const section = container.querySelector(
+    `section[aria-label="${t("options_chapterHistory")}"]`
+  )
+  expect(section).not.toBeNull()
+  const rows = () => [...section!.querySelectorAll("li")]
+  expect(rows()).toHaveLength(20)
+  expect(rows()[0].textContent).toContain(chapter.seriesId)
+  expect(rows()[0].textContent).toContain(t("status_savedToFolder"))
+  expect(rows()[1].textContent).toContain("Chapter 20")
+  expect(rows()[1].textContent).toContain(t("status_processed"))
+  expect(section!.textContent).not.toContain("Chapter 0")
+  await act(async () => button(t("options_olderChapters"), section!).click())
+  expect(rows()).toHaveLength(1)
+  expect(rows()[0].textContent).toContain("Chapter 0")
+  expect(button(t("options_olderChapters"), section!).disabled).toBe(true)
+  await act(async () => button(t("options_newerChapters"), section!).click())
+  expect(button(t("options_newerChapters"), section!).disabled).toBe(true)
+  expect(rows()).toHaveLength(20)
+  await act(async () => button(t("options_olderChapters"), section!).click())
+  await act(async () => updateHistory([chapter]))
+  expect(rows()).toHaveLength(1)
+  expect(rows()[0].textContent).toContain(chapter.title)
+})
+
 it("keeps the last chapter summary after a failed refresh and retries without replacing tasks", async () => {
   await mount(defaults())
   sendMessage.mockRejectedValueOnce(new Error("Private transport details"))

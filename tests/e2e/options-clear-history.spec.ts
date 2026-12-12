@@ -17,6 +17,10 @@ import type {
   DownloadHistoryClearCutoffs,
 } from "../../src/domain/history/types"
 
+function taskHeading(page: Page, name: string) {
+  return page.getByRole("heading", { name, exact: true })
+}
+
 function chapterRecord(): DownloadedChapterRecord {
   return {
     siteIntegrationId: "mangadex",
@@ -210,6 +214,68 @@ test.describe("Options Downloads history management", () => {
     await expect(page.getByText("Unsaved changes")).toHaveCount(0)
   })
 
+  test("reaches the last virtualized task and older chapters beyond Recent", async ({
+    page,
+    context,
+    extensionId,
+  }) => {
+    await page.goto(
+      `chrome-extension://${extensionId}/options.html?tab=activity`
+    )
+    await seedDownloadQueueState(
+      page,
+      Array.from({ length: 55 }, (_, index) =>
+        makeTask(`group-${index}`, "completed")
+      )
+    )
+    const completed = page.getByRole("region", {
+      name: "Completed",
+      exact: true,
+    })
+    await expect(
+      completed.getByRole("heading", { name: "Series group-0", exact: true })
+    ).toBeVisible()
+    await completed.press("End")
+    const last = completed.getByRole("heading", {
+      name: "Series group-54",
+      exact: true,
+    })
+    await expect(last).toBeInViewport()
+    await completed.press("Home")
+    await expect(
+      completed.getByRole("heading", { name: "Series group-0", exact: true })
+    ).toBeInViewport()
+
+    const record = chapterRecord()
+    await setDownloadedChapterHistory(
+      context,
+      Array.from({ length: 21 }, (_, index) => ({
+        ...record,
+        chapterId: String(index),
+        title: `Part ${index}`,
+        downloadedAt: record.downloadedAt - index,
+        ...(index < 20 && { saveConfirmedAt: record.downloadedAt - index }),
+      }))
+    )
+    const chapters = page.getByRole("region", {
+      name: "Chapter history",
+      exact: true,
+    })
+    await page
+      .getByRole("button", { name: "Chapter history", exact: true })
+      .click()
+    await expect(chapters).toBeFocused()
+    await expect(chapters.getByRole("listitem")).toHaveCount(20)
+    await expect(chapters.getByRole("listitem").first()).toContainText("Part 0")
+    await chapters.getByRole("button", { name: "Older entries" }).click()
+    await expect(chapters).toBeFocused()
+    await expect(chapters.getByRole("listitem")).toHaveCount(1)
+    await expect(chapters.getByText("Part 20")).toBeInViewport()
+    await expect(chapters).toContainText("Previously processed")
+    await chapters.getByRole("button", { name: "Newer entries" }).click()
+    await expect(chapters.getByText("Part 0", { exact: true })).toBeInViewport()
+  })
+
   test("loads Options and clears chapter history for a series with an empty title", async ({
     page,
     context,
@@ -264,9 +330,11 @@ test.describe("Options Downloads history management", () => {
     await setDownloadedChapterHistory(page.context(), [record])
 
     await page.getByRole("button", { name: /Activity/i }).click()
-    await expect(page.getByText("Series done")).toBeVisible()
-    await expect(page.getByText("Series failed")).toBeVisible()
-    await expect(page.getByText("Series active")).toBeVisible()
+    await expect(taskHeading(page, "Series done")).toBeVisible()
+    await expect(taskHeading(page, "Series failed")).toBeVisible()
+    await expect(taskHeading(page, "Series partial")).toBeVisible()
+    await expect(taskHeading(page, "Series canceled")).toBeVisible()
+    await expect(taskHeading(page, "Series active")).toBeVisible()
 
     await page
       .getByRole("button", { name: "Clear task history", exact: true })
@@ -279,13 +347,23 @@ test.describe("Options Downloads history management", () => {
       .click()
     await expect(dialog).toHaveCount(0)
 
-    await expect(page.getByText("Series done")).toHaveCount(0)
-    await expect(page.getByText("Series failed")).toHaveCount(0)
-    await expect(page.getByText("Series partial")).toHaveCount(0)
-    await expect(page.getByText("Series canceled")).toHaveCount(0)
+    await expect(taskHeading(page, "Series done")).toHaveCount(0)
+    await expect(taskHeading(page, "Series failed")).toHaveCount(0)
+    await expect(taskHeading(page, "Series partial")).toHaveCount(0)
+    await expect(taskHeading(page, "Series canceled")).toHaveCount(0)
+    const chapters = page.getByRole("region", {
+      name: "Chapter history",
+      exact: true,
+    })
+    await expect(
+      chapters.getByText(record.seriesTitle, { exact: true })
+    ).toBeVisible()
+    await expect(
+      chapters.getByText(record.title, { exact: true })
+    ).toBeVisible()
 
-    await expect(page.getByText("Series active")).toBeVisible()
-    await expect(page.getByText("Series queued")).toBeVisible()
+    await expect(taskHeading(page, "Series active")).toBeVisible()
+    await expect(taskHeading(page, "Series queued")).toBeVisible()
 
     const remainingStatuses = await page.evaluate(async () => {
       const result = await chrome.storage.local.get("downloadQueue")
@@ -424,7 +502,7 @@ test.describe("Options Downloads history management", () => {
     expect(stored.clearCutoffs.allBefore).toBeGreaterThan(0)
 
     await page.reload()
-    await expect(page.getByText("Series done")).toBeVisible()
+    await expect(taskHeading(page, "Series done")).toBeVisible()
     await expect(
       page.getByRole("button", { name: "Clear chapter history", exact: true })
     ).toBeDisabled()
@@ -435,9 +513,9 @@ test.describe("Options Downloads history management", () => {
       .getByRole("alertdialog")
       .getByRole("button", { name: "Clear task history", exact: true })
       .click()
-    await expect(page.getByText("Series done")).toHaveCount(0)
-    await expect(page.getByText("Series active")).toBeVisible()
-    await expect(page.getByText("Series queued")).toBeVisible()
+    await expect(taskHeading(page, "Series done")).toHaveCount(0)
+    await expect(taskHeading(page, "Series active")).toBeVisible()
+    await expect(taskHeading(page, "Series queued")).toBeVisible()
     expect(
       await page.evaluate(
         async () =>
@@ -508,11 +586,8 @@ test.describe("Options Downloads history management", () => {
       longTitleRecord("mangadex", "long-title-md"),
       longTitleRecord("coolmic", "long-title-cm"),
     ])
-    // History stats load once on mount; reload so the seeded records enable
-    // the series-history row before the dialog is opened.
-    await page.reload()
     await expect(page.locator("#root")).toBeVisible({ timeout: 10000 })
-    await expect(page.getByText("Series done")).toBeVisible()
+    await expect(taskHeading(page, "Series done")).toBeVisible()
     await expect(page.locator("html")).not.toHaveAttribute("data-tako-motion")
 
     await armDialogMotion(page, "dialog")
@@ -606,7 +681,7 @@ test.describe("Options Downloads history management", () => {
       const record = chapterRecord()
       await setDownloadedChapterHistory(page.context(), [record])
       await page.reload()
-      await expect(page.getByText("Series done")).toBeVisible()
+      await expect(taskHeading(page, "Series done")).toBeVisible()
 
       await _extensionContextState.backgroundWorker.evaluate(
         (key) => {
@@ -665,10 +740,10 @@ test.describe("Options Downloads history management", () => {
           { exact: true }
         )
       ).toBeVisible()
-      await expect(page.getByText("Series active")).toBeVisible()
-      await expect(page.getByText("Series queued")).toBeVisible()
+      await expect(taskHeading(page, "Series active")).toBeVisible()
+      await expect(taskHeading(page, "Series queued")).toBeVisible()
       if (scope === "task") {
-        await expect(page.getByText("Series done")).toHaveCount(0)
+        await expect(taskHeading(page, "Series done")).toHaveCount(0)
         expect(
           await page.evaluate(
             async () =>
@@ -677,7 +752,7 @@ test.describe("Options Downloads history management", () => {
           )
         ).toEqual([record])
       } else {
-        await expect(page.getByText("Series done")).toBeVisible()
+        await expect(taskHeading(page, "Series done")).toBeVisible()
         expect(
           await page.evaluate(
             async () =>

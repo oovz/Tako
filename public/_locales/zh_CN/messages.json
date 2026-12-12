@@ -1425,6 +1425,18 @@
   "options_noDownloadTasks": {
     "message": "没有下载任务"
   },
+  "options_queueAndTaskHistory": {
+    "message": "下载队列与任务记录"
+  },
+  "options_chapterHistory": {
+    "message": "章节记录"
+  },
+  "options_newerChapters": {
+    "message": "上一页"
+  },
+  "options_olderChapters": {
+    "message": "下一页"
+  },
   "options_historyBySite": {
     "message": "按站点查看章节记录"
   },

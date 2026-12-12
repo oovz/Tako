@@ -109,7 +109,32 @@ export function DownloadTaskSection({
         {title} ({tasks.length})
       </h2>
       {isVirtual ? (
-        <div ref={parentRef} className="max-h-[600px] overflow-auto">
+        <div
+          ref={parentRef}
+          role="region"
+          aria-label={title}
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (
+              event.target !== event.currentTarget ||
+              event.altKey ||
+              event.ctrlKey ||
+              event.metaKey ||
+              event.shiftKey ||
+              (event.key !== "Home" && event.key !== "End")
+            )
+              return
+            // Native scrolling targets an estimated height before the cards
+            // are measured. Follow the requested row as its position changes.
+            event.preventDefault()
+            const end = event.key === "End"
+            event.currentTarget.scrollIntoView({ block: "nearest" })
+            virtualizer.scrollToIndex(end ? tasks.length - 1 : 0, {
+              align: end ? "end" : "start",
+            })
+          }}
+          className="max-h-[600px] overflow-auto focus-visible:outline-2 focus-visible:outline-ring"
+        >
           <div
             className="relative"
             style={{ height: virtualizer.getTotalSize() }}
