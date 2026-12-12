@@ -15,6 +15,7 @@ interface ProviderNetworkPolicyContinuation {
 /** Read-only snapshot of the DNR reconciliation state the continuation logic needs. */
 export interface ProviderNetworkPolicyStateSnapshot {
   dirty: boolean
+  reconciling: boolean
   successfulRevision: number
   requestedRevision: number
   lastSuccessfulEnablement?: SiteIntegrationEnablementMap
@@ -36,8 +37,8 @@ function normalizeProviderNetworkPolicyContinuation(
 /**
  * Provider-policy queue continuation: the durable wakeup that resumes the
  * queue once DNR reconciliation has installed the rules a provider needs.
- * DNR rule management does not own queue progress; it only reports a
- * successful revision through `noteReconciliationSucceeded`.
+ * The rule manager prepares the durable wakeup before retiring its retry
+ * alarm and starts the queue callback only for the latest revision.
  */
 export class ProviderNetworkPolicyContinuationCoordinator {
   private readonly state: () => ProviderNetworkPolicyStateSnapshot
@@ -62,12 +63,10 @@ export class ProviderNetworkPolicyContinuationCoordinator {
     this.onQueueResume = input.onQueueResume
   }
 
-  async noteReconciliationSucceeded(
+  resumeQueue(
     revision: number,
     enablement: SiteIntegrationEnablementMap
-  ): Promise<void> {
-    await this.scheduleContinuationAlarm()
-    await this.persistContinuation(revision)
+  ): void {
     void this.runContinuation({
       revision,
       enablement,
@@ -79,8 +78,9 @@ export class ProviderNetworkPolicyContinuationCoordinator {
     })
   }
 
-  private async persistContinuation(revision: number): Promise<void> {
+  async prepareContinuation(revision: number): Promise<void> {
     const mutation = this.mutationTail.then(async () => {
+      await this.scheduleContinuationAlarm()
       this.consumedContinuationRevision = null
       await chrome.storage.session.set({
         [SESSION_STORAGE_KEYS.providerNetworkPolicyContinuation]: {
@@ -178,8 +178,7 @@ export class ProviderNetworkPolicyContinuationCoordinator {
       // the session marker is persisted. Recreate both durable pieces from
       // the already successful in-memory revision instead of clearing the
       // only wakeup.
-      await this.scheduleContinuationAlarm()
-      await this.persistContinuation(snapshot.successfulRevision)
+      await this.prepareContinuation(snapshot.successfulRevision)
       return
     }
     if (
@@ -253,6 +252,12 @@ export class ProviderNetworkPolicyContinuationCoordinator {
    */
   async handleContinuationAlarm(): Promise<void> {
     this.continuationAlarmScheduled = false
+    // An in-flight reconciliation owns the next resume. Retain the wakeup
+    // until that handoff is acknowledged, even if the worker stops here.
+    if (this.state().reconciling) {
+      await this.scheduleContinuationAlarm()
+      return
+    }
     await this.runContinuation()
   }
 

@@ -139,7 +139,6 @@ async function hasRequiredHostAccess(
 }
 
 export class SiteIntegrationSessionRuleManager {
-  private reconciliationTail: Promise<void> = Promise.resolve()
   private activeReconciliation: Promise<void> | null = null
   private listenersRegistered = false
   private initialReconciliation: Promise<void> | null = null
@@ -179,6 +178,7 @@ export class SiteIntegrationSessionRuleManager {
   private getContinuationStateSnapshot(): ProviderNetworkPolicyStateSnapshot {
     return {
       dirty: this.reconciliationDirty,
+      reconciling: this.activeReconciliation !== null,
       successfulRevision: this.successfulRevision,
       requestedRevision: this.requestedRevision,
       lastSuccessfulEnablement: this.lastSuccessfulEnablement,
@@ -282,16 +282,18 @@ export class SiteIntegrationSessionRuleManager {
         this.lastSuccessfulEnablement = outcome.enablement
         this.successfulRevision = targetRevision
         this.lastSuccessfulAt = Date.now()
-      }
+        if (targetRevision !== this.requestedRevision) continue
 
-      this.reconciliationDirty = false
-      if (this.lastSuccessfulEnablement) {
-        await this.continuation.noteReconciliationSucceeded(
-          this.successfulRevision,
-          this.lastSuccessfulEnablement
-        )
+        this.reconciliationDirty = false
+        // Keep the retry alarm until the queue has a durable wakeup. A new
+        // request during either await supersedes this revision's callback.
+        await this.continuation.prepareContinuation(targetRevision)
+        if (targetRevision !== this.requestedRevision) continue
+        await this.clearRetryAlarmAfterSuccess()
+        if (targetRevision !== this.requestedRevision) continue
+
+        this.continuation.resumeQueue(targetRevision, outcome.enablement)
       }
-      await this.clearRetryAlarmAfterSuccess()
     } catch (error) {
       this.reconciliationDirty = true
       if (isFatalRuntimeInitializationError(error)) throw error
@@ -303,6 +305,9 @@ export class SiteIntegrationSessionRuleManager {
         })
       }
       throw error
+    } finally {
+      // Release the run in the same turn as its final revision check.
+      this.activeReconciliation = null
     }
   }
 
@@ -316,21 +321,10 @@ export class SiteIntegrationSessionRuleManager {
     this.requestedEnablement = enablement
     this.reconciliationDirty = true
 
-    if (this.activeReconciliation) {
-      return this.activeReconciliation
-    }
-
-    const run = this.reconciliationTail.then(() =>
+    this.activeReconciliation ??= Promise.resolve().then(() =>
       this.runRequestedReconciliations()
     )
-    const trackedRun = run.finally(() => {
-      if (this.activeReconciliation === trackedRun) {
-        this.activeReconciliation = null
-      }
-    })
-    this.activeReconciliation = trackedRun
-    this.reconciliationTail = trackedRun.catch(() => undefined)
-    return trackedRun
+    return this.activeReconciliation
   }
 
   private hasSameEnablement(

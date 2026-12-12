@@ -26,6 +26,7 @@ function deferred<T>() {
 }
 
 function installChromeMock(input?: {
+  beforeSessionSet?: () => Promise<void>
   contains?: (permissions: chrome.permissions.Permissions) => Promise<boolean>
   storedEnablement?: Record<string, boolean>
   updateSessionRules?: (
@@ -77,6 +78,7 @@ function installChromeMock(input?: {
           return { ...sessionValues }
         }),
         set: vi.fn(async (values: Record<string, unknown>) => {
+          if (input?.beforeSessionSet) await input.beforeSessionSet()
           Object.assign(sessionValues, values)
         }),
         remove: vi.fn(async (key: string | string[]) => {
@@ -463,18 +465,9 @@ describe("site integration session-rule manager", () => {
   })
 
   it("repairs an alarm that fired before its continuation marker was persisted", async () => {
-    const { alarmListeners, clearAlarm, createAlarm } = installChromeMock()
-    const sessionSet = vi.mocked(chrome.storage.session.set)
-    const originalSessionSet = sessionSet.getMockImplementation() as unknown as
-      ((values: Record<string, unknown>) => Promise<void>) | undefined
     const markerWrite = deferred<void>()
-    let blockMarkerWrite = true
-    sessionSet.mockImplementation(async (values) => {
-      if (blockMarkerWrite) {
-        blockMarkerWrite = false
-        await markerWrite.promise
-      }
-      await originalSessionSet?.(values)
+    const { alarmListeners, clearAlarm, createAlarm } = installChromeMock({
+      beforeSessionSet: () => markerWrite.promise,
     })
     const manager = await loadManager()
     const onReconciled = vi.fn(async () => {
@@ -767,6 +760,90 @@ describe("site integration session-rule manager", () => {
 
     expect(maximumActiveUpdates).toBe(1)
   })
+
+  it("does not resume twice when a previous alarm fires during retry cleanup", async () => {
+    const { clearAlarm } = installChromeMock()
+    const {
+      SiteIntegrationSessionRuleManager,
+      SITE_INTEGRATION_SESSION_RULE_RETRY_ALARM,
+    } = await loadManager()
+    const onQueueResume = vi.fn()
+    const manager = new SiteIntegrationSessionRuleManager({
+      service: testEnablementService,
+      awaitSchemaMigration: async () => undefined,
+      onReconciliationSucceeded: onQueueResume,
+    })
+    await manager.start()
+    const reached = deferred<void>()
+    const release = deferred<void>()
+    clearAlarm.mockImplementation(async (name) => {
+      if (name === SITE_INTEGRATION_SESSION_RULE_RETRY_ALARM) {
+        reached.resolve()
+        await release.promise
+      }
+      return true
+    })
+    const next = manager.reconcile()
+    await reached.promise
+    await manager.continuationCoordinator.handleContinuationAlarm()
+    release.resolve()
+    await next
+    expect(onQueueResume).toHaveBeenCalledTimes(2)
+  })
+
+  it.each(["continuation storage", "retry alarm cleanup"])(
+    "applies changes during %s before resuming the queue once",
+    async (stage) => {
+      const reached = deferred<void>()
+      const release = deferred<void>()
+      const pause = () => {
+        reached.resolve()
+        return release.promise
+      }
+      const { clearAlarm, updateSessionRules } = installChromeMock({
+        beforeSessionSet: stage === "continuation storage" ? pause : undefined,
+        storedEnablement: { "pixiv-comic": true, readmanga: false },
+      })
+      const manager = await loadManager()
+      if (stage === "retry alarm cleanup") {
+        clearAlarm.mockImplementation(async (name) => {
+          if (name === manager.SITE_INTEGRATION_SESSION_RULE_RETRY_ALARM)
+            await pause()
+          return true
+        })
+      }
+      const onReconciled = vi.fn()
+      const initial = manager.initializeSiteIntegrationSessionRuleManager({
+        onReconciled,
+      })
+      await reached.promise
+      expect(updateSessionRules).toHaveBeenLastCalledWith({
+        removeRuleIds: managedRuleIds,
+        addRules: [expect.objectContaining({ id: 41001 })],
+      })
+
+      const disabled = { "pixiv-comic": false, readmanga: false }
+      const change = manager.reconcileSiteIntegrationSessionRules(disabled)
+      release.resolve()
+      await Promise.all([initial, change])
+
+      expect(updateSessionRules).toHaveBeenLastCalledWith({
+        removeRuleIds: managedRuleIds,
+        addRules: [],
+      })
+      expect(onReconciled).toHaveBeenCalledExactlyOnceWith({
+        ...otherIntegrationsDisabled,
+        ...disabled,
+      })
+      expect(await manager.readProviderNetworkPolicyContinuation()).toEqual({
+        revision: 2,
+        consumed: false,
+      })
+      expect(clearAlarm).not.toHaveBeenCalledWith(
+        manager.SITE_INTEGRATION_SESSION_RULE_CONTINUATION_ALARM
+      )
+    }
+  )
 
   it("blocks DNR-dependent readiness while allowing unrelated providers through", async () => {
     const gate = deferred<void>()

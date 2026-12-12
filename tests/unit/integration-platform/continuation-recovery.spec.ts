@@ -39,6 +39,7 @@ function createCoordinator(
   const onQueueResume = vi.fn(async () => undefined)
   const state = (): ProviderNetworkPolicyStateSnapshot => ({
     dirty: false,
+    reconciling: false,
     successfulRevision: 3,
     requestedRevision: 3,
     lastSuccessfulEnablement: { readmanga: true },
