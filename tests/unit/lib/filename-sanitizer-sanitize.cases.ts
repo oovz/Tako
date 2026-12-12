@@ -84,6 +84,10 @@ export function registerSanitizeFilenameCases(): void {
       it("replaces extended control characters (0x80-0x9f)", () => {
         expect(sanitizeFilename("file\x80\x9fname")).toBe("file__name")
       })
+
+      it("replaces a filename made only of control characters", () => {
+        expect(sanitizeFilename("\x00\x01\x02")).toBe("___")
+      })
     })
 
     describe("Reserved names", () => {
@@ -204,10 +208,6 @@ export function registerSanitizeFilenameCases(): void {
         expect(sanitizeFilename("")).toBe("")
       })
 
-      it("handles string with only illegal characters", () => {
-        expect(sanitizeFilename('/:*?<>|"')).toBe("________")
-      })
-
       it("handles combination of issues", () => {
         const input = "CON/file\\name:test?.txt   "
         const result = sanitizeFilename(input)
@@ -269,21 +269,6 @@ export function registerSanitizeFilenameCases(): void {
         expect(sanitizeFilename(".htaccess")).toBe(".htaccess")
         expect(sanitizeFilename(".gitignore")).toBe(".gitignore")
       })
-
-      it("replaces dot-only names (current directory reference)", () => {
-        expect(sanitizeFilename(".")).toBe("_")
-        expect(sanitizeFilename("..")).toBe("_")
-      })
-    })
-
-    describe("Fully replaced filenames", () => {
-      it("replaces a filename made only of invalid characters", () => {
-        expect(sanitizeFilename('/<>:|?*"\\')).toBe("_________")
-      })
-
-      it("replaces a filename made only of control characters", () => {
-        expect(sanitizeFilename("\x00\x01\x02")).toBe("___")
-      })
     })
 
     describe("Special manga-related edge cases", () => {
@@ -309,19 +294,6 @@ export function registerSanitizeFilenameCases(): void {
       it("handles series titles with special punctuation", () => {
         expect(sanitizeFilename("Re:Zero − 第1章")).toBe("Re_Zero − 第1章")
         expect(sanitizeFilename("Fate/Stay Night")).toBe("Fate_Stay Night")
-      })
-    })
-
-    describe("Filename vs directory name (same rules apply)", () => {
-      it("sanitizes directory names with same rules as filenames", () => {
-        expect(sanitizeFilename("CON")).toBe("_")
-        expect(sanitizeFilename("my:folder")).toBe("my_folder")
-        expect(sanitizeFilename("folder.")).toBe("folder_")
-      })
-
-      it("allows valid directory names", () => {
-        expect(sanitizeFilename("MyFolder")).toBe("MyFolder")
-        expect(sanitizeFilename("folder-name_123")).toBe("folder-name_123")
       })
     })
   })

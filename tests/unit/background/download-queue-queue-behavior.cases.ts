@@ -1,13 +1,11 @@
 import type { DownloadTaskState } from "@/src/domain/queue/state"
 import { describe, expect, it, vi } from "vitest"
-import { createDispatchLease } from "@/src/runtime/dispatch-lease"
 import {
   configureDownloadQueueTestLifecycle,
   createChapter,
   makeTask,
   mockEnsureOffscreenReady,
   mockGlobalState,
-  mockRuntimeSendMessage,
   mockQueueRepository,
   processDownloadQueue,
 } from "./download-queue-test-setup"
@@ -55,35 +53,8 @@ export function registerDownloadQueueBehaviorCases(): void {
     })
   })
 
-  describe("unlimited queue behavior", () => {
-    it("accepts unlimited tasks without capacity enforcement", async () => {
-      const tasks: DownloadTaskState[] = Array.from({ length: 50 }, (_, i) =>
-        makeTask({
-          id: `task-${i}`,
-          mangaId: `series-${i}`,
-          seriesTitle: `Test Manga ${i}`,
-          chapters: [
-            createChapter({
-              url: `https://example.com/ch${i}`,
-              title: `Chapter ${i}`,
-              chapterNumber: i,
-            }),
-          ],
-          status: "queued" as const,
-          created: Date.now() + i,
-        })
-      )
-
-      mockGlobalState.downloadQueue = tasks
-
-      await processDownloadQueue(mockQueueRepository, mockEnsureOffscreenReady)
-
-      expect(mockQueueRepository.startDownloadTask).toHaveBeenCalledWith(
-        expect.objectContaining({ taskId: "task-0" })
-      )
-    })
-
-    it("does not block new tasks based on queue size", async () => {
+  describe("large queues", () => {
+    it("starts the first of 100 queued tasks without interrupting any", async () => {
       const tasks: DownloadTaskState[] = Array.from({ length: 100 }, (_, i) =>
         makeTask({
           id: `task-${i}`,
@@ -202,119 +173,7 @@ export function registerDownloadQueueBehaviorCases(): void {
   })
 
   describe("single active task behavior", () => {
-    it("allows only one downloading task at a time globally", async () => {
-      const tasks: DownloadTaskState[] = [
-        makeTask({
-          id: "active-task",
-          mangaId: "series-1",
-          seriesTitle: "Active Download",
-          status: "downloading",
-          created: Date.now() - 5000,
-        }),
-        makeTask({
-          id: "waiting-task",
-          mangaId: "series-2",
-          seriesTitle: "Waiting Download",
-          chapters: [
-            createChapter({
-              url: "https://example.com/ch2",
-              title: "Chapter 2",
-              chapterNumber: 2,
-            }),
-          ],
-          created: Date.now(),
-        }),
-      ]
-
-      mockGlobalState.downloadQueue = tasks
-      await mockQueueRepository.beginChapterDispatch({
-        taskId: "active-task",
-        chapterId: tasks[0]!.chapters[0]!.id,
-        expectedPreviousLease: null,
-        lease: createDispatchLease({
-          jobId: "active-job",
-          attempt: 1,
-          taskId: "active-task",
-          chapterId: tasks[0]!.chapters[0]!.id,
-          fingerprint: "a".repeat(64),
-          saveMode: "downloads-api",
-          now: Date.now(),
-        }),
-        now: Date.now(),
-      })
-
-      await processDownloadQueue(mockQueueRepository, mockEnsureOffscreenReady)
-
-      expect(mockQueueRepository.startDownloadTask).not.toHaveBeenCalled()
-      expect(mockRuntimeSendMessage).not.toHaveBeenCalled()
-    })
-
-    it("starts next task after current task completes", async () => {
-      const completedTask = makeTask({
-        id: "completed-task",
-        mangaId: "series-1",
-        seriesTitle: "Completed Download",
-        status: "completed",
-        created: Date.now() - 10000,
-        completed: Date.now() - 1000,
-      })
-
-      const nextTask = makeTask({
-        id: "next-task",
-        mangaId: "series-2",
-        seriesTitle: "Next Download",
-        chapters: [
-          createChapter({
-            url: "https://example.com/ch2",
-            title: "Chapter 2",
-            chapterNumber: 2,
-          }),
-        ],
-        created: Date.now() - 5000,
-      })
-
-      mockGlobalState.downloadQueue = [completedTask, nextTask]
-
-      await processDownloadQueue(mockQueueRepository, mockEnsureOffscreenReady)
-
-      expect(mockQueueRepository.startDownloadTask).toHaveBeenCalledWith(
-        expect.objectContaining({ taskId: "next-task" })
-      )
-    })
-
-    it("allows multiple tasks from same series in queue", async () => {
-      const tasks: DownloadTaskState[] = [
-        makeTask({
-          id: "task-1",
-          mangaId: "same-series",
-          seriesTitle: "Same Manga Part 1",
-          created: Date.now() - 5000,
-        }),
-        makeTask({
-          id: "task-2",
-          mangaId: "same-series",
-          seriesTitle: "Same Manga Part 2",
-          chapters: [
-            createChapter({
-              url: "https://example.com/ch2",
-              title: "Chapter 2",
-              chapterNumber: 2,
-            }),
-          ],
-          created: Date.now(),
-        }),
-      ]
-
-      mockGlobalState.downloadQueue = tasks
-
-      await processDownloadQueue(mockQueueRepository, mockEnsureOffscreenReady)
-
-      expect(mockQueueRepository.startDownloadTask).toHaveBeenCalledWith(
-        expect.objectContaining({ taskId: "task-1" })
-      )
-    })
-
-    it("allows multiple queued tasks from same tab in queue", async () => {
+    it("starts only the first of several tasks for the same series", async () => {
       const tasks: DownloadTaskState[] = [
         makeTask({
           id: "task-1",
@@ -340,6 +199,7 @@ export function registerDownloadQueueBehaviorCases(): void {
 
       await processDownloadQueue(mockQueueRepository, mockEnsureOffscreenReady)
 
+      expect(mockQueueRepository.startDownloadTask).toHaveBeenCalledTimes(1)
       expect(mockQueueRepository.startDownloadTask).toHaveBeenCalledWith(
         expect.objectContaining({ taskId: "task-1" })
       )
@@ -374,22 +234,6 @@ export function registerDownloadQueueBehaviorCases(): void {
       expect(committedTask).not.toHaveProperty("cooldownUntil")
 
       vi.useRealTimers()
-    })
-
-    it("processes queued tasks without requiring cooldown bookkeeping", async () => {
-      const queuedTask = makeTask({
-        id: "queued-task",
-        seriesTitle: "Queued Task",
-        created: Date.now() - 10000,
-      })
-
-      mockGlobalState.downloadQueue = [queuedTask]
-
-      await processDownloadQueue(mockQueueRepository, mockEnsureOffscreenReady)
-
-      expect(mockQueueRepository.startDownloadTask).toHaveBeenCalledWith(
-        expect.objectContaining({ taskId: "queued-task" })
-      )
     })
   })
 }

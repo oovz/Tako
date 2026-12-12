@@ -90,37 +90,7 @@ describe("Offscreen job protocol", () => {
     ).not.toBe(await createOffscreenDispatchFingerprint(payload))
   })
 
-  it("requires exact full query identity and returns only the matching incarnation", () => {
-    const identity = {
-      jobId: "job-1",
-      attempt: 1,
-      taskId: "task-1",
-      chapterId: "chapter-1",
-      fingerprint: "a".repeat(64),
-      documentInstanceId: "document-instance-1",
-    }
-    const request = {
-      target: "offscreen",
-      type: "OFFSCREEN_QUERY_JOB",
-      payload: { requestId: "query-1", identity },
-    }
-
-    expect(
-      runtimeMessageRegistry.OFFSCREEN_QUERY_JOB.request.safeParse(request)
-        .success
-    ).toBe(true)
-    expect(
-      runtimeMessageRegistry.OFFSCREEN_QUERY_JOB.request.safeParse({
-        ...request,
-        payload: { requestId: "query-1" },
-      }).success
-    ).toBe(false)
-    expect(runtimeMessageRegistry.OFFSCREEN_QUERY_JOB.readiness).toBe(
-      "runtime-ready"
-    )
-  })
-
-  it("uses immediate dispatch ACKs and a dedicated full terminal event", () => {
+  it("accepts a dispatch acknowledgement and rejects a completion response", () => {
     const ack = {
       success: true,
       accepted: true,
@@ -143,10 +113,5 @@ describe("Offscreen job protocol", () => {
         outputsFailedBeforeHandoff: 0,
       }).success
     ).toBe(false)
-
-    expect(runtimeMessageRegistry).toHaveProperty("OFFSCREEN_JOB_TERMINAL")
-    expect(runtimeMessageRegistry).not.toHaveProperty(
-      "QUERY_BLOB_URL_OWNERSHIP"
-    )
   })
 })

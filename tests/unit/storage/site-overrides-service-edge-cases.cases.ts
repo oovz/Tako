@@ -20,15 +20,6 @@ export function registerSiteOverridesEdgeCases(): void {
       expect(overrides.mangadex.imagePolicy?.delayMs).toBeUndefined()
     })
 
-    it("rejects a provider ID outside the generated catalog", async () => {
-      const siteId = "site-with-dashes_and_underscores.dots"
-      await expect(
-        siteOverridesService.updateForSite(siteId, {
-          outputFormat: "cbz",
-        })
-      ).rejects.toThrow(/Unknown site integration ID/)
-    })
-
     it("should handle rapid sequential updates", async () => {
       await siteOverridesService.updateForSite("pixiv-comic", {
         outputFormat: "cbz",

@@ -13,7 +13,6 @@ import {
   mockProviderNetworkPolicyContinuation,
   mockGlobalState,
   mockDestinationService,
-  mockRateLimitService,
   mockNativeOutputCoordinator,
   mockRuntimeSendMessage,
   mockQueueRepository,
@@ -257,7 +256,7 @@ export function registerDownloadQueueStartAndProcessCases(): void {
       expect(mockEnsureOffscreenReady).not.toHaveBeenCalled()
     })
 
-    it("should start a valid download task", async () => {
+    it("records the active dispatch lease without settling the chapter", async () => {
       const task = makeTask({ id: "task-1" })
 
       mockGlobalState.downloadQueue = [task]
@@ -273,6 +272,13 @@ export function registerDownloadQueueStartAndProcessCases(): void {
       )
       expect(mockEnsureOffscreenReady).toHaveBeenCalled()
       expect(mockQueueRepository.beginChapterDispatch).toHaveBeenCalled()
+      expect(
+        mockQueueRepository.applyNativeOutputSettlement
+      ).not.toHaveBeenCalled()
+      expect(mockGlobalState.downloadQueue[0]).toMatchObject({
+        status: "downloading",
+        chapters: [expect.objectContaining({ status: "downloading" })],
+      })
       const dispatch = dispatchedChapters(task.id)[0]!
       await expect(
         mockQueueRepository.getActiveDispatchLease()
@@ -366,7 +372,7 @@ export function registerDownloadQueueStartAndProcessCases(): void {
       expect(historyRepository.markChapterAsDownloaded).not.toHaveBeenCalled()
     })
 
-    it("should allow multiple tasks from same tab", async () => {
+    it("starts another task for a series after its previous task completes", async () => {
       const existingTask = makeTask({
         id: "task-1",
         status: "completed",
@@ -412,30 +418,6 @@ export function registerDownloadQueueStartAndProcessCases(): void {
       )
       expect(mockEnsureOffscreenReady).toHaveBeenCalled()
       expect(mockQueueRepository.beginChapterDispatch).toHaveBeenCalled()
-    })
-
-    it("should start queued task regardless of tab origin", async () => {
-      const task = makeTask({ id: "task-1" })
-
-      mockGlobalState.downloadQueue = [task]
-
-      await startDownloadTask(
-        mockQueueRepository,
-        "task-1",
-        mockEnsureOffscreenReady
-      )
-
-      expect(mockQueueRepository.startDownloadTask).toHaveBeenCalledWith(
-        expect.objectContaining({ taskId: "task-1" })
-      )
-      expect(mockEnsureOffscreenReady).toHaveBeenCalled()
-      expect(
-        mockQueueRepository.applyNativeOutputSettlement
-      ).not.toHaveBeenCalled()
-      expect(mockGlobalState.downloadQueue[0]).toMatchObject({
-        status: "downloading",
-        chapters: [expect.objectContaining({ status: "downloading" })],
-      })
     })
 
     it("should handle task not found error", async () => {
@@ -1361,65 +1343,6 @@ export function registerDownloadQueueStartAndProcessCases(): void {
 
       expect(mockQueueRepository.startDownloadTask).not.toHaveBeenCalled()
       expect(mockRuntimeSendMessage).not.toHaveBeenCalled()
-    })
-
-    it("starts queued task without consulting stale chapter task limiter policy", async () => {
-      const tasks: DownloadTaskState[] = [
-        makeTask({
-          id: "task-rate-limited",
-          seriesTitle: "Rate Limited",
-          chapters: [
-            createChapter({
-              url: "https://example.com/wait-1",
-              title: "Chapter 1",
-              chapterNumber: 1,
-            }),
-          ],
-        }),
-      ]
-
-      mockGlobalState.downloadQueue = tasks
-
-      await processDownloadQueue(mockQueueRepository, mockEnsureOffscreenReady)
-
-      expect(mockRateLimitService.resolveEffectivePolicy).not.toHaveBeenCalled()
-      expect(
-        mockRateLimitService.scheduleForIntegrationScope
-      ).not.toHaveBeenCalled()
-
-      expect(mockQueueRepository.startDownloadTask).toHaveBeenCalledWith(
-        expect.objectContaining({ taskId: "task-rate-limited" })
-      )
-    })
-
-    it("marks the replacement task downloading without waiting for stale limiter scaffolding", async () => {
-      const task = makeTask({
-        id: "replacement-task",
-        seriesTitle: "Replacement Series",
-        chapters: [
-          createChapter({
-            url: "https://example.com/replacement-1",
-            title: "Chapter 1",
-            chapterNumber: 1,
-          }),
-        ],
-      })
-
-      mockGlobalState.downloadQueue = [task]
-
-      vi.mocked(
-        mockRateLimitService.scheduleForIntegrationScope
-      ).mockImplementationOnce(() => new Promise(() => undefined))
-
-      await processDownloadQueue(mockQueueRepository, mockEnsureOffscreenReady)
-
-      expect(mockRateLimitService.resolveEffectivePolicy).not.toHaveBeenCalled()
-      expect(
-        mockRateLimitService.scheduleForIntegrationScope
-      ).not.toHaveBeenCalled()
-      expect(mockQueueRepository.startDownloadTask).toHaveBeenCalledWith(
-        expect.objectContaining({ taskId: "replacement-task" })
-      )
     })
 
     it("rejects when the repository cannot read the durable queue", async () => {

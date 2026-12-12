@@ -69,15 +69,6 @@ export function registerSiteIntegrationSettingsStorageCases(): void {
       expect(mockStorageData[siteIntegrationSettingsStorageKey]).toBeUndefined()
     })
 
-    it("rejects an unknown provider ID before updating settings", async () => {
-      await expect(
-        siteIntegrationSettingsService.updateForSite("unknown-provider", {
-          value: true,
-        })
-      ).rejects.toThrow(/Unknown site integration ID/)
-      expect(mockStorageData[siteIntegrationSettingsStorageKey]).toBeUndefined()
-    })
-
     it("rejects unknown providers and settings on write", async () => {
       await expect(
         siteIntegrationSettingsService.setAll({

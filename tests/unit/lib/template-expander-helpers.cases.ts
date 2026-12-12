@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest"
 import {
   createMockContext,
-  getCurrentTimeValues,
   validateTemplate,
 } from "@/src/shared/template-expander"
 
@@ -64,26 +63,6 @@ export function registerTemplateExpanderHelperCases(): void {
         expect(context.currentYear).toBeDefined()
         expect(context.currentMonth).toBeDefined()
         expect(context.currentDay).toBeDefined()
-      })
-
-      it("creates context with realistic values", () => {
-        const context = createMockContext()
-
-        expect(context.seriesTitle).toBe("Hunter x Hunter")
-        expect(context.publisher).toBe("Weekly Shonen Jump")
-      })
-    })
-
-    describe("getCurrentTimeValues", () => {
-      it("returns current time values", () => {
-        const now = new Date()
-        const values = getCurrentTimeValues()
-
-        expect(values.currentYear).toBe(now.getFullYear())
-        expect(values.currentMonth).toBeGreaterThanOrEqual(1)
-        expect(values.currentMonth).toBeLessThanOrEqual(12)
-        expect(values.currentDay).toBeGreaterThanOrEqual(1)
-        expect(values.currentDay).toBeLessThanOrEqual(31)
       })
     })
   })

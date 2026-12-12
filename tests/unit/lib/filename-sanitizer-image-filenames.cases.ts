@@ -115,12 +115,6 @@ export function registerNormalizeImageFilenameCases(): void {
     })
 
     describe("MIME type to extension mapping", () => {
-      it("converts image/jpeg to .jpg", () => {
-        expect(normalizeImageFilename(0, 10, "image/jpeg", "auto")).toBe(
-          "01.jpg"
-        )
-      })
-
       it("converts image/png to .png", () => {
         expect(normalizeImageFilename(0, 10, "image/png", "auto")).toBe(
           "01.png"

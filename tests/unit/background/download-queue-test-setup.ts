@@ -13,7 +13,6 @@ import type {
 import type { ChapterState } from "@/src/types/tab-state"
 import { type Mock, vi } from "vitest"
 import { type DestinationService } from "@/entrypoints/background/destination"
-import type { RateLimitService } from "@/src/runtime/rate-limit"
 import type { SiteIntegrationSessionRuleManager } from "@/src/site-integrations/session-rule-manager"
 import type { NativeOutputCoordinator } from "@/entrypoints/background/native-output-coordinator"
 import { DownloadTaskExecutor } from "@/entrypoints/background/download-task-executor"
@@ -101,13 +100,6 @@ export let mockProviderPolicyCoordinator: ProviderPolicyQueueCoordinator
 export const mockDestinationService = {
   preflight: vi.fn(async () => ({ ready: true as const })),
 } as unknown as DestinationService
-export const mockRateLimitService = {
-  resolveEffectivePolicy: vi.fn(async () => ({ concurrency: 1, delayMs: 0 })),
-  scheduleForIntegrationScope: vi.fn(
-    async <T>(_id: string, _scope: string, task: () => Promise<T>) => task()
-  ),
-  cleanupRateLimiters: vi.fn(),
-} as unknown as RateLimitService
 let mockOnQueueDrained: (() => Promise<void>) | null = null
 const pendingNativeManifests: Array<
   Parameters<NativeOutputCoordinator["sealManifest"]>[0]

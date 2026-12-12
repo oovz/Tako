@@ -55,6 +55,11 @@ function makeTask(
 }
 
 describe("notification content templates", () => {
+  const basicNotification = {
+    type: "basic",
+    iconUrl: "chrome-extension://test/icon/128.png",
+    requireInteraction: false,
+  }
   const notificationsCreate = vi.fn()
   const notificationsClear = vi.fn()
   const onClickedAddListener = vi.fn()
@@ -161,7 +166,7 @@ describe("notification content templates", () => {
       }
     )
 
-    it("uses the generic completion title with series title and chapter count", () => {
+    it("uses the generic completion title with series title and chapter count", async () => {
       const service = new NotificationService()
       const task = makeTask({
         seriesTitle: "Kemutai Hanashi",
@@ -172,7 +177,7 @@ describe("notification content templates", () => {
         ],
       })
 
-      service.notifyTaskCompleted({
+      await service.notifyTaskCompleted({
         task,
         notificationsEnabled: true,
         chaptersCompleted: 3,
@@ -180,15 +185,14 @@ describe("notification content templates", () => {
       })
 
       expect(notificationsCreate).toHaveBeenCalledTimes(1)
+      expect(runtimeGetUrl).toHaveBeenCalledWith("icon/128.png")
       const [, notificationOptions] = notificationsCreate.mock.calls[0]
-      expect(notificationOptions.type).toBe("basic")
-      expect(notificationOptions.iconUrl).toBe(
-        "chrome-extension://test/icon/128.png"
-      )
-      expect(notificationOptions.title).toBe("Previously processed")
+      expect(notificationOptions).toMatchObject({
+        ...basicNotification,
+        title: "Previously processed",
+      })
       expect(notificationOptions.message).toContain("Kemutai Hanashi")
       expect(notificationOptions.message).toContain("3")
-      expect(notificationOptions.requireInteraction).toBe(false)
     })
 
     it("sets contextMessage to site integration display name", () => {
@@ -208,7 +212,7 @@ describe("notification content templates", () => {
   })
 
   describe("partial_success task notification", () => {
-    it('uses title "Download partially complete" with failure counts', () => {
+    it('uses title "Download partially complete" with failure counts', async () => {
       const service = new NotificationService()
       const task = makeTask({
         seriesTitle: "Mixed Series",
@@ -220,20 +224,23 @@ describe("notification content templates", () => {
         ],
       })
 
-      service.notifyTaskFailed({ task, notificationsEnabled: true })
+      await service.notifyTaskFailed({ task, notificationsEnabled: true })
 
       expect(notificationsCreate).toHaveBeenCalledTimes(1)
+      expect(runtimeGetUrl).toHaveBeenCalledWith("icon/128.png")
       const [, options] = notificationsCreate.mock.calls[0]
-      expect(options.title).toBe("Download partially complete")
+      expect(options).toMatchObject({
+        ...basicNotification,
+        title: "Download partially complete",
+      })
       expect(options.message).toContain("Mixed Series")
       expect(options.message).toContain("1")
       expect(options.message).toContain("3")
-      expect(options.requireInteraction).toBe(false)
     })
   })
 
   describe("failed task notification", () => {
-    it('uses title "Download failed" with failure counts', () => {
+    it('uses title "Download failed" with failure counts', async () => {
       const service = new NotificationService()
       const task = makeTask({
         seriesTitle: "Failed Series",
@@ -245,17 +252,20 @@ describe("notification content templates", () => {
         ],
       })
 
-      service.notifyTaskFailed({
+      await service.notifyTaskFailed({
         task,
         notificationsEnabled: true,
         errorMessage: "Network timeout",
       })
 
       expect(notificationsCreate).toHaveBeenCalledTimes(1)
+      expect(runtimeGetUrl).toHaveBeenCalledWith("icon/128.png")
       const [, options] = notificationsCreate.mock.calls[0]
-      expect(options.title).toBe("Download failed")
+      expect(options).toMatchObject({
+        ...basicNotification,
+        title: "Download failed",
+      })
       expect(options.message).toContain("Failed Series")
-      expect(options.requireInteraction).toBe(false)
     })
   })
 
@@ -307,98 +317,6 @@ describe("notification content templates", () => {
       service.notifyTaskFailed({ task, notificationsEnabled: false })
 
       expect(notificationsCreate).not.toHaveBeenCalled()
-    })
-  })
-
-  describe("all notifications use iconUrl from runtime.getURL", () => {
-    it('completed notification sets iconUrl to chrome.runtime.getURL("icon/128.png")', () => {
-      const service = new NotificationService()
-      const task = makeTask()
-
-      service.notifyTaskCompleted({
-        task,
-        notificationsEnabled: true,
-        chaptersCompleted: 1,
-        chaptersTotal: 1,
-      })
-
-      expect(runtimeGetUrl).toHaveBeenCalledWith("icon/128.png")
-      const [, options] = notificationsCreate.mock.calls[0]
-      expect(options.iconUrl).toBe("chrome-extension://test/icon/128.png")
-    })
-
-    it('failed notification sets iconUrl to chrome.runtime.getURL("icon/128.png")', () => {
-      const service = new NotificationService()
-      const task = makeTask({ status: "failed" })
-
-      service.notifyTaskFailed({ task, notificationsEnabled: true })
-
-      expect(runtimeGetUrl).toHaveBeenCalledWith("icon/128.png")
-      const [, options] = notificationsCreate.mock.calls[0]
-      expect(options.iconUrl).toBe("chrome-extension://test/icon/128.png")
-    })
-
-    it('partial_success notification sets iconUrl to chrome.runtime.getURL("icon/128.png")', () => {
-      const service = new NotificationService()
-      const task = makeTask({ status: "partial_success" })
-
-      service.notifyTaskFailed({ task, notificationsEnabled: true })
-
-      expect(runtimeGetUrl).toHaveBeenCalledWith("icon/128.png")
-      const [, options] = notificationsCreate.mock.calls[0]
-      expect(options.iconUrl).toBe("chrome-extension://test/icon/128.png")
-    })
-  })
-
-  describe('all notifications use type "basic"', () => {
-    it("completed notification uses type basic", () => {
-      const service = new NotificationService()
-      service.notifyTaskCompleted({
-        task: makeTask(),
-        notificationsEnabled: true,
-        chaptersCompleted: 1,
-        chaptersTotal: 1,
-      })
-
-      expect(notificationsCreate.mock.calls[0][1].type).toBe("basic")
-    })
-
-    it("failed notification uses type basic", () => {
-      const service = new NotificationService()
-      service.notifyTaskFailed({
-        task: makeTask({ status: "failed" }),
-        notificationsEnabled: true,
-      })
-
-      expect(notificationsCreate.mock.calls[0][1].type).toBe("basic")
-    })
-  })
-
-  describe("requireInteraction is false for all download notifications", () => {
-    it("completed notification has requireInteraction false", () => {
-      const service = new NotificationService()
-      service.notifyTaskCompleted({
-        task: makeTask(),
-        notificationsEnabled: true,
-        chaptersCompleted: 1,
-        chaptersTotal: 1,
-      })
-
-      expect(notificationsCreate.mock.calls[0][1].requireInteraction).toBe(
-        false
-      )
-    })
-
-    it("failed notification has requireInteraction false", () => {
-      const service = new NotificationService()
-      service.notifyTaskFailed({
-        task: makeTask({ status: "failed" }),
-        notificationsEnabled: true,
-      })
-
-      expect(notificationsCreate.mock.calls[0][1].requireInteraction).toBe(
-        false
-      )
     })
   })
 })

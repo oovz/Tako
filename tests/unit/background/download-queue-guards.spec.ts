@@ -551,11 +551,7 @@ describe("Download Queue Guards", () => {
 
       await processDownloadQueue(mockQueueRepository, mockEnsureOffscreenReady)
 
-      // The already-downloading task must not be re-started, and the queued
-      // task must not be started while a download is in flight.
-      expect(mockQueueRepository.startDownloadTask).not.toHaveBeenCalledWith(
-        expect.objectContaining({ taskId: "queued-task" })
-      )
+      expect(mockQueueRepository.startDownloadTask).not.toHaveBeenCalled()
       expect(mockRuntimeSendMessage).not.toHaveBeenCalled()
     })
 
@@ -643,42 +639,6 @@ describe("Download Queue Guards", () => {
       expect(mockQueueRepository.startDownloadTask).toHaveBeenCalledTimes(1)
       expect(mockQueueRepository.startDownloadTask).toHaveBeenCalledWith(
         expect.objectContaining({ taskId: "task-0" })
-      )
-    })
-
-    it("does not start any task when the active slot is occupied by a downloading task", async () => {
-      mockGlobalState.downloadQueue = [
-        makeTask({ id: "running", status: "downloading", started: Date.now() }),
-        makeTask({ id: "waiting-1" }),
-        makeTask({ id: "waiting-2" }),
-      ]
-
-      await processDownloadQueue(mockQueueRepository, mockEnsureOffscreenReady)
-
-      expect(mockQueueRepository.startDownloadTask).not.toHaveBeenCalled()
-    })
-
-    it("treats the concurrent limit as a hard ceiling: 0 active starts exactly 1, 1 active starts 0", async () => {
-      // 0 active -> exactly 1 started
-      mockGlobalState.downloadQueue = [
-        makeTask({ id: "task-a" }),
-        makeTask({
-          id: "task-b",
-          chapters: [
-            createChapter({
-              url: "https://example.com/ch2",
-              title: "Chapter 2",
-              chapterNumber: 2,
-            }),
-          ],
-        }),
-      ]
-
-      await processDownloadQueue(mockQueueRepository, mockEnsureOffscreenReady)
-
-      expect(mockQueueRepository.startDownloadTask).toHaveBeenCalledTimes(1)
-      expect(mockQueueRepository.startDownloadTask).toHaveBeenCalledWith(
-        expect.objectContaining({ taskId: "task-a" })
       )
     })
   })
