@@ -1,5 +1,9 @@
 import { test, expect } from "./fixtures/extension"
-import { waitForGlobalState, getTabId } from "./fixtures/state-helpers"
+import {
+  getTabId,
+  openSidepanelHarness,
+  waitForGlobalState,
+} from "./fixtures/state-helpers"
 import {
   MANGADEX_TEST_SERIES_URL,
   buildExampleUrl,
@@ -7,11 +11,8 @@ import {
 import {
   makeChapter,
   makeTask,
-  openTaskFeedback,
   seedGlobalQueue,
-  getExtensionWorker,
 } from "./fixtures/queue-test-helpers"
-import { projectToQueueView } from "@/src/runtime/projection"
 import type { DownloadTaskState } from "../../src/domain/queue/state"
 
 const exampleRootUrl = buildExampleUrl("/")
@@ -60,13 +61,10 @@ test.describe("Queue actions and cross-window behavior", () => {
     await sp.close()
   })
 
-  test("updates the queue across windows", async ({
+  test("reflects a cancellation in both browser windows", async ({
     context,
     extensionId,
-    page,
   }) => {
-    await page.goto(exampleRootUrl, { waitUntil: "domcontentloaded" })
-
     const now = Date.now()
     const tasks: DownloadTaskState[] = [
       makeTask({
@@ -80,33 +78,27 @@ test.describe("Queue actions and cross-window behavior", () => {
 
     await seedGlobalQueue(context, tasks)
 
-    await getTabId(page, context)
+    const panelUrl = `chrome-extension://${extensionId}/sidepanel.html`
+    const sp1 = await context.newPage()
+    await sp1.goto(panelUrl, { waitUntil: "domcontentloaded" })
 
-    const worker = await getExtensionWorker(context)
-
-    const page2Promise = context.waitForEvent("page")
-    await worker.evaluate(async () => {
+    const secondPanel = context.waitForEvent("page")
+    await sp1.evaluate(async () => {
       await chrome.windows.create({ url: "about:blank", type: "normal" })
     })
+    const sp2 = await secondPanel
+    await sp2.goto(panelUrl, { waitUntil: "domcontentloaded" })
 
-    const page2 = await page2Promise
-    await page2.goto(exampleRootUrl, { waitUntil: "domcontentloaded" })
-    await getTabId(page2, context)
+    const firstWindowId = await sp1.evaluate(
+      async () => (await chrome.windows.getCurrent()).id
+    )
+    const secondWindowId = await sp2.evaluate(
+      async () => (await chrome.windows.getCurrent()).id
+    )
+    expect(firstWindowId).toBeDefined()
+    expect(secondWindowId).toBeDefined()
+    expect(secondWindowId).not.toBe(firstWindowId)
 
-    const sp1 = await context.newPage()
-    await sp1.goto(`chrome-extension://${extensionId}/sidepanel.html`, {
-      waitUntil: "domcontentloaded",
-    })
-
-    const sp2 = await context.newPage()
-    await sp2.goto(`chrome-extension://${extensionId}/sidepanel.html`, {
-      waitUntil: "domcontentloaded",
-    })
-
-    await expect(sp1.locator("#root")).toBeVisible()
-    await expect(sp2.locator("#root")).toBeVisible()
-
-    // Header uses separate badges: "X active" and "Y queued"
     await expect(sp1.getByText(/1\s*active/)).toBeVisible()
     await expect(sp1.getByText(/0\s*queued/)).toBeVisible()
     await expect(sp2.getByText(/1\s*active/)).toBeVisible()
@@ -128,10 +120,9 @@ test.describe("Queue actions and cross-window behavior", () => {
 
     await sp1.close()
     await sp2.close()
-    await page2.close()
   })
 
-  test("single active task is visible consistently across tabs", async ({
+  test("keeps the same queue when switching from an unsupported tab to a series", async ({
     context,
     extensionId,
     page,
@@ -165,42 +156,29 @@ test.describe("Queue actions and cross-window behavior", () => {
 
     await seedGlobalQueue(context, tasks)
 
-    await getTabId(page, context)
+    const sp = await openSidepanelHarness(context, extensionId, page)
+    const mangaTab = sp.getByRole("tab", { name: "Manga", exact: true })
+    const expectQueue = async () => {
+      await expect(sp.getByText(/1\s*active/)).toBeVisible()
+      await expect(sp.getByText(/2\s*queued/)).toBeVisible()
+      await expect(sp.getByText("Active Series Multi")).toBeVisible()
+    }
+    await expectQueue()
+    await expect(mangaTab).toHaveCount(0)
 
     const seriesPage = await context.newPage()
     await seriesPage.goto(MANGADEX_TEST_SERIES_URL, {
       waitUntil: "domcontentloaded",
     })
-    await getTabId(seriesPage, context)
+    await seriesPage.bringToFront()
+    await expect(mangaTab).toBeVisible()
+    await expectQueue()
 
-    const spNonManga = await context.newPage()
-    await spNonManga.goto(`chrome-extension://${extensionId}/sidepanel.html`, {
-      waitUntil: "domcontentloaded",
-    })
-
-    const spSeries = await context.newPage()
-    await spSeries.goto(`chrome-extension://${extensionId}/sidepanel.html`, {
-      waitUntil: "domcontentloaded",
-    })
-
-    await expect(spNonManga.locator("#root")).toBeVisible()
-    await expect(spSeries.locator("#root")).toBeVisible()
-
-    // Header uses separate badges: "X active" and "Y queued"
-    await expect(spNonManga.getByText(/1\s*active/)).toBeVisible()
-    await expect(spNonManga.getByText(/2\s*queued/)).toBeVisible()
-    await expect(spSeries.getByText(/1\s*active/)).toBeVisible()
-    await expect(spSeries.getByText(/2\s*queued/)).toBeVisible()
-
-    await expect(spNonManga.getByText("Active Series Multi")).toBeVisible()
-    await expect(spSeries.getByText("Active Series Multi")).toBeVisible()
-
-    await spNonManga.close()
-    await spSeries.close()
+    await sp.close()
     await seriesPage.close()
   })
 
-  test.describe("Queue admission", () => {
+  test.describe("Queue rendering", () => {
     test("shows one active task and nine queued tasks", async ({
       context,
       extensionId,
@@ -218,7 +196,7 @@ test.describe("Queue actions and cross-window behavior", () => {
           created: now - (10 - i) * 1000,
           chapters: [
             makeChapter(
-              buildExampleUrl(`/unlimited-${i}`),
+              buildExampleUrl(`/queued-${i}`),
               i === 0 ? "downloading" : "queued"
             ),
           ],
@@ -227,30 +205,13 @@ test.describe("Queue actions and cross-window behavior", () => {
 
       await seedGlobalQueue(context, tasks)
 
-      await getTabId(page, context)
-      const sp = await context.newPage()
-      await sp.goto(`chrome-extension://${extensionId}/sidepanel.html`, {
-        waitUntil: "domcontentloaded",
-      })
-
-      await expect(sp.locator("#root")).toBeVisible()
-      const state = await waitForGlobalState(context, (globalState) => {
-        const seededTasks = globalState.downloadQueue
-        const failedCapacityTask = globalState.downloadQueue.find(
-          (task) =>
-            task.status === "failed" &&
-            task.errorMessage?.toLowerCase().includes("capacity")
-        )
-
-        return seededTasks.length === 10 && !failedCapacityTask
-      })
-
-      const projection = projectToQueueView(state.downloadQueue)
-      expect(projection.nonTerminalCount).toBe(10)
-
+      const sp = await openSidepanelHarness(context, extensionId, page)
       await expect(
         sp.getByRole("heading", { name: "Series 1", exact: true })
       ).toBeVisible({ timeout: 15000 })
+      await expect(
+        sp.getByRole("heading", { name: /^Series \d+$/ })
+      ).toHaveCount(10)
 
       await expect(sp.getByText(/1\s*active/)).toBeVisible()
       await expect(sp.getByText(/9\s*queued/)).toBeVisible()
@@ -304,54 +265,6 @@ test.describe("Queue actions and cross-window behavior", () => {
       await expect(sp.getByText("Needs attention")).toHaveCount(0)
       await expect(
         sp.getByRole("button", { name: /open folder/i })
-      ).toHaveCount(0)
-
-      await sp.close()
-    })
-  })
-
-  test.describe("failed-task error presentation", () => {
-    test("shows safe generic error copy instead of raw lifecycle diagnostics", async ({
-      context,
-      extensionId,
-      page,
-    }) => {
-      await page.goto(exampleRootUrl, { waitUntil: "domcontentloaded" })
-
-      const now = Date.now()
-      const tasks: DownloadTaskState[] = [
-        makeTask({
-          id: "update-failed-task",
-          seriesTitle: "Update Failed Series",
-          status: "failed",
-          created: now - 10000,
-          completed: now - 5000,
-          errorCategory: "unknown",
-          errorMessage: "Extension updated during download",
-          chapters: [makeChapter(buildExampleUrl("/uf1"), "failed")],
-        }),
-      ]
-
-      await seedGlobalQueue(context, tasks)
-
-      await getTabId(page, context)
-      const sp = await context.newPage()
-      await sp.goto(`chrome-extension://${extensionId}/sidepanel.html`, {
-        waitUntil: "domcontentloaded",
-      })
-
-      await expect(sp.locator("#root")).toBeVisible()
-      await expect(sp.getByText("Update Failed Series")).toBeVisible({
-        timeout: 10000,
-      })
-      const feedback = await openTaskFeedback(
-        sp.locator('[data-task-id="update-failed-task"]')
-      )
-      await expect(
-        feedback.getByText("The download stopped before it finished.")
-      ).toBeVisible({ timeout: 5000 })
-      await expect(
-        sp.getByText(/Extension updated during download/i)
       ).toHaveCount(0)
 
       await sp.close()

@@ -50,13 +50,11 @@ async function waitForActionTitle(
   tabId: number,
   expectedSubstring: string,
   timeoutMs: number = 5000
-): Promise<string> {
+): Promise<void> {
   const start = Date.now()
   while (Date.now() - start < timeoutMs) {
     const title = await getActionTitle(context, tabId)
-    if (title.includes(expectedSubstring)) {
-      return title
-    }
+    if (title.includes(expectedSubstring)) return
     await context.pages()[0]?.waitForTimeout(100)
   }
   const finalTitle = await getActionTitle(context, tabId)
@@ -200,8 +198,7 @@ test.describe("Side Panel activation", () => {
     )
 
     // The background should have enabled the action and set supported title
-    const title = await waitForActionTitle(context, tabId, "Supported")
-    expect(title).toContain("Supported")
+    await waitForActionTitle(context, tabId, "Supported")
     await expect.poll(async () => isActionEnabled(context, tabId)).toBe(true)
 
     await openSidepanelViaChromeApi(context, extensionId, tabId)
@@ -230,8 +227,7 @@ test.describe("Side Panel activation", () => {
     await page.goto(buildExampleUrl("/"), { waitUntil: "domcontentloaded" })
     const tabId = await getTabId(page, context)
 
-    const title = await waitForActionTitle(context, tabId, "Unsupported")
-    expect(title).toContain("Unsupported")
+    await waitForActionTitle(context, tabId, "Unsupported")
     await expect.poll(async () => isActionEnabled(context, tabId)).toBe(true)
 
     // Open Side Panel for this active unsupported tab and assert Command Center renders

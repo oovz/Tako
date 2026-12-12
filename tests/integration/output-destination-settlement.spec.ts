@@ -827,7 +827,7 @@ describe("output destination settlement", () => {
     expect(f.download).not.toHaveBeenCalled()
   })
 
-  it("records a saved folder chapter before later chapters finish", async () => {
+  it("records each folder save without restoring cleared chapter history", async () => {
     const f = await fixture(1, "fsa", 2)
     await f.finish()
     expect(await f.queue.getTask(identity.taskId)).toMatchObject({
@@ -837,12 +837,7 @@ describe("output destination settlement", () => {
     expect(await f.history.getDownloadedChapters()).toMatchObject([
       { chapterId: identity.chapterId, outputDestination: "fsa" },
     ])
-  })
 
-  it("preserves a chapter-history clear while folder output continues", async () => {
-    const f = await fixture(1, "fsa", 2)
-    await f.finish()
-    expect(await f.history.getDownloadedChapters()).toHaveLength(1)
     await f.history.clearAllDownloadHistory()
     const result = await f.queue.settleTaskChapter({
       taskId: identity.taskId,

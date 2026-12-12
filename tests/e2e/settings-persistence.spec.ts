@@ -140,25 +140,23 @@ test.describe("Settings persistence", () => {
   })
 
   test.describe("Archive format", () => {
-    test("defaults to CBZ", async () => {
+    test("defaults to CBZ and persists changes to ZIP and back", async ({
+      context,
+    }) => {
       await options.navigate()
+      expect(await options.getArchiveFormat()).toBe("cbz")
 
-      const format = await options.getArchiveFormat()
-      expect(format).toBe("cbz")
-    })
-
-    test("persists changes from CBZ to ZIP and back", async () => {
-      await options.navigate()
-
-      // Change to zip
       await options.setArchiveFormat("zip")
       await options.saveSettings()
+      await expect
+        .poll(async () => {
+          const state = await getGlobalState(context)
+          return state?.settings.downloads.defaultFormat
+        })
+        .toBe("zip")
 
-      // Reload page and verify persistence
       await options.navigate()
-
-      const format = await options.getArchiveFormat()
-      expect(format).toBe("zip")
+      expect(await options.getArchiveFormat()).toBe("zip")
 
       await options.setArchiveFormat("cbz")
       await options.saveSettings()
@@ -493,25 +491,6 @@ test.describe("Settings persistence", () => {
 
       const newState = await options.areNotificationsEnabled()
       expect(newState).toBe(!initialState)
-    })
-  })
-
-  test.describe("Background settings", () => {
-    test("synchronizes the saved format to background state", async ({
-      context,
-    }) => {
-      await options.navigate()
-
-      // Set zip format
-      await options.setArchiveFormat("zip")
-      await options.saveSettings()
-
-      await expect
-        .poll(async () => {
-          const state = await getGlobalState(context)
-          return state?.settings.downloads.defaultFormat
-        })
-        .toBe("zip")
     })
   })
 })

@@ -430,12 +430,7 @@ test.describe("MangaDex downloads", () => {
         // Direct folder output records its own filesystem result.
         expect(task.lastSuccessfulDownloadId).toBeUndefined()
 
-        const files = await waitForCbzArtifact(optionsPage, seededDirectoryName)
-        expect(
-          files.some(
-            (file) => file.path.toLowerCase().endsWith(".cbz") && file.size > 0
-          )
-        ).toBe(true)
+        await waitForCbzArtifact(optionsPage, seededDirectoryName)
         await optionsPage.evaluate(async (command) => {
           const cleared = await chrome.runtime.sendMessage({
             target: "background",

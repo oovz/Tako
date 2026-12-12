@@ -76,12 +76,7 @@ test.describe("Comic Nettai downloads", () => {
       assertTaskSucceeded(task)
       expect(task.lastSuccessfulDownloadId).toBeUndefined()
 
-      const files = await waitForCbzArtifact(optionsPage, seededDirectoryName)
-      expect(
-        files.some(
-          (file) => file.path.toLowerCase().endsWith(".cbz") && file.size > 0
-        )
-      ).toBe(true)
+      await waitForCbzArtifact(optionsPage, seededDirectoryName)
     } finally {
       await optionsPage.close()
     }

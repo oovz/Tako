@@ -101,7 +101,7 @@ test.describe("MangaMillion navigation", () => {
     await sp.close()
   })
 
-  test("title 10 with multiple locked chapters resolves and displays correctly", async ({
+  test("enables the available chapters and disables both locked chapters", async ({
     context,
     extensionId,
     page,
@@ -125,6 +125,12 @@ test.describe("MangaMillion navigation", () => {
     await expect(
       sp.getByRole("checkbox", { name: /2:That's a Space Alien/i })
     ).toBeEnabled()
+    await expect(
+      sp.getByRole("checkbox", { name: /24:Merge! Serpo/i })
+    ).toBeDisabled()
+    await expect(
+      sp.getByRole("checkbox", { name: /25:It Makes Your Heart Race/i })
+    ).toBeDisabled()
 
     await sp.close()
   })

@@ -174,7 +174,7 @@ function holdCommittedQueueProjection(current: BackgroundOutputRuntime) {
 }
 
 describe("unbound recovery publication boundaries", () => {
-  it("retains continuation authority while the committed queue projection is still awaiting Chrome", async () => {
+  it("keeps the alarm active while the queue projection is pending and admits the successor once it resolves", async () => {
     const { runtime: current } = await admittedPair()
     const projection = holdCommittedQueueProjection(current)
     try {
@@ -206,26 +206,7 @@ describe("unbound recovery publication boundaries", () => {
       projection.restore()
     }
     await waitForSuccessorAdmission(current)
-  })
-
-  it("admits the successor after the held committed projection resolves", async () => {
-    const { runtime: current } = await admittedPair()
-    const projection = holdCommittedQueueProjection(current)
-    try {
-      current.holdProgress()
-      await current.alarm()
-      await vi.waitFor(() => expect(projection.held()).toBe(true), {
-        interval: 1,
-        timeout: 2_000,
-      })
-      expect(await current.queue.getActiveDispatchLease()).toBeNull()
-      projection.release()
-      await waitForSuccessorAdmission(current)
-      expect(current.alarms.has(LIVENESS_ALARM_NAME)).toBe(true)
-    } finally {
-      projection.release()
-      projection.restore()
-    }
+    expect(current.alarms.has(LIVENESS_ALARM_NAME)).toBe(true)
   })
 
   it("retains the exact unbound recovery lease when committing interruption fails", async () => {

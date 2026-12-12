@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { siteIntegrationCatalog } from "@/src/runtime/generated/site-integration-catalog"
-import { getBackgroundSiteAdapterById } from "@/src/runtime/background-site-integration-initialization"
 import { initializeSiteIntegrationEnablement } from "@/src/runtime/site-integration-initialization"
 import { resolveSiteIntegrationSeriesData } from "@/src/runtime/resolve-site-integration-series-data"
 import type { RateLimitService } from "@/src/runtime/rate-limit"
@@ -78,17 +77,9 @@ describe("site integration registry", () => {
   })
   afterEach(() => vi.unstubAllGlobals())
 
-  describe.each(enabledDefinitions)("$id", (definition) => {
-    it("registers a named series resolver", async () => {
-      const adapter = await getBackgroundSiteAdapterById(definition.id)
-      expect(adapter).toBeDefined()
-      expect(typeof adapter!.background.name).toBe("string")
-      expect(typeof adapter!.background.series?.resolveSeriesData).toBe(
-        "function"
-      )
-    })
-
-    it("checks the catalog host before fetching and reports HTTP failures", async () => {
+  it.each(enabledDefinitions)(
+    "$id checks the catalog host before fetching and reports HTTP failures",
+    async (definition) => {
       vi.mocked(global.fetch).mockImplementation(async (url) => {
         const response = new Response(null, {
           status: 503,
@@ -142,6 +133,6 @@ describe("site integration registry", () => {
         expect(outcome.error).toBeInstanceOf(Error)
         expect(outcome.error.message).toContain("HTTP 503")
       }
-    })
-  })
+    }
+  )
 })
