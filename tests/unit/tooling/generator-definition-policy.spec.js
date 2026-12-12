@@ -42,23 +42,25 @@ const choiceOptions = [
   { value: "b", labelKey: "choiceB" },
 ]
 
-beforeEach(() => {
-  workspace = fs.mkdtempSync(path.join(os.tmpdir(), "tako-generator-policy-"))
+function scaffoldSite(id, ...args) {
   const scaffold = spawnSync(
     process.execPath,
     [
       path.join(root, "scripts/new-site-integration.mjs"),
-      "tooling-site",
+      id,
       "--contributor",
       "Tester",
+      ...args,
     ],
     { cwd: workspace, encoding: "utf8" }
   )
   expect(scaffold.status, scaffold.stderr).toBe(0)
-  definitionPath = path.join(
-    workspace,
-    "src/site-integrations/tooling-site/definition.json"
-  )
+  return path.join(workspace, "src/site-integrations", id, "definition.json")
+}
+
+beforeEach(() => {
+  workspace = fs.mkdtempSync(path.join(os.tmpdir(), "tako-generator-policy-"))
+  definitionPath = scaffoldSite("tooling-site")
   definition = JSON.parse(fs.readFileSync(definitionPath, "utf8"))
   fs.copyFileSync(
     path.join(root, "src/site-integrations/definition.schema.json"),
@@ -165,6 +167,42 @@ describe("generator settings validation", () => {
 })
 
 describe("generator definition policies", () => {
+  it(
+    "type-checks a fresh scaffold and shipped registries for a digit-leading ID",
+    { timeout: 30_000 },
+    () => {
+      const shippedPath = scaffoldSite("1reader", "--name", 'Reader "One"')
+      const shipped = JSON.parse(fs.readFileSync(shippedPath, "utf8"))
+      shipped.shipped = true
+      shipped.pageProbe = "optional"
+      fs.writeFileSync(shippedPath, JSON.stringify(shipped))
+      fs.writeFileSync(
+        path.join(path.dirname(shippedPath), "probe.ts"),
+        'export const pageProbe = { collect: () => null, parse: () => ({ url: "" }) }'
+      )
+      const generated = generate()
+      expect(generated.status, generated.stderr).toBe(0)
+
+      fs.writeFileSync(
+        path.join(workspace, "tsconfig.json"),
+        JSON.stringify({
+          extends: path.join(root, "tsconfig.json"),
+          compilerOptions: {
+            paths: { "@/*": ["./*", path.join(root, "*")] },
+            typeRoots: [path.join(root, "node_modules/@types")],
+          },
+          include: ["src/**/*.ts", path.join(root, "src/types/*.d.ts")],
+        })
+      )
+      const checked = spawnSync(
+        process.execPath,
+        [path.join(root, "node_modules/typescript/bin/tsc"), "--noEmit"],
+        { cwd: workspace, encoding: "utf8" }
+      )
+      expect(checked.status, checked.stdout + checked.stderr).toBe(0)
+    }
+  )
+
   it("rejects provider directories with no definition while inspecting the remaining providers", () => {
     fs.mkdirSync(path.join(workspace, "src/site-integrations/unfinished-site"))
     const result = generate()

@@ -401,7 +401,7 @@ function generatedHeader() {
 }
 
 function identifier(id) {
-  return id.replace(/[^a-zA-Z0-9_$]/g, "_")
+  return id.replaceAll("-", "_").replace(/^\d/, "_$&")
 }
 
 function writeOrCheck(filePath, contents) {

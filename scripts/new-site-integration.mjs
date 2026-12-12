@@ -230,7 +230,7 @@ function scaffoldContents({
   const siteName = name || capitalizeIdentifier(id, " ")
   const englishName = customEnglishName || capitalizeIdentifier(id, " ")
   const contributorName = contributor || getGitUser()
-  const pascalId = capitalizeIdentifier(id, "")
+  const pascalId = capitalizeIdentifier(id, "").replace(/^\d/, "Site$&")
   const definitionJson = {
     schemaVersion: 1,
     id,
@@ -295,14 +295,13 @@ function resolveSeriesData(
 }
 
 const background: ServiceWorkerIntegration = {
-  name: "${siteName} Background",
+  name: ${JSON.stringify(`${siteName} Background`)},
   series: {
     resolveSeriesData,
   },
 }
 
 export const backgroundSiteAdapter: BackgroundSiteAdapter = {
-  id: "${id}",
   background,
 }
 `
@@ -315,17 +314,13 @@ import type { ChapterImagePlan } from "@/src/site-integrations/chapter-plan"
 import { ProviderContractError } from "@/src/site-integrations/provider-contract-error"
 
 const offscreen: OffscreenIntegration = {
-  name: "${siteName} Offscreen",
+  name: ${JSON.stringify(`${siteName} Offscreen`)},
   chapter: {
     resolveChapterPlan(): Promise<ChapterImagePlan> {
       // TODO: Implement chapter image plan resolution
       return Promise.reject(new ProviderContractError("not implemented"))
     },
-    downloadImage(): Promise<{
-      data: ArrayBuffer
-      filename: string
-      mimeType: string
-    }> {
+    downloadImage() {
       // TODO: Implement chapter image downloading
       return Promise.reject(new ProviderContractError("not implemented"))
     },
@@ -333,13 +328,11 @@ const offscreen: OffscreenIntegration = {
 }
 
 export const offscreenSiteAdapter: OffscreenSiteAdapter = {
-  id: "${id}",
   offscreen,
 }
 `
 
-  const contractsTs = `// Provider contract definitions for ${siteName}
-export type ${pascalId}Contract = Record<string, unknown>
+  const contractsTs = `export type ${pascalId}Contract = Record<string, unknown>
 `
 
   const fixtureJson = {
