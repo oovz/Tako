@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
-import { createTaskSettingsSnapshot } from "@/src/runtime/settings-snapshot"
+import { historicalSnapshot } from "@/tests/shared/historical-task-settings"
 import {
   CURRENT_STATE_SCHEMA_EPOCH,
   migrateDurableStateForCurrentSchema,
@@ -20,7 +20,7 @@ function fixture(committed: number) {
     seriesTitle: "Series",
     status: "queued",
     created: 1,
-    settingsSnapshot: createTaskSettingsSnapshot(settings, "mangadex"),
+    settingsSnapshot: historicalSnapshot(settings, "mangadex"),
     activeBlock: "destination_action_required",
     destinationBlockRevision: 2,
     destinationIssue: {

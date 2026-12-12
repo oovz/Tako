@@ -5,7 +5,7 @@ import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
 import { rebuildSeriesHistory } from "@/src/domain/history/cleanup-policy"
 import type { DownloadTaskState } from "@/src/domain/queue/state"
 import { migrateDurableStateForCurrentSchema } from "@/src/runtime/state-schema-migration"
-import { createTaskSettingsSnapshot } from "@/src/runtime/settings-snapshot"
+import { historicalSnapshot } from "@/tests/shared/historical-task-settings"
 import { HistoryRepository } from "@/src/storage/history-repository"
 import { NativeOutputRepository } from "@/src/storage/native-output-repository"
 import { ProgressTimingEstimator } from "@/src/storage/progress-timing-estimates-repository"
@@ -34,7 +34,7 @@ function task(siteIntegrationId = "manhuagui", id = "task"): DownloadTaskState {
     created: 1,
     status: "queued",
     settingsSnapshot: {
-      ...createTaskSettingsSnapshot(DEFAULT_SETTINGS, siteIntegrationId),
+      ...historicalSnapshot(DEFAULT_SETTINGS, siteIntegrationId),
       pathTemplate: "Library/<INTEGRATION_NAME>",
       siteSettings: { publisherValue: "manhuagui" },
     },

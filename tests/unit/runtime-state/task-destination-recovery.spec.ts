@@ -1,12 +1,12 @@
 import { expect, it } from "vitest"
 import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
-import { createTaskSettingsSnapshot } from "@/src/runtime/settings-snapshot"
+import { historicalSnapshot } from "@/tests/shared/historical-task-settings"
 import { buildTaskDestinationWrites } from "@/src/runtime/state-schema-migration-task-destinations"
 
 it("preserves finished chapters and committed files when the historical folder identity cannot be recovered", () => {
   const settings = structuredClone(DEFAULT_SETTINGS)
   settings.downloads.destination = "file-system-access"
-  const snapshot = createTaskSettingsSnapshot(settings, "mangadex")
+  const snapshot = historicalSnapshot(settings, "mangadex")
   const chapter = {
     url: "https://mangadex.org/chapter/1",
     title: "Chapter",

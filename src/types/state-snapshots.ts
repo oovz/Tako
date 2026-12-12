@@ -22,6 +22,7 @@ export interface TaskSettingsSnapshot {
   allowChromeFallback?: true
   destination: TaskDestination
   conflictPolicy: ConflictPolicy
+  suppressSaveAsDialog?: boolean
   pathTemplate: string
   fileNameTemplate: string
   includeComicInfo: boolean

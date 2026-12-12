@@ -6,7 +6,7 @@ import {
   migrateDurableStateForCurrentSchema,
   CURRENT_STATE_SCHEMA_EPOCH,
 } from "@/src/runtime/state-schema-migration"
-import { createTaskSettingsSnapshot } from "@/src/runtime/settings-snapshot"
+import { historicalSnapshot } from "@/tests/shared/historical-task-settings"
 import { HistoryRepository } from "@/src/storage/history-repository"
 import { NativeOutputRepository } from "@/src/storage/native-output-repository"
 import { QueueProjectionService } from "@/src/storage/queue-projection-service"
@@ -30,7 +30,7 @@ function profile(accounted = false) {
     created: 1,
     status: accounted ? "completed" : "downloading",
     ...(accounted ? { completed: 4 } : {}),
-    settingsSnapshot: createTaskSettingsSnapshot(DEFAULT_SETTINGS, "mangadex"),
+    settingsSnapshot: historicalSnapshot(DEFAULT_SETTINGS, "mangadex"),
     chapters: [
       {
         requestedPath: "Series/Chapter.cbz",

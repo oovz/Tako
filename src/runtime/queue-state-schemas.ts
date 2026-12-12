@@ -59,6 +59,7 @@ const taskSettingsSnapshotSchema = z
       }),
     ]),
     conflictPolicy: ConflictPolicySchema,
+    suppressSaveAsDialog: z.boolean().optional(),
     pathTemplate: z.string(),
     fileNameTemplate: z.string().min(1),
     includeComicInfo: z.boolean(),

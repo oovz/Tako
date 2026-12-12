@@ -64,6 +64,12 @@ function newTask(now = new Date(2026, 9, 21, 23, 59).getTime()) {
   })
 }
 
+function historicalTask() {
+  const task = newTask()
+  delete task.settingsSnapshot.suppressSaveAsDialog
+  return task
+}
+
 const storageListeners: Array<
   (
     changes: Record<string, chrome.storage.StorageChange>,
@@ -257,7 +263,7 @@ describe("task-created destinations through durable queue boundaries", () => {
   })
 
   it("preserves a historical explicit Chrome choice and releases its obsolete folder block", async () => {
-    const current = newTask()
+    const current = historicalTask()
     const source = {
       ...current,
       destinationOverride: "downloads-api",
@@ -291,7 +297,7 @@ describe("task-created destinations through durable queue boundaries", () => {
   })
 
   it("replays the prepared target and unavailable-path facts after a canonical write fails", async () => {
-    const current = newTask()
+    const current = historicalTask()
     const source = {
       ...current,
       settingsSnapshot: {
@@ -427,7 +433,7 @@ describe("task-created destinations through durable queue boundaries", () => {
   ] as const)(
     "preserves only provable requested paths for historical $label",
     async (scenario) => {
-      const current = newTask()
+      const current = historicalTask()
       const dispatchedAt = new Date(2026, 9, 22, 0, 1).getTime()
       const count = scenario.files.length || 1
       const source = {
@@ -553,7 +559,7 @@ describe("task-created destinations through durable queue boundaries", () => {
   )
 
   it("preserves unrecoverable historical folders and paths as terminal records without assigning current defaults", async () => {
-    const current = newTask()
+    const current = historicalTask()
     const source = {
       ...current,
       settingsSnapshot: {

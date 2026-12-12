@@ -213,6 +213,35 @@ describe("native output cold-start recovery", () => {
     )
   }
 
+  it.each([true, false])(
+    "uses the task's Save As preference after the default changes (suppress=%s)",
+    async (suppressSaveAsDialog) => {
+      const task = activeTask()
+      task.settingsSnapshot = createTaskSettingsSnapshot(
+        {
+          ...DEFAULT_SETTINGS,
+          downloads: { ...DEFAULT_SETTINGS.downloads, suppressSaveAsDialog },
+        },
+        task.siteIntegrationId
+      )
+      local[LOCAL_STORAGE_KEYS.downloadQueue] = [task]
+      vi.mocked(settingsRepository.getSettings).mockResolvedValue({
+        ...DEFAULT_SETTINGS,
+        downloads: {
+          ...DEFAULT_SETTINGS.downloads,
+          suppressSaveAsDialog: !suppressSaveAsDialog,
+        },
+      })
+
+      const { coordinator, queueRepository } = createRuntime()
+      await queueRepository.initialize()
+      await coordinator.handleOutputReady(output)
+      expect(download).toHaveBeenCalledWith(
+        expect.objectContaining({ saveAs: !suppressSaveAsDialog })
+      )
+    }
+  )
+
   it.each([0, 1, 2])(
     "retains the producer cause across a cold settlement with %i requested outputs",
     async (requested) => {

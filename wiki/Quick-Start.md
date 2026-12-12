@@ -62,7 +62,7 @@ In Chrome or Edge, open **Options → Storage & Files**. By default, Tako saves 
 
 In desktop Firefox, change the **Save files to** location in [Firefox’s download settings](https://support.mozilla.org/kb/where-find-and-manage-downloaded-files-firefox).
 
-You can change these defaults while a download is running. Tasks already in the queue keep their own folder and requested filenames, including when you retry or restart them. To save a chapter somewhere else, change the default and create a new task.
+You can change these defaults while a download is running. Queued tasks keep their folder and requested filenames on retry or restart. In Chrome and Edge, each new task also remembers whether to show the Save As dialog. To save a chapter somewhere else, change the default and create a new task.
 
 The optional **Use Browser Downloads if the folder is unavailable** setting applies to new tasks. It is off by default and can only fall back before a task starts its first file write.
 

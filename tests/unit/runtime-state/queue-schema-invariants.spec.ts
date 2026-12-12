@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
-import { createTaskSettingsSnapshot } from "@/src/runtime/settings-snapshot"
+import { historicalSnapshot } from "@/tests/shared/historical-task-settings"
 import { DownloadTaskStateSchema as CurrentTaskSchema } from "@/src/runtime/queue-state-schemas"
 import { DownloadTaskStateSchema as Epoch6TaskSchema } from "@/src/runtime/state-schema-migration-task-destination-schemas"
 import { DownloadTaskStateSchema as Epoch7TaskSchema } from "@/src/runtime/state-schema-migration-final-save-schemas"
@@ -15,7 +15,7 @@ function task() {
     seriesTitle: "Series",
     created: 1,
     status: "queued",
-    settingsSnapshot: createTaskSettingsSnapshot(DEFAULT_SETTINGS, "mangadex"),
+    settingsSnapshot: historicalSnapshot(DEFAULT_SETTINGS, "mangadex"),
     chapters: [
       {
         id: "chapter",

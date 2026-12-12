@@ -3,13 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
 import { canReleaseNativeOutputBlob } from "@/src/domain/native-output/state"
 import { markNativeOutputBlobReleased } from "@/src/domain/native-output/kernel"
-import { createTaskSettingsSnapshot as createCurrentSnapshot } from "@/src/runtime/settings-snapshot"
-function createTaskSettingsSnapshot(
-  ...args: Parameters<typeof createCurrentSnapshot>
-) {
-  const snapshot = createCurrentSnapshot(...args)
-  return { ...snapshot, destination: snapshot.destination.kind }
-}
+import { historicalSnapshotWithDestinationName as createTaskSettingsSnapshot } from "@/tests/shared/historical-task-settings"
 import {
   CURRENT_STATE_SCHEMA_EPOCH,
   migrateDurableStateForCurrentSchema,

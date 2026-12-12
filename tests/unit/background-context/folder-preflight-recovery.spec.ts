@@ -13,6 +13,7 @@ import { getEffectiveTaskDestination } from "@/src/domain/queue/task-destination
 import type { DownloadTaskState } from "@/src/domain/queue/state"
 import { parseCurrentDownloadQueue } from "@/src/storage/queue-state-codecs"
 import { createTaskSettingsSnapshot } from "@/src/runtime/settings-snapshot"
+import { historicalSnapshot } from "@/tests/shared/historical-task-settings"
 import { buildTaskDestinationWrites } from "@/src/runtime/state-schema-migration-task-destinations"
 import { LOCAL_STORAGE_KEYS } from "@/src/runtime/storage-keys"
 import { SiteIntegrationSessionRuleManager } from "@/src/site-integrations/session-rule-manager"
@@ -212,7 +213,7 @@ describe("captured folder preflight recovery", () => {
   it("rejects an unconfigured original folder retained by the destination migration before opening IndexedDB", async () => {
     const database = exposeHandles(new Map())
     const settings = folderSettings()
-    const snapshot = createTaskSettingsSnapshot(settings, "mangadex")
+    const snapshot = historicalSnapshot(settings, "mangadex")
     const writes = buildTaskDestinationWrites({
       [LOCAL_STORAGE_KEYS.downloadQueue]: [
         {

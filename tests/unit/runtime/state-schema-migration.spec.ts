@@ -9,13 +9,7 @@ import { toQueueTaskSummary } from "@/src/runtime/queue-task-summary"
 import { HistoryRepository } from "@/src/storage/history-repository"
 import { QueueProjectionService } from "@/src/storage/queue-projection-service"
 import { QueueRepository } from "@/src/storage/queue-repository"
-import { createTaskSettingsSnapshot as createCurrentSnapshot } from "@/src/runtime/settings-snapshot"
-function createTaskSettingsSnapshot(
-  ...args: Parameters<typeof createCurrentSnapshot>
-) {
-  const snapshot = createCurrentSnapshot(...args)
-  return { ...snapshot, destination: snapshot.destination.kind }
-}
+import { historicalSnapshotWithDestinationName as createTaskSettingsSnapshot } from "@/tests/shared/historical-task-settings"
 
 const SETTINGS_KEY = "settings:global"
 

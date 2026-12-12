@@ -316,8 +316,18 @@ export class NativeOutputCoordinator {
   private async startBrowserDownloadLocked(
     record: NativeOutputRecord
   ): Promise<number> {
-    const settings = await this.deps.settingsRepository.getSettings()
-    const task = await this.getProducingTask(record)
+    let task = await this.getProducingTask(record)
+    let suppressSaveAsDialog = task?.settingsSnapshot.suppressSaveAsDialog
+    if (
+      !import.meta.env.FIREFOX &&
+      task &&
+      suppressSaveAsDialog === undefined
+    ) {
+      // Older tasks used the live default. Recheck ownership after reading it.
+      const settings = await this.deps.settingsRepository.getSettings()
+      suppressSaveAsDialog = settings.downloads.suppressSaveAsDialog
+      task = await this.getProducingTask(record)
+    }
     if (
       !task?.chapters.some(
         (chapter) =>
@@ -330,9 +340,7 @@ export class NativeOutputCoordinator {
       url: record.blobUrl,
       filename: record.filename,
       conflictAction: task.settingsSnapshot.conflictPolicy,
-      saveAs:
-        !import.meta.env.FIREFOX &&
-        settings.downloads.suppressSaveAsDialog === false,
+      saveAs: !import.meta.env.FIREFOX && suppressSaveAsDialog === false,
     })
     if (!isValidDownloadId(downloadId)) {
       throw new Error("downloads.download returned no download id")

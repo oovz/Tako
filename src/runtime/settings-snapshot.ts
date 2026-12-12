@@ -92,6 +92,7 @@ export function createTaskSettingsSnapshot(
     ...captureDestination(canonicalSettings),
     archiveFormat: resolveArchiveFormat(canonicalSettings, siteOverride),
     conflictPolicy: canonicalSettings.downloads.conflictPolicy,
+    suppressSaveAsDialog: canonicalSettings.downloads.suppressSaveAsDialog,
     pathTemplate:
       siteOverride?.pathTemplate ?? canonicalSettings.downloads.pathTemplate,
     fileNameTemplate: canonicalSettings.downloads.fileNameTemplate,

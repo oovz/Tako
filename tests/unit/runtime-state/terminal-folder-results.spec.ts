@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
-import { createTaskSettingsSnapshot } from "@/src/runtime/settings-snapshot"
+import { historicalSnapshot } from "@/tests/shared/historical-task-settings"
 import { buildTerminalSaveWrites } from "@/src/runtime/state-schema-migration-terminal-saves"
 
 function blockedTask() {
@@ -14,7 +14,7 @@ function blockedTask() {
     seriesTitle: "Series",
     status: "queued",
     created: 1,
-    settingsSnapshot: createTaskSettingsSnapshot(settings, "mangadex"),
+    settingsSnapshot: historicalSnapshot(settings, "mangadex"),
     activeBlock: "destination_action_required",
     destinationIssue: {
       id: "issue",

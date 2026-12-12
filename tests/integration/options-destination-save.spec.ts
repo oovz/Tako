@@ -11,7 +11,7 @@ import { OptionsConfigurationService } from "@/entrypoints/background/options-co
 import { OptionsFsaController } from "@/entrypoints/options/controllers/options-fsa-controller"
 import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
 import type { DownloadTaskState } from "@/src/domain/queue/state"
-import { createTaskSettingsSnapshot } from "@/src/runtime/settings-snapshot"
+import { historicalSnapshot } from "@/tests/shared/historical-task-settings"
 import { migrateDurableStateForCurrentSchema } from "@/src/runtime/state-schema-migration"
 import { LOCAL_STORAGE_KEYS } from "@/src/runtime/storage-keys"
 import { HistoryRepository } from "@/src/storage/history-repository"
@@ -172,10 +172,7 @@ describe("destination configuration commit", () => {
         status: "completed",
         created: 1,
         completed: 20,
-        settingsSnapshot: createTaskSettingsSnapshot(
-          DEFAULT_SETTINGS,
-          "mangadex"
-        ),
+        settingsSnapshot: historicalSnapshot(DEFAULT_SETTINGS, "mangadex"),
         chapters: [5, 20].map((lastUpdated) => ({
           requestedPath: "Tako/Chapter.cbz",
           id: `chapter-${lastUpdated}`,
