@@ -1,6 +1,8 @@
+import type { ActiveTabContextByWindow } from "@/src/types/tab-state"
 import { test, expect } from "./fixtures/extension"
 import { getExtensionServiceWorker } from "./fixtures/session-rule-helpers"
 import {
+  getSessionState,
   openMangaSidepanelHarness,
   seedTabContext,
   waitForActiveSeriesContextRevision,
@@ -30,7 +32,7 @@ test("Manga remains on unrelated updates and disappears on unsupported owning-ta
     MANGADEX_TEST_SERIES_URL
   )
   const panel = await openMangaSidepanelHarness(context, extensionId, page)
-  await waitForActiveSeriesContextRevision(context, tabId)
+  const revision = await waitForActiveSeriesContextRevision(context, tabId)
   await panel.getByRole("tab", { name: "Manga", exact: true }).click()
   await panel.getByText("Chapter 1", { exact: true }).click()
   const selection = panel.locator("#panel-view-manga")
@@ -110,6 +112,30 @@ test("Manga remains on unrelated updates and disappears on unsupported owning-ta
     "false"
   )
 
+  const projections = () =>
+    getSessionState<ActiveTabContextByWindow>(
+      context,
+      "activeTabContextByWindow"
+    )
+  await expect
+    .poll(async () => (await projections())?.[otherWindowId])
+    .toBeDefined()
+  await panel.getByRole("button", { name: "Review selection" }).click()
+  const review = panel.getByRole("dialog")
+  await expect(review).toBeVisible()
+  await worker.evaluate(async (id) => chrome.tabs.remove(id), unrelatedTab)
+  await worker.evaluate(async (id) => chrome.windows.remove(id), otherWindowId)
+  await expect
+    .poll(async () => (await projections())?.[otherWindowId])
+    .toBeUndefined()
+  expect(Object.values((await projections()) ?? {})).toContainEqual(
+    expect.objectContaining({ activeTabId: tabId, revision })
+  )
+  await expect(review).toBeVisible()
+  await review
+    .getByRole("button", { name: "Close review", exact: true })
+    .click()
+
   // Closing and reopening within the mounted panel retains its selection.
   const close = panel.getByRole("tab", {
     name: "Queue",
@@ -131,7 +157,6 @@ test("Manga remains on unrelated updates and disappears on unsupported owning-ta
   await expect(panel.getByRole("checkbox", { name: "Chapter 1" })).toHaveCount(
     0
   )
-  await worker.evaluate(async (id) => chrome.windows.remove(id), otherWindowId)
 })
 
 test("Manga updates for a new revision and returns to Queue on unsupported tab activation", async ({
@@ -160,6 +185,10 @@ test("Manga updates for a new revision and returns to Queue on unsupported tab a
   const selectedChapter = panel.getByRole("checkbox", { name: "Chapter 1" })
   await expect(selectedChapter).toBeChecked()
 
+  await panel.getByRole("button", { name: "Review selection" }).click()
+  const review = panel.getByRole("dialog")
+  await expect(review).toBeVisible()
+
   const response = await panel.evaluate(
     async ({ tabId, chapters, sourceUrl }) => {
       return chrome.runtime.sendMessage({
@@ -181,6 +210,7 @@ test("Manga updates for a new revision and returns to Queue on unsupported tab a
     { tabId, chapters, sourceUrl: MANGADEX_TEST_SERIES_URL }
   )
   expect(response.success).toBe(true)
+  await expect(review).toBeHidden()
   await expect(panel.getByText("Second Series", { exact: true })).toBeVisible()
   const selection = panel.locator("#panel-view-manga")
   await expect(selection).toBeVisible()

@@ -508,6 +508,44 @@ describe("navigation and window projection workflows", () => {
     expect(await h.cache.isRequestIdCurrent(1, first!.requestId)).toBe(true)
   })
 
+  it("keeps ready owners when a background tab closes and prunes only the closed window", async () => {
+    const h = harness()
+    h.tabs.set(101, browserTab(101))
+    h.tabs.set(102, browserTab(102, 1, unsupportedUrl, false))
+    h.tabs.set(202, browserTab(202, 2))
+    h.register()
+    await h.flush()
+    const before = h.projections()
+    expect(before[1].context).toMatchObject({ mangaId: "101" })
+    expect(before[2].context).toMatchObject({ mangaId: "202" })
+
+    await h.closeTab(102)
+    expect(h.projections()).toEqual(before)
+    await h.closeTab(202)
+    expect(h.projections()).toEqual({ 1: before[1] })
+  })
+
+  it("gives a replacement tab its own revision without disturbing the other window", async () => {
+    const h = harness()
+    h.tabs.set(101, browserTab(101))
+    h.tabs.set(202, browserTab(202, 2))
+    h.register()
+    await h.flush()
+    const before = h.projections()
+
+    h.tabs.delete(101)
+    h.tabs.set(103, browserTab(103, 1, seriesUrl(101)))
+    await h.cache.handleTabReplaced(103, 101)
+
+    expect(h.window(2)).toEqual(before[2])
+    expect(h.window()).toMatchObject({
+      activeTabId: 103,
+      revision: before[1].revision + 1,
+      context: { mangaId: "101" },
+    })
+    expect(await h.cache.getCurrentSeriesContext(101, 1)).toBeUndefined()
+  })
+
   it("clears projection ownership when the last tab is removed", async () => {
     const h = harness()
     h.tabs.set(101, browserTab(101))

@@ -79,6 +79,7 @@ describe("tab context resolver", () => {
   function createCache() {
     return {
       projectLoadingForTab: vi.fn(async () => ({ requestId: 4 })),
+      restoreReadyProjection: vi.fn(async () => false),
       getCachedContext: vi.fn(),
       syncActiveTabContext: vi.fn(async () => true),
       isRequestIdCurrent: vi.fn(async () => true),
@@ -132,7 +133,7 @@ describe("tab context resolver", () => {
     })
   })
 
-  it("projects loading before restoring a cached tab context", async () => {
+  it("claims loading before restoring a cached tab without a matching projection", async () => {
     const cache = createCache()
     const beforeStateMutation = vi.fn(async () => undefined)
     cache.getCachedContext.mockReturnValue({

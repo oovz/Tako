@@ -500,6 +500,18 @@ class TabContextResolver {
     if (ownerSignal.aborted) return "completed"
     const { tab, url } = start
     const windowId = options.windowId ?? tab.windowId
+    if (
+      options.allowCached &&
+      !options.supersedeInFlight &&
+      url &&
+      (await this.deps.tabContextCache.restoreReadyProjection(
+        tabId,
+        windowId,
+        url
+      ))
+    )
+      return "completed"
+    if (ownerSignal.aborted) return "completed"
     const loading = await this.deps.tabContextCache.projectLoadingForTab(
       tabId,
       windowId,

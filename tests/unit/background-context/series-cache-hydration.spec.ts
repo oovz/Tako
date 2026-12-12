@@ -160,6 +160,44 @@ describe("canonical series cache hydration", () => {
     })
   })
 
+  it("hydrates an unchanged ready tab without interrupting its selection revision", async () => {
+    const context = readyState()
+    session.tab_7 = context
+    session[SESSION_STORAGE_KEYS.activeTabContextByWindow] = {
+      2: { activeTabId: 7, windowId: 2, revision: 8, context, timestamp: 1 },
+    }
+    const write = vi.spyOn(chrome.storage.session, "set")
+    await resolver().resolveTabContext(7, { windowId: 2, allowCached: true })
+
+    expect(write).not.toHaveBeenCalled()
+    expect(cache.getCachedContext(7)).toEqual(context)
+    expect(await cache.getCurrentSeriesContext(7, 2)).toEqual({
+      windowId: 2,
+      context,
+      revision: 8,
+    })
+    expect(fetchNetwork).not.toHaveBeenCalled()
+  })
+
+  it("replaces the revision when chapter data changed at the same URL and timestamp", async () => {
+    const context = readyState()
+    const updated = readyState()
+    updated.chapters[0].locked = true
+    session.tab_7 = updated
+    session[SESSION_STORAGE_KEYS.activeTabContextByWindow] = {
+      2: { activeTabId: 7, windowId: 2, revision: 8, context, timestamp: 1 },
+    }
+
+    await resolver().resolveTabContext(7, { windowId: 2, allowCached: true })
+
+    expect(await cache.getCurrentSeriesContext(7, 2)).toEqual({
+      windowId: 2,
+      context: updated,
+      revision: 9,
+    })
+    expect(fetchNetwork).not.toHaveBeenCalled()
+  })
+
   it("keeps an absent cold context loading until the real provider resolves it", async () => {
     const delivery = Promise.withResolvers<void>()
     const network = fetchNetwork.getMockImplementation()!

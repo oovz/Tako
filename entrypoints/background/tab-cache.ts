@@ -7,6 +7,7 @@ import {
   isLoadingTabContext,
   isMangaPageState,
   parseActiveTabContextByWindow,
+  parseMangaPageState,
   TabContextErrorSchema,
 } from "@/src/runtime/tab-state-schemas"
 import {
@@ -306,16 +307,35 @@ class TabContextCache {
     return undefined
   }
 
-  private async syncFromActiveTabs(updatedTabId?: number): Promise<void> {
-    const activeTabs = await this.dependencies.queryActiveTabs()
-    if (activeTabs.length === 0 && updatedTabId === undefined) {
-      await this.projectionMutations.run(() =>
-        this.dependencies.writeSession({
-          [SESSION_STORAGE_KEYS.activeTabContextByWindow]: {},
-        })
+  private async reconcileActiveWindows() {
+    return this.projectionMutations.run(async () => {
+      const activeTabs = await this.dependencies.queryActiveTabs()
+      const contexts = await this.readActiveTabContextByWindow()
+      const openWindows = new Set(activeTabs.map((tab) => tab.windowId))
+      const closed = Object.values(contexts).filter(
+        (current) => !openWindows.has(current.windowId)
       )
-      return
-    }
+      if (closed.length > 0) {
+        for (const current of closed) delete contexts[current.windowId]
+        await this.dependencies.writeSession({
+          [SESSION_STORAGE_KEYS.activeTabContextByWindow]: contexts,
+        })
+      }
+      // A tab closing elsewhere must not replace a ready series or an
+      // in-flight request with the last cached result.
+      return activeTabs.filter(
+        (tab) =>
+          tab.windowId === undefined ||
+          contexts[tab.windowId]?.activeTabId !== tab.id
+      )
+    })
+  }
+
+  private async syncFromActiveTabs(updatedTabId?: number): Promise<void> {
+    const activeTabs =
+      updatedTabId === undefined
+        ? await this.reconcileActiveWindows()
+        : await this.dependencies.queryActiveTabs()
     for (const activeTab of activeTabs) {
       const tabId = activeTab.id
       if (
@@ -493,27 +513,58 @@ class TabContextCache {
     return this.projectionMutations.run(async () => {
       const resolvedWindowId = await this.getWindowIdForTab(tabId, windowId)
       if (typeof resolvedWindowId !== "number") return undefined
-      const tab = await this.getActiveSeriesTab(tabId, resolvedWindowId)
-      if (!tab) return undefined
-      const matched = matchUrl(tab.url, { includeDisabled: true })
-      if (!matched) return undefined
-      const current = (await this.readActiveTabContextByWindow())[
-        resolvedWindowId
-      ]
-      if (
-        !this.matchesSeriesProjection(
-          current,
-          tabId,
-          tab.url,
-          matched.integrationId
-        )
-      )
-        return undefined
+      const current = await this.readSeriesProjection(tabId, resolvedWindowId)
+      if (!current) return undefined
       return {
         context: structuredClone(current.context),
         revision: current.revision,
         windowId: resolvedWindowId,
       }
+    })
+  }
+
+  private async readSeriesProjection(tabId: number, windowId: number) {
+    const tab = await this.getActiveSeriesTab(tabId, windowId)
+    if (!tab) return undefined
+    const matched = matchUrl(tab.url, { includeDisabled: true })
+    if (!matched) return undefined
+    const current = (await this.readActiveTabContextByWindow())[windowId]
+    return this.matchesSeriesProjection(
+      current,
+      tabId,
+      tab.url,
+      matched.integrationId
+    )
+      ? current
+      : undefined
+  }
+
+  async restoreReadyProjection(
+    tabId: number,
+    windowId: number,
+    expectedUrl: string
+  ): Promise<boolean> {
+    return this.projectionMutations.run(async () => {
+      const current = await this.readSeriesProjection(tabId, windowId)
+      if (
+        !current ||
+        current.context.chaptersLoading ||
+        current.context.sourceUrl !== expectedUrl
+      )
+        return false
+
+      const cached = this.cache.has(tabId)
+        ? this.cache.get(tabId)
+        : await this.readContextForTab(tabId)
+      // Both snapshots pass through the same schema so field order is stable.
+      // A timestamp alone cannot identify changes to individual chapters.
+      if (
+        JSON.stringify(parseMangaPageState(cached)) !==
+        JSON.stringify(current.context)
+      )
+        return false
+      this.setCacheEntry(tabId, current.context)
+      return true
     })
   }
 
@@ -736,6 +787,7 @@ export function createTabContextCache(deps?: Partial<TabCacheDependencies>) {
   const cache = new TabContextCache(deps)
   return {
     getCurrentSeriesContext: cache.getCurrentSeriesContext.bind(cache),
+    restoreReadyProjection: cache.restoreReadyProjection.bind(cache),
     getCachedContext: cache.getCachedContext.bind(cache),
     setCachedContext: cache.setCachedContext.bind(cache),
     deleteCachedContext: cache.deleteCachedContext.bind(cache),
