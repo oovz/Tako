@@ -1522,6 +1522,9 @@
   "options_updateReady": {
     "message": "更新就緒"
   },
+  "options_firefoxUpdateReadyDesc": {
+    "message": "更新已就緒。請等下載完成後再重新啟動 Firefox 以安裝更新。"
+  },
   "options_updateReadyDesc": {
     "message": "$VERSION$ 已下載完成，可在不影響目前下載時套用更新。",
     "placeholders": {

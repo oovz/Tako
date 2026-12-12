@@ -1522,6 +1522,9 @@
   "options_updateReady": {
     "message": "업데이트 준비 완료"
   },
+  "options_firefoxUpdateReadyDesc": {
+    "message": "업데이트가 준비되었습니다. 다운로드가 끝난 후 Firefox를 다시 시작하면 업데이트가 설치됩니다."
+  },
   "options_updateReadyDesc": {
     "message": "$VERSION$ 다운로드가 완료되었습니다. 진행 중인 확장 프로그램 작업을 중단할 수 있을 때 적용하세요.",
     "placeholders": {

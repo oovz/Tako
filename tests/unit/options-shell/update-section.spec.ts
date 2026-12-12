@@ -61,6 +61,7 @@ afterEach(async () => {
   for (const key of Object.keys(stored)) delete stored[key]
   vi.resetAllMocks()
   vi.unstubAllGlobals()
+  vi.unstubAllEnvs()
 })
 
 it("disables a pending check, presents the update, and clears its action before reload", async () => {
@@ -108,6 +109,17 @@ it("shows Apply Update when opening Settings after Chrome reported an update", a
   await act(async () => root.render(createElement(ExtensionUpdateSection)))
   expect(button("options_applyUpdate").disabled).toBe(false)
   expect(requestUpdateCheck).not.toHaveBeenCalled()
+})
+
+it("explains a pending Firefox update without offering a Chrome store action or interrupting work", async () => {
+  vi.stubEnv("FIREFOX", "true")
+  stored[SESSION_STORAGE_KEYS.optionsActionItems] = {
+    extensionUpdate: { status: "available", version: "2.2.0", detectedAt: 1 },
+  }
+  await act(async () => root.render(createElement(ExtensionUpdateSection)))
+  expect(container.textContent).toContain(t("options_firefoxUpdateReadyDesc"))
+  expect(container.querySelector("a, button")).toBeNull()
+  expect(reload).not.toHaveBeenCalled()
 })
 
 it.each([

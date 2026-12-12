@@ -1525,6 +1525,9 @@
   "options_updateReady": {
     "message": "Update Ready"
   },
+  "options_firefoxUpdateReadyDesc": {
+    "message": "An update is ready. Let your downloads finish, then restart Firefox to install it."
+  },
   "options_updateReadyDesc": {
     "message": "$VERSION$ has been downloaded. Apply it when current extension work can be interrupted.",
     "placeholders": {

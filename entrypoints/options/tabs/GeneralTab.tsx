@@ -101,7 +101,7 @@ export function GeneralTab({ settings, onChange }: GeneralTabProps) {
       </SettingsGroup>
 
       {/* Extension Updates & Version */}
-      {!import.meta.env.FIREFOX && <ExtensionUpdateSection />}
+      <ExtensionUpdateSection />
       {/* Group 3: Debug & Diagnostics */}
       <SettingsGroup title={t("options_debugSettings")}>
         <SettingsRow

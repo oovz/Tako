@@ -1522,6 +1522,9 @@
   "options_updateReady": {
     "message": "更新の準備完了"
   },
+  "options_firefoxUpdateReadyDesc": {
+    "message": "更新の準備ができました。ダウンロードが完了してから Firefox を再起動すると、更新が適用されます。"
+  },
   "options_updateReadyDesc": {
     "message": "$VERSION$ がダウンロードされました。現在の拡張機能の作業を中断できるときに適用してください。",
     "placeholders": {

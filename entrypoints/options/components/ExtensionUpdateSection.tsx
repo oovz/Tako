@@ -10,7 +10,10 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { SettingsGroup } from "./primitives/SettingsGroup"
 import { getChromeWebStoreUpdateStatusCopy } from "@/src/runtime/extension-update-check"
-import { useExtensionUpdateState } from "./ExtensionUpdateSection-state"
+import {
+  useExtensionUpdateState,
+  usePendingExtensionUpdate,
+} from "./ExtensionUpdateSection-state"
 import { cn } from "@/src/shared/utils"
 import { t } from "@/src/runtime/i18n"
 
@@ -50,6 +53,26 @@ function StatusIcon({
 }
 
 export function ExtensionUpdateSection() {
+  return import.meta.env.FIREFOX ? (
+    <FirefoxUpdateNotice />
+  ) : (
+    <ChromeUpdateSection />
+  )
+}
+
+function FirefoxUpdateNotice() {
+  const update = usePendingExtensionUpdate()
+  if (!update) return null
+  return (
+    <Alert role="status">
+      <RefreshCw aria-hidden="true" />
+      <AlertTitle>{t("options_updateReady")}</AlertTitle>
+      <AlertDescription>{t("options_firefoxUpdateReadyDesc")}</AlertDescription>
+    </Alert>
+  )
+}
+
+function ChromeUpdateSection() {
   const {
     currentVersion,
     lastResult,

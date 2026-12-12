@@ -30,6 +30,16 @@ async function synchronizeUpdateActionItem(
   }
 }
 
+export function usePendingExtensionUpdate() {
+  const { value: actionItems } = useChromeStorageValue({
+    areaName: "session",
+    key: SESSION_STORAGE_KEYS.optionsActionItems,
+    initialValue: {},
+    parse: parseOptionsActionItems,
+  })
+  return actionItems.extensionUpdate
+}
+
 export function useExtensionUpdateState() {
   const [currentVersion, setCurrentVersion] = useState(() =>
     getCurrentExtensionVersion()
@@ -37,13 +47,7 @@ export function useExtensionUpdateState() {
   const [lastResult, setLastResult] =
     useState<ChromeWebStoreUpdateCheckResult | null>(null)
   const [isChecking, setIsChecking] = useState(false)
-  const { value: actionItems } = useChromeStorageValue({
-    areaName: "session",
-    key: SESSION_STORAGE_KEYS.optionsActionItems,
-    initialValue: {},
-    parse: parseOptionsActionItems,
-  })
-  const pendingUpdate = actionItems.extensionUpdate
+  const pendingUpdate = usePendingExtensionUpdate()
 
   useEffect(() => {
     const runtime = getDefaultExtensionUpdateRuntime()
