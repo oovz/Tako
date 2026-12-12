@@ -9,7 +9,7 @@ export function useDownloadsTabState() {
     isLoading: read.readStatus === "loading",
     readStatus: read.readStatus,
     retryRead: read.retryRead,
-    historyStorageBytes: read.downloadState.queueStorageBytes,
+    queueStorageBytes: read.downloadState.queueStorageBytes,
     ...actions,
   }
 }

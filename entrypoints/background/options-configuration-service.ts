@@ -20,32 +20,13 @@ import type {
   OptionsConfigurationRepository,
   OptionsConfigurationSnapshot,
 } from "@/src/storage/options-configuration-repository"
-
-export interface OptionsHistorySeries {
-  siteIntegrationId: string
-  seriesId: string
-  seriesTitle: string
-  chapterCount: number
-}
-
-export interface OptionsHistoryStats {
-  totalChapters: number
-  totalSeries: number
-}
-
-export interface OptionsConfigurationData {
-  configuration: OptionsConfigurationSnapshot
-  historyStats: OptionsHistoryStats
-  historySeries: OptionsHistorySeries[]
-}
+import { summarizeChapterHistory } from "@/src/runtime/chapter-history-summary"
+import type { OptionsConfigurationData } from "@/src/runtime/runtime-message-contracts"
 
 export interface OptionsConfigurationServiceDependencies {
   configurationRepository: OptionsConfigurationRepository
   settingsRepository: Pick<SettingsRepository, "acceptExternalDocument">
-  historyRepository: Pick<
-    HistoryRepository,
-    "getStorageStats" | "getAllSeriesHistory"
-  >
+  historyRepository: Pick<HistoryRepository, "getDownloadedChapters">
   applySettingsSideEffects: typeof applySettingsSideEffects
   cleanupRateLimiters: () => void
   collectUnusedHandles: () => Promise<void>
@@ -74,29 +55,11 @@ export class OptionsConfigurationService {
   }
 
   async getOptionsConfiguration(): Promise<OptionsConfigurationData> {
-    const [configuration, historyStats, seriesHistory] = await Promise.all([
+    const [configuration, chapters] = await Promise.all([
       this.getConfiguration(),
-      this.deps.historyRepository.getStorageStats(),
-      this.deps.historyRepository.getAllSeriesHistory(),
+      this.deps.historyRepository.getDownloadedChapters(),
     ])
-
-    return {
-      configuration,
-      historyStats: {
-        totalChapters: historyStats.totalChapters,
-        totalSeries: historyStats.totalSeries,
-      },
-      historySeries: seriesHistory
-        .map((entry) => ({
-          siteIntegrationId: entry.siteIntegrationId,
-          seriesId: entry.seriesId,
-          seriesTitle: entry.seriesTitle || entry.seriesId,
-          chapterCount: entry.downloadedChapters.length,
-        }))
-        .sort((left, right) =>
-          left.seriesTitle.localeCompare(right.seriesTitle)
-        ),
-    }
+    return { configuration, ...summarizeChapterHistory(chapters) }
   }
 
   async saveConfiguration(

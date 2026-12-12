@@ -1005,8 +1005,8 @@
   "options_storageUsed": {
     "message": "사용 중인 저장 공간"
   },
-  "options_localStorageUsage": {
-    "message": "로컬 저장 공간 사용량"
+  "options_queueStorageUsage": {
+    "message": "다운로드 대기열 저장 공간"
   },
   "options_manageHistoryData": {
     "message": "기록 데이터 관리"

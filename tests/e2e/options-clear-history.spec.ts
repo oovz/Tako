@@ -171,6 +171,45 @@ async function readDialogTravel(
 }
 
 test.describe("Options Downloads history management", () => {
+  test("updates chapter totals and actions during an unsaved settings edit", async ({
+    page,
+    context,
+    extensionId,
+  }) => {
+    await page.goto(
+      `chrome-extension://${extensionId}/options.html?tab=general`
+    )
+    const notifications = page.getByTestId("notifications-switch")
+    await notifications.press("Space")
+    const draft = await notifications.getAttribute("aria-checked")
+    await page.getByRole("button", { name: "Activity & History" }).click()
+    const clear = page.getByRole("button", {
+      name: "Clear chapter history",
+      exact: true,
+    })
+    const bySite = page.getByRole("region", { name: "Chapter history by site" })
+    await expect(clear).toBeDisabled()
+    await setDownloadedChapterHistory(context, [chapterRecord()])
+    await expect(
+      page.getByText("Total Series: 1", { exact: true })
+    ).toBeVisible()
+    await expect(
+      page.getByText("Total Chapters: 1", { exact: true })
+    ).toBeVisible()
+    await expect(bySite).toContainText("MangaDex")
+    await expect(clear).toBeEnabled()
+    await setDownloadedChapterHistory(context, [])
+    await expect(
+      page.getByText("Total Chapters: 0", { exact: true })
+    ).toBeVisible()
+    await expect(bySite).toHaveCount(0)
+    await expect(clear).toBeDisabled()
+    await page.getByRole("button", { name: "General" }).click()
+    await expect(notifications).toHaveAttribute("aria-checked", draft!)
+    await page.getByRole("button", { name: "Save Changes" }).click()
+    await expect(page.getByText("Unsaved changes")).toHaveCount(0)
+  })
+
   test("loads Options and clears chapter history for a series with an empty title", async ({
     page,
     context,

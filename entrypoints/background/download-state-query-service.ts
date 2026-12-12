@@ -1,8 +1,8 @@
 import {
   OptionsDownloadStateSchema,
-  SidepanelDownloadStateSchema,
+  DownloadedChaptersSchema,
   type OptionsDownloadState,
-  type SidepanelDownloadState,
+  type DownloadedChapters,
 } from "@/src/runtime/runtime-message-contracts"
 import { LOCAL_STORAGE_KEYS } from "@/src/runtime/storage-keys"
 import type { HistoryQueryService } from "@/src/storage/history-query-service"
@@ -10,7 +10,7 @@ import type { QueueRepository } from "@/src/storage/queue-repository"
 
 export interface DownloadStateQueryService {
   getOptionsDownloadState(): Promise<OptionsDownloadState>
-  getSidepanelDownloadState(): Promise<SidepanelDownloadState>
+  getDownloadedChapters(): Promise<DownloadedChapters>
 }
 
 export class BackgroundDownloadStateQueryService implements DownloadStateQueryService {
@@ -31,11 +31,11 @@ export class BackgroundDownloadStateQueryService implements DownloadStateQuerySe
     })
   }
 
-  async getSidepanelDownloadState(): Promise<SidepanelDownloadState> {
+  async getDownloadedChapters(): Promise<DownloadedChapters> {
     const downloadedChapters =
       await this.historyQueryService.getDownloadedChapters()
 
-    return SidepanelDownloadStateSchema.parse({
+    return DownloadedChaptersSchema.parse({
       downloadedChapters,
     })
   }

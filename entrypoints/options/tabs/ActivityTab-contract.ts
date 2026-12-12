@@ -8,6 +8,5 @@ export interface ActivityTabProps {
     siteIntegrationId: string,
     seriesId: string
   ) => Promise<boolean>
-  onRefreshSeries?: () => Promise<SeriesHistory[]>
   isClearingHistory?: boolean
 }

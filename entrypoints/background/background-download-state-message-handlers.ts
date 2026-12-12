@@ -2,7 +2,7 @@ import type { BackgroundRuntimeHandlerDependencies } from "@/entrypoints/backgro
 import type { RuntimeMessageHandlerMap } from "@/src/runtime/runtime-message-dispatcher"
 
 type DownloadStateMessageType =
-  "GET_OPTIONS_DOWNLOAD_STATE" | "GET_SIDEPANEL_DOWNLOAD_STATE"
+  "GET_OPTIONS_DOWNLOAD_STATE" | "GET_DOWNLOADED_CHAPTERS"
 
 export function createBackgroundDownloadStateMessageHandlers(
   deps: BackgroundRuntimeHandlerDependencies
@@ -12,9 +12,9 @@ export function createBackgroundDownloadStateMessageHandlers(
       success: true,
       data: await deps.downloadStateQueryService.getOptionsDownloadState(),
     }),
-    GET_SIDEPANEL_DOWNLOAD_STATE: async () => ({
+    GET_DOWNLOADED_CHAPTERS: async () => ({
       success: true,
-      data: await deps.downloadStateQueryService.getSidepanelDownloadState(),
+      data: await deps.downloadStateQueryService.getDownloadedChapters(),
     }),
   }
 }

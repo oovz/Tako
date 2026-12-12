@@ -434,9 +434,7 @@ it("refreshes chapter history only after successful clears and retains it after 
   await act(async () => {
     expect(await state.clearSeriesHistory("mangadex", "series")).toBe(true)
   })
-  await act(async () => {
-    expect(await state.handleRefreshHistory()).toEqual([])
-  })
+  expect(state.historySeries).toEqual(refreshed.historySeries)
 })
 
 it.each(["success", "failure"])(

@@ -3,32 +3,15 @@ import { toast } from "sonner"
 import logger from "@/src/runtime/logger"
 import { t } from "@/src/runtime/i18n"
 import type { OptionsHistoryController } from "../controllers/options-history-controller"
+import type { OptionsConfigurationData } from "@/src/runtime/runtime-message-contracts"
 
-export interface SeriesHistory {
-  siteIntegrationId: string
-  seriesId: string
-  seriesTitle: string
-  chapterCount: number
-}
-
-export interface HistoryStats {
-  totalChapters: number
-  totalSeries: number
-}
+export type SeriesHistory = OptionsConfigurationData["historySeries"][number]
+export type HistoryStats = OptionsConfigurationData["historyStats"]
 
 export function useOptionsHistory(historyController: OptionsHistoryController) {
   const [historyStats, setHistoryStats] = useState<HistoryStats | null>(null)
   const [historySeries, setHistorySeries] = useState<SeriesHistory[]>([])
   const [isClearing, setIsClearing] = useState(false)
-
-  const handleRefreshHistory = useCallback(async (): Promise<
-    SeriesHistory[]
-  > => {
-    const loaded = await historyController.refresh()
-    setHistoryStats(loaded.historyStats)
-    setHistorySeries(loaded.historySeries)
-    return loaded.historySeries
-  }, [historyController])
 
   const clearChapterHistory = useCallback(async (): Promise<boolean> => {
     try {
@@ -77,7 +60,6 @@ export function useOptionsHistory(historyController: OptionsHistoryController) {
     historySeries,
     setHistorySeries,
     isClearing,
-    handleRefreshHistory,
     clearChapterHistory,
     clearSeriesHistory,
   }

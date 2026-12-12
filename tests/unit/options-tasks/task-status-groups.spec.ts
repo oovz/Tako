@@ -263,7 +263,9 @@ it("keeps queue and terminal results in their own groups and routes each permitt
   sendMessage.mockImplementation(async (message: RuntimeMessage) =>
     message.type === "GET_OPTIONS_DOWNLOAD_STATE"
       ? { success: true, data: { tasks, queueStorageBytes: 0 } }
-      : { success: false, error: "Command transport unavailable" }
+      : message.type === "GET_DOWNLOADED_CHAPTERS"
+        ? { success: true, data: { downloadedChapters: [] } }
+        : { success: false, error: "Command transport unavailable" }
   )
   await act(async () =>
     root.render(
@@ -277,13 +279,13 @@ it("keeps queue and terminal results in their own groups and routes each permitt
     const card = taskCard(task)
     expect(groupHeading(card).textContent).toContain(t(spec.group))
     const priorCommands = sendMessage.mock.calls.filter(
-      ([message]) => message.type !== "GET_OPTIONS_DOWNLOAD_STATE"
+      ([message]) => !message.type.startsWith("GET_")
     ).length
     await act(async () => action(t(spec.action), card).click())
     if (spec.status === "downloading") {
       expect(
         sendMessage.mock.calls.filter(
-          ([message]) => message.type !== "GET_OPTIONS_DOWNLOAD_STATE"
+          ([message]) => !message.type.startsWith("GET_")
         )
       ).toHaveLength(priorCommands)
       const confirmation = card.querySelector('[role="group"]')!
@@ -292,7 +294,7 @@ it("keeps queue and terminal results in their own groups and routes each permitt
       await act(async () => action("No", confirmation).click())
     }
     const commands = sendMessage.mock.calls.filter(
-      ([message]) => message.type !== "GET_OPTIONS_DOWNLOAD_STATE"
+      ([message]) => !message.type.startsWith("GET_")
     )
     expect(commands).toHaveLength(priorCommands + 1)
     expect(commands.at(-1)?.[0]).toMatchObject({

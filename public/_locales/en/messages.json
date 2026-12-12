@@ -1008,8 +1008,8 @@
   "options_storageUsed": {
     "message": "Storage Used"
   },
-  "options_localStorageUsage": {
-    "message": "Local storage usage"
+  "options_queueStorageUsage": {
+    "message": "Queue storage"
   },
   "options_manageHistoryData": {
     "message": "Manage History Data"

@@ -74,7 +74,16 @@ describe("Activity task reads", () => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
     vi.stubGlobal("chrome", {
       ...chrome,
-      runtime: { sendMessage, getURL: (path: string) => path },
+      runtime: {
+        sendMessage: (message: { type: string }) =>
+          message.type === "GET_DOWNLOADED_CHAPTERS"
+            ? Promise.resolve({
+                success: true,
+                data: { downloadedChapters: [] },
+              })
+            : sendMessage(message),
+        getURL: (path: string) => path,
+      },
       storage: {
         onChanged: {
           addListener,

@@ -18,7 +18,7 @@ function historyChanged(
   return area === "local" && HISTORY_KEYS.some((key) => key in changes)
 }
 
-export function useSidepanelDownloadedChapters() {
+export function useDownloadedChapters() {
   const [downloadedChapters, setDownloadedChapters] = useState<
     DownloadedChapterRecord[]
   >([])
@@ -29,6 +29,7 @@ export function useSidepanelDownloadedChapters() {
   useEffect(() => {
     let latestRequestId = 0
     let disposed = false
+    let subscribed = false
     async function refresh() {
       if (disposed) return
       const requestId = ++latestRequestId
@@ -36,7 +37,7 @@ export function useSidepanelDownloadedChapters() {
       try {
         const response = await sendRuntimeMessage({
           target: "background",
-          type: "GET_SIDEPANEL_DOWNLOAD_STATE",
+          type: "GET_DOWNLOADED_CHAPTERS",
         })
         if (!response.success) throw new Error(response.error)
         if (requestId === latestRequestId) {
@@ -46,7 +47,7 @@ export function useSidepanelDownloadedChapters() {
         }
       } catch (error) {
         if (requestId === latestRequestId) {
-          logger.debug("[sidepanel] Downloaded chapter query failed", error)
+          logger.debug("[History] Downloaded chapter query failed", error)
           setStatus(hasSnapshot.current ? "stale" : "error")
         }
       }
@@ -58,13 +59,21 @@ export function useSidepanelDownloadedChapters() {
       if (historyChanged(changes, area)) void refresh()
     }
     queueMicrotask(() => {
+      if (disposed) return
+      try {
+        chrome.storage.onChanged.addListener(handleChange)
+        subscribed = true
+      } catch (error) {
+        logger.debug("[History] Chapter subscription failed", error)
+        setStatus(hasSnapshot.current ? "stale" : "error")
+        return
+      }
       void refresh()
     })
-    chrome.storage.onChanged.addListener(handleChange)
     return () => {
       disposed = true
       latestRequestId++
-      chrome.storage.onChanged.removeListener(handleChange)
+      if (subscribed) chrome.storage.onChanged.removeListener(handleChange)
     }
   }, [attempt])
   return { chapters: downloadedChapters, status, retry }

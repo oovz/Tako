@@ -64,32 +64,18 @@ function createDependencies(
     ),
     settingsRepository,
     historyRepository: {
-      getStorageStats: vi.fn(async () => ({
-        totalChapters: 2,
-        totalSeries: 1,
-        oldestDownload: 1,
-        newestDownload: 2,
-      })),
-      getAllSeriesHistory: vi.fn(async () => [
-        {
+      getDownloadedChapters: vi.fn(async () =>
+        [1, 2].map((id) => ({
+          chapterId: `chapter-${id}`,
           siteIntegrationId: "mangadex",
           seriesId: "series-1",
           seriesTitle: "Series 1",
-          downloadedChapters: [
-            {
-              chapterId: "chapter-1",
-              siteIntegrationId: "mangadex",
-              seriesId: "series-1",
-              seriesTitle: "Series 1",
-              title: "Chapter 1",
-              url: "https://example.test/chapter-1",
-              downloadedAt: 1,
-              format: "none" as const,
-            },
-          ],
-          lastUpdated: 1,
-        },
-      ]),
+          title: `Chapter ${id}`,
+          url: `https://example.test/chapter-${id}`,
+          downloadedAt: id,
+          format: "none" as const,
+        }))
+      ),
     },
     applySettingsSideEffects: vi.fn(async () => {
       calls.push("effects")
@@ -414,7 +400,7 @@ describe("OptionsConfigurationService", () => {
           siteIntegrationId: "mangadex",
           seriesId: "series-1",
           seriesTitle: "Series 1",
-          chapterCount: 1,
+          chapterCount: 2,
         },
       ],
     })

@@ -232,10 +232,10 @@ test.describe("site downloads through the chapter selector", () => {
           await expect
             .poll(async () =>
               panel.evaluate(async () => {
-                const response: RuntimeMessageResponse<"GET_SIDEPANEL_DOWNLOAD_STATE"> =
+                const response: RuntimeMessageResponse<"GET_DOWNLOADED_CHAPTERS"> =
                   await chrome.runtime.sendMessage({
                     target: "background",
-                    type: "GET_SIDEPANEL_DOWNLOAD_STATE",
+                    type: "GET_DOWNLOADED_CHAPTERS",
                   })
                 if (!response.success) throw new Error(response.error)
                 return response.data.downloadedChapters

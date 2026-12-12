@@ -15,7 +15,7 @@ import {
   type StorageReadStatus,
 } from "@/src/ui/shared/hooks/useChromeStorageValue"
 import type { DownloadedChapterRecord } from "@/src/domain/history/types"
-import { useSidepanelDownloadedChapters } from "./useSidepanelSeriesContextHistory"
+import { useDownloadedChapters } from "@/src/ui/shared/hooks/useDownloadedChapters"
 import logger from "@/src/runtime/logger"
 import { sendRuntimeMessage } from "@/src/runtime/send-runtime-message"
 import { createSeriesContextRecoveryCoordinator } from "./useSidepanelSeriesContextRecovery"
@@ -131,7 +131,7 @@ export function useSidepanelSeriesContext(): SidepanelSeriesContextData {
     initialValue: { kind: "unsupported" },
     parse: parseStoredContext,
   })
-  const history = useSidepanelDownloadedChapters()
+  const history = useDownloadedChapters()
   const downloadedChapters = history.chapters
   const targetKey = [windowId, tabId, activeUrl].join(":")
   const [retry, setRetry] = useState<{ targetKey: string } | null>(null)

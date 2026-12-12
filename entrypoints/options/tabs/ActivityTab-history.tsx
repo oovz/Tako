@@ -7,7 +7,6 @@ import {
   ActivityTabSeriesHistory,
   type ActivitySeriesHistoryState,
 } from "./ActivityTab-series-history"
-import type { ActivityTabProps } from "./ActivityTab-contract"
 import type { HistoryStats } from "../hooks/useOptionsHistory"
 import type { StorageReadStatus } from "@/src/ui/shared/hooks/useChromeStorageValue"
 import { t } from "@/src/runtime/i18n"
@@ -15,12 +14,12 @@ import { t } from "@/src/runtime/i18n"
 type StorageSummaryProps = {
   stats?: HistoryStats | null
   readStatus: StorageReadStatus
-  historyStorageBytes: number
+  queueStorageBytes: number
 }
 function ActivityStorageSummary({
   stats,
   readStatus,
-  historyStorageBytes,
+  queueStorageBytes,
 }: StorageSummaryProps) {
   return (
     <SettingsRow
@@ -42,9 +41,9 @@ function ActivityStorageSummary({
           </span>
           <span>•</span>
           <span>
-            {t("options_localStorageUsage")}:{" "}
+            {t("options_queueStorageUsage")}:{" "}
             <strong className="text-foreground font-semibold">
-              {readStatus === "error" ? "—" : formatBytes(historyStorageBytes)}
+              {readStatus === "error" ? "—" : formatBytes(queueStorageBytes)}
             </strong>
           </span>
         </div>
@@ -54,16 +53,16 @@ function ActivityStorageSummary({
 }
 
 export function ActivityTabHistory(
-  props: ActivityTabProps &
-    StorageSummaryProps & {
-      onClearChapterHistoryRequest: () => void
-      seriesHistory: ActivitySeriesHistoryState
-    }
+  props: StorageSummaryProps & {
+    isClearingHistory?: boolean
+    onClearChapterHistoryRequest: () => void
+    seriesHistory: ActivitySeriesHistoryState
+  }
 ) {
   const {
     stats,
     readStatus,
-    historyStorageBytes,
+    queueStorageBytes,
     onClearChapterHistoryRequest,
     isClearingHistory = false,
   } = props
@@ -76,7 +75,7 @@ export function ActivityTabHistory(
       <ActivityStorageSummary
         stats={stats}
         readStatus={readStatus}
-        historyStorageBytes={historyStorageBytes}
+        queueStorageBytes={queueStorageBytes}
       />
       <ActivityTabSeriesHistory
         state={props.seriesHistory}

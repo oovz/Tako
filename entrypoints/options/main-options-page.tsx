@@ -145,7 +145,6 @@ function OptionsTabContent({
           series={state.historySeries}
           onClearChapterHistory={state.clearChapterHistory}
           onClearSeriesHistory={state.clearSeriesHistory}
-          onRefreshSeries={state.handleRefreshHistory}
           isClearingHistory={state.isClearing}
         />
       )

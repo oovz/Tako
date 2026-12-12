@@ -1005,8 +1005,8 @@
   "options_storageUsed": {
     "message": "使用ストレージ"
   },
-  "options_localStorageUsage": {
-    "message": "ローカルストレージ使用量"
+  "options_queueStorageUsage": {
+    "message": "ダウンロードキューの使用容量"
   },
   "options_manageHistoryData": {
     "message": "履歴データを管理"

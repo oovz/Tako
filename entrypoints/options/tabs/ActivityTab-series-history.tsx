@@ -29,22 +29,14 @@ import type { ActivityTabProps } from "./ActivityTab-contract"
 export function useActivitySeriesHistory({
   series = [],
   onClearSeriesHistory,
-  onRefreshSeries,
-}: Pick<
-  ActivityTabProps,
-  "series" | "onClearSeriesHistory" | "onRefreshSeries"
->) {
+}: Pick<ActivityTabProps, "series" | "onClearSeriesHistory">) {
   const [clearSeriesDialogOpen, setClearSeriesDialogOpen] = useState(false)
-  const [selectedSeriesToClear, setSelectedSeriesToClear] = useState("")
-  const [localSeries, setLocalSeries] = useState<SeriesHistory[]>(series)
+  const [selection, setSelectedSeriesToClear] = useState("")
+  const selected = series.find(
+    (s) => composeSeriesKey(s.siteIntegrationId, s.seriesId) === selection
+  )
   const handleClearSeries = async () => {
-    if (!selectedSeriesToClear || !onClearSeriesHistory) return
-    const selected = localSeries.find(
-      (s) =>
-        composeSeriesKey(s.siteIntegrationId, s.seriesId) ===
-        selectedSeriesToClear
-    )
-    if (!selected) return
+    if (!selected || !onClearSeriesHistory) return
     await runConfirmedHistoryAction(
       () => onClearSeriesHistory(selected.siteIntegrationId, selected.seriesId),
       () => {
@@ -54,22 +46,16 @@ export function useActivitySeriesHistory({
     )
   }
 
-  const handleOpenSeriesDialog = async (open: boolean) => {
-    if (open && onRefreshSeries) {
-      const refreshed = await onRefreshSeries()
-      setLocalSeries(refreshed)
-    } else {
-      setSelectedSeriesToClear("")
-    }
+  const handleOpenSeriesDialog = (open: boolean) => {
+    if (!open) setSelectedSeriesToClear("")
     setClearSeriesDialogOpen(open)
   }
 
   return {
     clearSeriesDialogOpen,
-    selectedSeriesToClear,
-    localSeries,
+    selectedSeriesToClear: selected ? selection : "",
+    series,
     setSelectedSeriesToClear,
-    setClearSeriesDialogOpen,
     handleClearSeries,
     handleOpenSeriesDialog,
   }
@@ -90,9 +76,8 @@ export function ActivityTabSeriesHistory({
   const {
     clearSeriesDialogOpen,
     selectedSeriesToClear,
-    localSeries,
+    series,
     setSelectedSeriesToClear,
-    setClearSeriesDialogOpen,
     handleClearSeries,
     handleOpenSeriesDialog,
   } = state
@@ -124,7 +109,7 @@ export function ActivityTabSeriesHistory({
               </DialogDescription>
             </DialogHeader>
             <SeriesHistorySelect
-              series={localSeries}
+              series={series}
               value={selectedSeriesToClear}
               onValueChange={setSelectedSeriesToClear}
             />
@@ -132,7 +117,7 @@ export function ActivityTabSeriesHistory({
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => setClearSeriesDialogOpen(false)}
+                onClick={() => handleOpenSeriesDialog(false)}
               >
                 {t("common_cancel")}
               </Button>

@@ -118,7 +118,7 @@ describe("real side panel composition", () => {
           }
         case "GET_PERSISTENT_ERRORS":
           return { success: true, data: [] }
-        case "GET_SIDEPANEL_DOWNLOAD_STATE":
+        case "GET_DOWNLOADED_CHAPTERS":
           return { success: true, data: { downloadedChapters: [] } }
         case "START_DOWNLOAD":
           return { success: true, taskId: "accepted" }

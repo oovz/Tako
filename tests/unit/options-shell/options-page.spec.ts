@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest"
 
 import { OptionsPage } from "@/entrypoints/options/main-options-page"
 import { DEFAULT_SETTINGS } from "@/src/domain/settings/defaults"
+import type { DownloadedChapterRecord } from "@/src/domain/history/types"
 import type {
   OptionsConfigurationSnapshot,
   RuntimeMessage,
@@ -92,6 +93,8 @@ beforeEach(() => {
       case "SAVE_OPTIONS_CONFIGURATION":
         configuration = message.payload.configuration
         return { success: true, data: configuration }
+      case "GET_DOWNLOADED_CHAPTERS":
+        return { success: true, data: { downloadedChapters: [] } }
       case "GET_OPTIONS_DOWNLOAD_STATE":
         return { success: true, data: { tasks: [], queueStorageBytes: 0 } }
       default:
@@ -233,6 +236,50 @@ it("routes the storage, integration and activity sections to their live controls
   await act(async () => button("options_saveChanges").click())
   expect(configuration.settings.downloads.includeComicInfo).toBe(
     !DEFAULT_SETTINGS.downloads.includeComicInfo
+  )
+})
+
+it("refreshes Activity when the first chapter arrives and the last one disappears without changing a draft", async () => {
+  const chapters: DownloadedChapterRecord[] = []
+  const normal = sendMessage.getMockImplementation()!
+  sendMessage.mockImplementation((message) =>
+    message.type === "GET_DOWNLOADED_CHAPTERS"
+      ? { success: true, data: { downloadedChapters: chapters } }
+      : normal(message)
+  )
+  await mount()
+  await toggleNotifications()
+  await act(async () => button("options_activity").click())
+  await act(async () => vi.dynamicImportSettled())
+  const clear = button("options_clearChapterHistory")
+  expect(clear.disabled).toBe(true)
+  chapters.push({
+    siteIntegrationId: "mangadex",
+    chapterId: "first",
+    url: "https://mangadex.org/chapter/first",
+    title: "Chapter 1",
+    seriesId: "series",
+    seriesTitle: "First series",
+    downloadedAt: 100,
+    format: "cbz",
+  })
+  await changeStorage({ downloadedChapters: {} })
+  expect(clear.disabled).toBe(false)
+  expect(button("options_clearSeriesHistory").disabled).toBe(false)
+  expect(container.textContent).toContain(t("options_historyBySite"))
+  expect(container.textContent).toContain(t("options_totalSeries") + ": 1")
+  expect(container.textContent).toContain(t("options_totalChapters") + ": 1")
+  chapters.pop()
+  await changeStorage({ seriesDownloadHistory: {} })
+  expect(clear.disabled).toBe(true)
+  expect(button("options_clearSeriesHistory").disabled).toBe(true)
+  expect(container.textContent).not.toContain(t("options_historyBySite"))
+  expect(container.textContent).toContain(t("options_totalChapters") + ": 0")
+  expect(configurationReadCount()).toBe(1)
+  expect(button("options_saveChanges").disabled).toBe(false)
+  await act(async () => button("options_saveChanges").click())
+  expect(configuration.settings.notifications).toBe(
+    !DEFAULT_SETTINGS.notifications
   )
 })
 

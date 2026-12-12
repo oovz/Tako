@@ -74,7 +74,7 @@ export const OptionsDownloadStateSchema = z.strictObject({
   queueStorageBytes: z.number().int().nonnegative(),
 })
 
-export const SidepanelDownloadStateSchema = z.strictObject({
+export const DownloadedChaptersSchema = z.strictObject({
   downloadedChapters: z.array(DownloadedChapterRecordSchema),
 })
 
@@ -120,9 +120,7 @@ export type OptionsConfigurationData = z.infer<
 export type UiPreferences = z.infer<typeof UiPreferencesSchema>
 
 export type OptionsDownloadState = z.infer<typeof OptionsDownloadStateSchema>
-export type SidepanelDownloadState = z.infer<
-  typeof SidepanelDownloadStateSchema
->
+export type DownloadedChapters = z.infer<typeof DownloadedChaptersSchema>
 
 const SuccessSchema = z.strictObject({ success: z.literal(true) })
 
@@ -568,21 +566,21 @@ export const runtimeMessageRegistry = {
     allowedSenders: ["sidepanel"],
     readiness: "control-ready",
   }),
-  GET_SIDEPANEL_DOWNLOAD_STATE: defineRuntimeMessage({
+  GET_DOWNLOADED_CHAPTERS: defineRuntimeMessage({
     request: z.strictObject({
       target: z.literal("background"),
-      type: z.literal("GET_SIDEPANEL_DOWNLOAD_STATE"),
+      type: z.literal("GET_DOWNLOADED_CHAPTERS"),
     }),
     response: z.union([
       z.strictObject({
         success: z.literal(true),
-        data: SidepanelDownloadStateSchema,
+        data: DownloadedChaptersSchema,
       }),
       RuntimeFailureSchema,
     ]),
     target: "background",
     kind: "query",
-    allowedSenders: ["sidepanel"],
+    allowedSenders: ["sidepanel", "options"],
     readiness: "runtime-ready",
   }),
   START_DOWNLOAD: defineRuntimeMessage({

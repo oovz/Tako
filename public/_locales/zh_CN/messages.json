@@ -1005,8 +1005,8 @@
   "options_storageUsed": {
     "message": "已用存储"
   },
-  "options_localStorageUsage": {
-    "message": "本地存储用量"
+  "options_queueStorageUsage": {
+    "message": "下载队列占用空间"
   },
   "options_manageHistoryData": {
     "message": "管理历史数据"

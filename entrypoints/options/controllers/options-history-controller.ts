@@ -18,12 +18,8 @@ export class OptionsHistoryController {
       OptionsConfigurationClient.clearHistory(scope)
   ) {}
 
-  async refresh(): Promise<OptionsConfigurationData> {
-    return this.configuration.load()
-  }
-
   async clear(scope: OptionsHistoryScope): Promise<OptionsConfigurationData> {
     await this.clearHistory(scope)
-    return this.refresh()
+    return this.configuration.load()
   }
 }

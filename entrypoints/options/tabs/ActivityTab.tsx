@@ -1,5 +1,8 @@
 import { HistoryBySite } from "../components/HistoryBySite"
-import { useState } from "react"
+import { useMemo, useState } from "react"
+import { Button } from "@/components/ui/button"
+import { summarizeChapterHistory } from "@/src/runtime/chapter-history-summary"
+import { useDownloadedChapters } from "@/src/ui/shared/hooks/useDownloadedChapters"
 import { Loader2 } from "lucide-react"
 import { QueueReadNotice } from "@/src/ui/shared/QueueReadNotice"
 import { t } from "@/src/runtime/i18n"
@@ -23,7 +26,19 @@ export function ActivityTab(props: ActivityTabProps) {
     id: number
   } | null>(null)
   const state = useDownloadsTabState()
-  const seriesHistory = useActivitySeriesHistory(props)
+  const history = useDownloadedChapters()
+  const summary = useMemo(
+    () =>
+      history.status === "ready" || history.status === "stale"
+        ? summarizeChapterHistory(history.chapters)
+        : null,
+    [history.status, history.chapters]
+  )
+  const series = summary?.historySeries ?? props.series ?? []
+  const seriesHistory = useActivitySeriesHistory({
+    series,
+    onClearSeriesHistory: props.onClearSeriesHistory,
+  })
   if (state.isLoading) {
     return (
       <div className="flex flex-col items-center justify-center p-12 text-center rounded-xl border border-border bg-card">
@@ -56,12 +71,28 @@ export function ActivityTab(props: ActivityTabProps) {
           }))
         }
       />
-      <HistoryBySite series={props.series ?? []} />
+      {(history.status === "error" || history.status === "stale") && (
+        <div
+          role="alert"
+          className="flex items-center justify-between gap-3 text-sm"
+        >
+          {t(
+            history.status === "error"
+              ? "sidepanel_historyReadFailed"
+              : "sidepanel_historyStale"
+          )}
+          <Button variant="outline" size="sm" onClick={history.retry}>
+            {t("common_retry")}
+          </Button>
+        </div>
+      )}
+      <HistoryBySite series={series} />
       <ActivityTabHistory
-        {...props}
+        isClearingHistory={props.isClearingHistory}
+        stats={summary?.historyStats ?? props.stats}
         seriesHistory={seriesHistory}
         readStatus={state.readStatus}
-        historyStorageBytes={state.historyStorageBytes}
+        queueStorageBytes={state.queueStorageBytes}
         onClearChapterHistoryRequest={() =>
           setHistoryDialog((prev) => ({
             kind: "chapters",

@@ -68,7 +68,7 @@ describe("BackgroundDownloadStateQueryService", () => {
         tasks: [],
         queueStorageBytes: 0,
       }),
-      getSidepanelDownloadState: vi.fn().mockResolvedValue({
+      getDownloadedChapters: vi.fn().mockResolvedValue({
         downloadedChapters: [],
       }),
     }
@@ -83,7 +83,7 @@ describe("BackgroundDownloadStateQueryService", () => {
       data: { tasks: [], queueStorageBytes: 0 },
     })
     await expect(
-      handlers.GET_SIDEPANEL_DOWNLOAD_STATE({} as never, {} as never)
+      handlers.GET_DOWNLOADED_CHAPTERS({} as never, {} as never)
     ).resolves.toEqual({
       success: true,
       data: { downloadedChapters: [] },
@@ -97,7 +97,7 @@ describe("BackgroundDownloadStateQueryService", () => {
           tasks: [],
           queueStorageBytes: 0,
         }),
-        getSidepanelDownloadState: vi.fn().mockResolvedValue({
+        getDownloadedChapters: vi.fn().mockResolvedValue({
           downloadedChapters: [],
         }),
       },
@@ -140,7 +140,7 @@ describe("BackgroundDownloadStateQueryService", () => {
     })
   })
 
-  it("returns downloaded chapter results for Side Panel", async () => {
+  it("returns downloaded chapter results for Side Panel and Options", async () => {
     const chapter = {
       siteIntegrationId: "mangadex",
       chapterId: "chapter-1",
@@ -158,7 +158,7 @@ describe("BackgroundDownloadStateQueryService", () => {
       { getDownloadedChapters } as never
     )
 
-    await expect(service.getSidepanelDownloadState()).resolves.toEqual({
+    await expect(service.getDownloadedChapters()).resolves.toEqual({
       downloadedChapters: [chapter],
     })
     expect(getDownloadedChapters).toHaveBeenCalledOnce()

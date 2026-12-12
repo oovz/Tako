@@ -100,7 +100,7 @@ beforeEach(() => {
   send
     .mockReset()
     .mockImplementation(async (message) =>
-      message.type === "GET_SIDEPANEL_DOWNLOAD_STATE"
+      message.type === "GET_DOWNLOADED_CHAPTERS"
         ? { success: true, data: { downloadedChapters: [] } }
         : { success: true }
     )
@@ -316,7 +316,7 @@ it.each([
   "does not inherit a saved result from $identity sharing the chapter ID",
   async ({ record }) => {
     send.mockImplementation(async (message) =>
-      message.type === "GET_SIDEPANEL_DOWNLOAD_STATE"
+      message.type === "GET_DOWNLOADED_CHAPTERS"
         ? { success: true, data: { downloadedChapters: [record] } }
         : { success: true }
     )

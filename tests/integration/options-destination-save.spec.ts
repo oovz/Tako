@@ -82,8 +82,7 @@ function createHarness() {
         }),
         settingsRepository: { acceptExternalDocument: vi.fn() },
         historyRepository: {
-          getStorageStats: vi.fn(),
-          getAllSeriesHistory: vi.fn(),
+          getDownloadedChapters: vi.fn(),
         },
         applySettingsSideEffects: effects,
         cleanupRateLimiters: vi.fn(),

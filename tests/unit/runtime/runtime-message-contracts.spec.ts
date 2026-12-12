@@ -34,7 +34,7 @@ const EXPECTED_RUNTIME_MESSAGES = {
     "background|query|offscreen|integrations-ready",
   GET_OPTIONS_DOWNLOAD_STATE: "background|query|options|runtime-ready",
   GET_OPTIONS_CONFIGURATION: "background|query|options|runtime-ready",
-  GET_SIDEPANEL_DOWNLOAD_STATE: "background|query|sidepanel|runtime-ready",
+  GET_DOWNLOADED_CHAPTERS: "background|query|sidepanel,options|runtime-ready",
   START_DOWNLOAD: "background|command|sidepanel|runtime-ready",
   RETRY_FAILED_CHAPTERS: "background|command|sidepanel,options|runtime-ready",
   RESTART_TASK: "background|command|sidepanel,options|runtime-ready",
@@ -212,10 +212,10 @@ describe("runtime message registry", () => {
       allowedSenders: ["options"],
       readiness: "runtime-ready",
     })
-    expect(runtimeMessageRegistry.GET_SIDEPANEL_DOWNLOAD_STATE).toMatchObject({
+    expect(runtimeMessageRegistry.GET_DOWNLOADED_CHAPTERS).toMatchObject({
       target: "background",
       kind: "query",
-      allowedSenders: ["sidepanel"],
+      allowedSenders: ["sidepanel", "options"],
       readiness: "runtime-ready",
     })
     expect(

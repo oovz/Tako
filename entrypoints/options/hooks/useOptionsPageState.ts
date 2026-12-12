@@ -106,7 +106,6 @@ export function useOptionsPageState() {
     grantDownloadFolderAccess: folder.grantDownloadFolderAccess,
     clearChapterHistory: history.clearChapterHistory,
     clearSeriesHistory: history.clearSeriesHistory,
-    handleRefreshHistory: history.handleRefreshHistory,
     retryLoad,
   }
 }
