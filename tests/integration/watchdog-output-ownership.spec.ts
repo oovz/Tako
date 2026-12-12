@@ -3,6 +3,9 @@ import {
   ensureLivenessAlarm,
   LIVENESS_ALARM_NAME,
   refreshLivenessAlarmForDurableWork,
+  runOffscreenDocumentAdmissionExclusive,
+  scheduleOffscreenCloseIfIdle,
+  terminateOffscreenDocumentForUnboundLease,
 } from "@/entrypoints/background/offscreen-lifecycle"
 import {
   backgroundOutputRuntime,
@@ -11,6 +14,12 @@ import {
 } from "./background-output-runtime"
 
 let runtime: BackgroundOutputRuntime | undefined
+
+function reservePreview() {
+  return runOffscreenDocumentAdmissionExclusive(async (context) =>
+    context.reserveTransientWork()
+  )
+}
 
 afterEach(async () => {
   try {
@@ -41,6 +50,82 @@ describe("watchdog output ownership", () => {
     expect(runtime.alarms.has(LIVENESS_ALARM_NAME)).toBe(false)
     expect(await runtime.queue.getActiveDispatchLease()).toBeNull()
     expect(await runtime.native.hasLiveDependencies()).toBe(false)
+  })
+
+  it.each(["before", "after"])(
+    "closes the document when the final preview finishes %s queue drain",
+    async (timing) => {
+      runtime = await backgroundOutputRuntime()
+      const preview = await reservePreview()
+      if (timing === "before") preview.release()
+      await runtime.scheduler.activate()
+      if (timing === "after") {
+        expect(runtime.documentPresent()).toBe(true)
+        preview.release()
+        await runtime.alarm()
+      }
+      expect(runtime.closeCount()).toBe(1)
+      expect(runtime.alarms.has(LIVENESS_ALARM_NAME)).toBe(false)
+    }
+  )
+
+  it("retains a cleanup wake for a preview admitted between idle closure and alarm refresh", async () => {
+    runtime = await backgroundOutputRuntime()
+    await scheduleOffscreenCloseIfIdle(runtime.queue, runtime.native)
+    const preview = await reservePreview()
+    preview.release()
+    await refreshLivenessAlarmForDurableWork(runtime.queue, runtime.native)
+    await runtime.alarm()
+    expect(runtime.documentPresent()).toBe(false)
+    expect(runtime.alarms.has(LIVENESS_ALARM_NAME)).toBe(false)
+  })
+
+  it("keeps the Firefox frame across overlapping previews and stops its keepalive after the last one", async () => {
+    runtime = await backgroundOutputRuntime()
+    vi.stubEnv("FIREFOX", "true")
+    const remove = vi.fn()
+    vi.stubGlobal("document", {
+      createElement: () => Object.assign(new EventTarget(), { remove }),
+      documentElement: {
+        append: (frame: EventTarget) => frame.dispatchEvent(new Event("load")),
+      },
+    })
+    Object.assign(chrome.runtime, { getDocumentId: () => "frame-id" })
+    const readAlarm = vi.spyOn(chrome.alarms, "get")
+    try {
+      const first = await reservePreview()
+      await runtime.alarm()
+      expect(runtime.alarms.has(LIVENESS_ALARM_NAME)).toBe(true)
+      const second = await reservePreview()
+      first.release()
+      await runtime.alarm()
+      expect(remove).not.toHaveBeenCalled()
+
+      second.release()
+      await runtime.alarm()
+      expect(remove).toHaveBeenCalledOnce()
+      expect(runtime.alarms.has(LIVENESS_ALARM_NAME)).toBe(false)
+      readAlarm.mockClear()
+      await vi.advanceTimersByTimeAsync(15_000)
+      expect(readAlarm).not.toHaveBeenCalled()
+    } finally {
+      await terminateOffscreenDocumentForUnboundLease()
+      vi.unstubAllEnvs()
+    }
+  })
+
+  it("waits for offscreen preview cleanup that outlasts the cancellation response", async () => {
+    runtime = await backgroundOutputRuntime()
+    const preview = await reservePreview()
+    preview.release()
+    vi.spyOn(runtime.worker, "getActiveTransientWorkCount").mockReturnValueOnce(
+      1
+    )
+    await runtime.alarm()
+    expect(runtime.documentPresent()).toBe(true)
+    await runtime.alarm()
+    expect(runtime.documentPresent()).toBe(false)
+    expect(runtime.alarms.has(LIVENESS_ALARM_NAME)).toBe(false)
   })
 
   it("retains a wakeup for an admitted task between admission and its first chapter dispatch", async () => {

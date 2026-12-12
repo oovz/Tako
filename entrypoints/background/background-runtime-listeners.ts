@@ -229,8 +229,7 @@ class BackgroundRuntimeListeners {
               this.deps.settingsRepository
             )
           } finally {
-            // One-shot alarms are re-armed only while durable work still
-            // needs crash/liveness reconciliation.
+            // Retain a wakeup for durable recovery or deferred document cleanup.
             await refreshLivenessAlarmForDurableWork(
               this.deps.queueRepository,
               this.deps.nativeOutputCoordinator

@@ -219,6 +219,14 @@ describe("initializeFromStorage", () => {
     expect(result).toEqual({ queue: [nativeTask], queueActivation: undefined })
   })
 
+  it("retains a cleanup wake for a processing document left open across worker restart", async () => {
+    const harness = createHarness()
+    harness.dependencies.hasOffscreenDocument.mockResolvedValue(true)
+    const result = await initializeFromStorage(harness.dependencies)
+    expect(result.queueActivation).toBeUndefined()
+    expect(harness.setLivenessAlarmArmed).toHaveBeenCalledWith(true)
+  })
+
   it("activates the next queued task only after recovery leaves no live owner", async () => {
     const queuedTask = task("queued")
     const harness = createHarness([queuedTask])

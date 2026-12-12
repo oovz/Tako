@@ -59,10 +59,14 @@ type RuntimeGetContexts = (params: {
 }) => Promise<unknown[]>
 
 const activeTransientWorkReservations = new Set<object>()
+// Keep a cleanup wake until an idle check sees both the background reservations
+// and the offscreen producers settle. Cancellation can finish before decoding.
+let transientCleanupPending = false
 
 function reserveTransientWork(): OffscreenDocumentLifecycleReservation {
   const reservation = {}
   activeTransientWorkReservations.add(reservation)
+  transientCleanupPending = true
   return {
     release: () => activeTransientWorkReservations.delete(reservation),
   }
@@ -70,6 +74,7 @@ function reserveTransientWork(): OffscreenDocumentLifecycleReservation {
 
 function releaseAllTransientWorkReservations(): void {
   activeTransientWorkReservations.clear()
+  transientCleanupPending = false
 }
 
 export async function getOffscreenContexts(): Promise<unknown[]> {
@@ -194,7 +199,11 @@ export async function setLivenessAlarmArmed(shouldArm: boolean): Promise<void> {
     await ensureLivenessAlarm()
     return
   }
-  await chrome.alarms.clear(LIVENESS_ALARM_NAME)
+  // A new admission may need the alarm between the idle check and refresh.
+  await runOffscreenLifecycleOperation(async () => {
+    if (transientCleanupPending) await ensureLivenessAlarm()
+    else await chrome.alarms.clear(LIVENESS_ALARM_NAME)
+  })
 }
 
 export async function refreshLivenessAlarmForDurableWork(
@@ -738,8 +747,8 @@ export async function ensureOffscreenDocumentReady(): Promise<void> {
 export async function runOffscreenDocumentAdmissionExclusive<T>(
   operation: (context: OffscreenDocumentAdmissionContext) => Promise<T>
 ): Promise<T> {
-  await ensureLivenessAlarm()
   return await runOffscreenLifecycleOperation(async () => {
+    await ensureLivenessAlarm()
     await ensureOffscreenDocumentAdmission()
     return await operation({ reserveTransientWork })
   })
@@ -810,8 +819,8 @@ async function closeIdleOffscreenDocument(
   queueRepository: QueueRepository,
   nativeOutputCoordinator: NativeOutputCoordinator
 ): Promise<void> {
-  const candidate = await queryOffscreenStatus()
-  if (!isIdleOffscreenStatus(candidate)) return
+  const candidate = await checkOffscreenIdle()
+  if (!candidate) return
   const contexts = await getOffscreenContexts()
   if (contexts.length === 0) return
   const browserId = contexts
@@ -823,29 +832,28 @@ async function closeIdleOffscreenDocument(
     queueRepository.getActiveDispatchLease(),
     nativeOutputCoordinator.hasLiveDependencies(),
   ])
-  const current = await queryOffscreenStatus()
+  const current = await checkOffscreenIdle()
   if (
     !browserIsCurrent ||
     lease !== null ||
     hasDependencies ||
-    !isIdleOffscreenStatus(current) ||
-    current.documentInstanceId !== candidate.documentInstanceId
+    current?.documentInstanceId !== candidate.documentInstanceId
   )
     return
   await closeProcessingDocument()
   logger.info("💤 [Offscreen] Processing document closed after inactivity")
 }
 
-function isIdleOffscreenStatus(
-  status: Awaited<ReturnType<typeof queryOffscreenStatus>>
-): status is NonNullable<Awaited<ReturnType<typeof queryOffscreenStatus>>> {
-  return (
-    status !== null &&
-    status.initializationState === "ready" &&
+async function checkOffscreenIdle() {
+  const status = await queryOffscreenStatus()
+  transientCleanupPending =
+    activeTransientWorkReservations.size > 0 ||
+    (status?.activeTransientWorkCount ?? 0) > 0
+  return status?.initializationState === "ready" &&
     status.activeJobCount === 0 &&
-    status.activeTransientWorkCount === 0 &&
-    activeTransientWorkReservations.size === 0
-  )
+    !transientCleanupPending
+    ? status
+    : null
 }
 
 function browserDocumentId(context: unknown): string | undefined {

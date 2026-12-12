@@ -236,10 +236,7 @@ class StartupRecovery {
       [SESSION_STORAGE_KEYS.activeTaskProgress]: null,
     })
   }
-  private async armRecoveryAlarm(
-    normalizedQueue: DownloadTaskState[],
-    offscreenActiveTaskIds: string[]
-  ) {
+  private async armRecoveryAlarm(normalizedQueue: DownloadTaskState[]) {
     const nativeTaskIds = new Set(
       await this.dependencies.nativeOutputCoordinator.getLiveTaskIds()
     )
@@ -250,12 +247,13 @@ class StartupRecovery {
     )
     const hasNativeOutputDependencies =
       await this.dependencies.nativeOutputCoordinator.hasLiveDependencies()
-    const hasDurableActiveWork =
-      hasOffscreenExecutingTask ||
-      currentLease !== null ||
-      offscreenActiveTaskIds.length > 0 ||
-      hasNativeOutputDependencies
-    await this.dependencies.setLivenessAlarmArmed(hasDurableActiveWork)
+    // A surviving document may still be finishing a preview without a task lease.
+    await this.dependencies.setLivenessAlarmArmed(
+      this.offscreenAlive ||
+        hasOffscreenExecutingTask ||
+        currentLease !== null ||
+        hasNativeOutputDependencies
+    )
 
     return currentLease
   }
@@ -301,10 +299,7 @@ class StartupRecovery {
     )
     const normalizedQueue = await this.dependencies.queueRepository.getQueue()
     await this.publishRecovery(normalizedQueue, recovery.interruptedTaskIds)
-    const currentLease = await this.armRecoveryAlarm(
-      normalizedQueue,
-      offscreenActiveTaskIds
-    )
+    const currentLease = await this.armRecoveryAlarm(normalizedQueue)
     const queueActivation = planStartupQueueActivation({
       queue: normalizedQueue,
       resumeTaskId: recovery.resumeTaskId,

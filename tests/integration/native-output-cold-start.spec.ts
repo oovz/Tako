@@ -1406,7 +1406,10 @@ describe("native output cold-start recovery", () => {
       expect(download).not.toHaveBeenCalled()
       expect(search).not.toHaveBeenCalled()
       expect(startup.result.queueActivation).toBeUndefined()
-      expect(startup.setLivenessAlarmArmed).toHaveBeenLastCalledWith(false)
+      // A canceled producer leaves a document for the next idle check.
+      expect(startup.setLivenessAlarmArmed).toHaveBeenLastCalledWith(
+        observation !== "absent"
+      )
     }
   )
 
