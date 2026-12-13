@@ -57,16 +57,10 @@ function originCoversHost(origin, host) {
 }
 
 function originCoversOrigin(requiredOrigin, candidateOrigin) {
-  const requiredHost = originHost(requiredOrigin)
   const candidateHost = originHost(candidateOrigin)
-  if (!requiredHost || !candidateHost) return false
-  if (requiredHost === "*" || requiredHost === candidateHost) return true
-  if (!requiredHost.startsWith("*.")) return false
-  const base = requiredHost.slice(2)
   return (
-    candidateHost === base ||
-    (candidateHost.startsWith("*.") &&
-      candidateHost.slice(2).endsWith(`.${base}`))
+    candidateHost !== undefined &&
+    originCoversHost(requiredOrigin, candidateHost)
   )
 }
 

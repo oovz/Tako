@@ -247,6 +247,30 @@ describe("generator definition policies", () => {
     expect(fs.existsSync(obsolete)).toBe(true)
   })
 
+  it("covers the base domain, fixed subdomains and narrower wildcard origins", () => {
+    definition.requiredOrigins = ["https://*.example.com/*"]
+    definition.endpointPolicies[0].origins = [
+      "https://example.com/*",
+      "https://tooling-site.example.com/*",
+      "https://*.images.example.com/*",
+    ]
+    saveDefinition()
+    const result = generate()
+    expect(result.status, result.stderr).toBe(0)
+  })
+
+  it.each([
+    ["*.example.com", "notexample.com"],
+    ["tooling-site.example.com", "*.tooling-site.example.com"],
+  ])("rejects an endpoint outside %s at %s", (required, endpoint) => {
+    definition.requiredOrigins = [`https://${required}/*`]
+    definition.endpointPolicies[0].origins = [`https://${endpoint}/*`]
+    saveDefinition()
+    const result = generate()
+    expect(result.status).toBe(1)
+    expect(result.stderr).toContain(`https://${endpoint}/*`)
+  })
+
   it("generates registries and permissions for shipped runtime and probe providers", () => {
     definition.shipped = true
     definition.enabledByDefault = true
