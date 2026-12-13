@@ -196,7 +196,7 @@ describe("generator definition policies", () => {
       )
       const checked = spawnSync(
         process.execPath,
-        [path.join(root, "node_modules/typescript/bin/tsc"), "--noEmit"],
+        [path.join(root, "node_modules/typescript7/bin/tsc"), "--noEmit"],
         { cwd: workspace, encoding: "utf8" }
       )
       expect(checked.status, checked.stdout + checked.stderr).toBe(0)
