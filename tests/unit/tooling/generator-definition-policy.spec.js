@@ -99,7 +99,6 @@ describe("generator settings validation", () => {
   it.each([
     ["scalar default type", [setting("number", "2")]],
     ["scalar options", [setting("string", "text", { options: choiceOptions })]],
-    ["missing choices", [setting("select", "a")]],
     [
       "duplicate option values",
       [
@@ -120,10 +119,6 @@ describe("generator settings validation", () => {
       [setting("multiselect", ["c"], { options: choiceOptions })],
     ],
     [
-      "non-array multiselect default",
-      [setting("multiselect", "a", { options: choiceOptions })],
-    ],
-    [
       "duplicate settings",
       [setting("boolean", true), setting("boolean", false)],
     ],
@@ -131,6 +126,21 @@ describe("generator settings validation", () => {
     definition.customSettings = settings
     saveDefinition()
     expect(generate().status).toBe(1)
+  })
+
+  it.each([
+    [setting("select", "a"), /setting select .*options/],
+    [
+      setting("multiselect", "a", { options: choiceOptions }),
+      /setting multiselect .*default/,
+    ],
+  ])("reports invalid $type settings without crashing", (field, diagnostic) => {
+    definition.customSettings = [field]
+    saveDefinition()
+    const result = generate()
+    expect(result.status).toBe(1)
+    expect(result.stderr).toMatch(diagnostic)
+    expect(result.stderr).not.toContain("TypeError")
   })
 
   it.each([

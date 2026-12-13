@@ -79,20 +79,17 @@ function assertChoiceDefault(id, field, values) {
     return
   }
   assert(
-    Array.isArray(field.defaultValue),
-    `${id} setting ${field.id} has an invalid multiselect default`
-  )
-  assert(
-    field.defaultValue.every((value) => values.has(value)),
+    Array.isArray(field.defaultValue) &&
+      field.defaultValue.every((value) => values.has(value)),
     `${id} setting ${field.id} has an invalid multiselect default`
   )
 }
 
 function assertChoiceSetting(id, field) {
-  assert(
-    Array.isArray(field.options) && field.options.length > 0,
-    `${id} setting ${field.id} requires options`
-  )
+  if (!field.options?.length) {
+    fail(`${id} setting ${field.id} requires options`)
+    return
+  }
   const values = new Set()
   for (const option of field.options) {
     assert(
