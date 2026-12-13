@@ -63,7 +63,7 @@ jobs:
         run: pnpm test:live:ci
       - name: Full live browser and download suite
         if: inputs.suite == 'full'
-        run: pnpm test:live:full
+        run: pnpm test:live
       - name: Upload live E2E artifacts
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

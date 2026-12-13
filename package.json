@@ -20,7 +20,6 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,yml,yaml}\"",
     "postinstall": "wxt prepare",
-    "vitest": "vitest run",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:unit": "vitest run --project unit",
@@ -32,8 +31,7 @@
     "test:e2e:headed": "playwright test --config=playwright.config.ts --headed",
     "test:browsers": "pnpm build && playwright test --config=playwright.browsers.config.ts",
     "test:firefox": "pnpm zip:firefox && playwright test --config=playwright.firefox.config.ts",
-    "test:live": "pnpm test:live:full",
-    "test:live:full": "playwright test --config=playwright.live.config.ts",
+    "test:live": "playwright test --config=playwright.live.config.ts",
     "test:live:headed": "playwright test --config=playwright.live.config.ts --headed",
     "test:live:ci": "playwright test --config=playwright.live.ci.config.ts"
   },
