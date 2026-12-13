@@ -29,6 +29,7 @@ export default defineConfig({
     ],
     coverage: {
       provider: "v8",
+      autoAttachSubprocess: true,
       reporter: ["text", "json", "html", "lcov"],
       include: [
         "src/**/*.{ts,tsx}",

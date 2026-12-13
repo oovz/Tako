@@ -78,7 +78,7 @@ To add a site, run `pnpm new:site-integration <id>` and follow the [Site Integra
 | Firefox E2E   | `pnpm test:firefox`     | The packaged extension in desktop Firefox using local site fixtures                             |
 | Live E2E      | `pnpm test:live`        | The built extension against real sites; run for an intentional provider check                   |
 
-Run `pnpm test:coverage` to measure unit and integration coverage with Vitest V8. The command checks the coverage thresholds, prints a summary, and writes `coverage/index.html`, `coverage/lcov.info`, and `coverage/coverage-final.json`.
+Run `pnpm test` for both unit and integration tests. Use `pnpm test:coverage` to measure coverage, including the command-line scripts those tests run in child processes. The command checks the coverage thresholds, prints a summary, and writes `coverage/index.html`, `coverage/lcov.info`, and `coverage/coverage-final.json`.
 
 Keep tests for distinct behavior and failures. Captured HTML, protocol samples and image inputs belong in `tests/fixtures/site-integrations/<id>/`, with their sources documented beside them.
 
