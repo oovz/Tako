@@ -81,6 +81,22 @@ function sourceKind(filePath) {
     : ts.ScriptKind.TS
 }
 
+function runtimeContext(relativePath) {
+  if (relativePath.startsWith("src/runtime/background-")) return "background"
+  const stem = relativePath.replace(/\.tsx?$/, "")
+  for (const context of ["background", "offscreen"]) {
+    if (
+      stem.startsWith(`entrypoints/${context}/`) ||
+      stem.startsWith(`src/runtime/site-integration-${context}-`) ||
+      stem === `src/runtime/generated/site-integration-${context}-registry` ||
+      (stem.startsWith("src/site-integrations/") &&
+        stem.endsWith(`/${context}-runtime`))
+    ) {
+      return context
+    }
+  }
+}
+
 function addSourceFile(filePath) {
   const absolutePath = path.resolve(filePath)
   const relativePath = normalizeRelative(absolutePath)
@@ -125,9 +141,7 @@ function importCandidates(candidate) {
   return candidates
 }
 
-function resolveImport(fromFile, specifier) {
-  const candidate = importBasePath(fromFile, specifier)
-  if (candidate === undefined) return undefined
+function resolveImport(candidate) {
   for (const possiblePath of importCandidates(candidate)) {
     const metadata = sourceMetadata(possiblePath)
     if (metadata) return metadata
@@ -192,10 +206,7 @@ function isImportSyntax(node) {
   return false
 }
 
-function addGraphEdge(metadata, node, specifier) {
-  const target = resolveImport(metadata.absolutePath, specifier)
-  if (!target) return
-
+function addGraphEdge(metadata, node, target) {
   const fromKey = normalizeAbsolute(metadata.absolutePath)
   graph.get(fromKey).push({
     target: normalizeAbsolute(target.absolutePath),
@@ -264,28 +275,58 @@ function inspectModuleReference(metadata, node) {
   const specifier = ts.isExternalModuleReference(reference)
     ? reference.expression.text
     : reference.text
-  addGraphEdge(metadata, reference, specifier)
-  if (metadata.relativePath.startsWith("src/domain/")) {
-    inspectDomainImport(metadata, reference, specifier)
+  if (
+    metadata.relativePath.startsWith("src/domain/") &&
+    /(?:^|\/)logger(?:\.[cm]?js|\.ts)?$/.test(specifier)
+  ) {
+    report(
+      metadata,
+      reference,
+      "Domain code must not import the runtime logger."
+    )
   }
+
+  const candidate = importBasePath(metadata.absolutePath, specifier)
+  if (!candidate) return
+  const target = resolveImport(candidate)
+  if (target) addGraphEdge(metadata, reference, target)
+  // JSON and CSS imports still cross layers even though they have no graph node.
+  inspectImportBoundary(
+    metadata,
+    reference,
+    target?.relativePath ?? normalizeRelative(candidate)
+  )
 }
 
-function inspectDomainImport(metadata, node, specifier) {
-  const imported = resolveImport(metadata.absolutePath, specifier)
+function inspectImportBoundary(metadata, node, targetPath) {
+  const context = runtimeContext(metadata.relativePath)
+  const targetContext = runtimeContext(targetPath)
   if (
-    imported &&
+    metadata.relativePath.startsWith("src/domain/") &&
     forbiddenDomainImportPrefixes.some((prefix) =>
-      imported.relativePath.startsWith(prefix)
+      targetPath.startsWith(prefix)
     )
   ) {
     report(
       metadata,
       node,
-      `Domain code must not import resolved ${imported.relativePath}.`
+      `Domain code must not import resolved ${targetPath}.`
     )
-  }
-  if (/(?:^|\/)logger(?:\.[cm]?js|\.ts)?$/.test(specifier)) {
-    report(metadata, node, "Domain code must not import the runtime logger.")
+  } else if (
+    metadata.relativePath.startsWith("src/") &&
+    targetPath.startsWith("entrypoints/")
+  ) {
+    report(
+      metadata,
+      node,
+      `Reusable src modules must not import ${targetPath}.`
+    )
+  } else if (context && targetContext && context !== targetContext) {
+    report(
+      metadata,
+      node,
+      `The ${context} runtime must not import ${targetPath} from the ${targetContext} runtime.`
+    )
   }
 }
 

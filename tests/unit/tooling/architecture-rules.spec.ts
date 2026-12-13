@@ -58,6 +58,69 @@ describe("architecture rule families", () => {
     expect(result.stdout).toContain("2 production files, 2 internal imports")
   })
 
+  it("keeps entrypoints out of reusable modules even when runtime rules apply", () => {
+    const result = check({
+      "src/runtime/background-probe.ts":
+        'import "@/entrypoints/background/helper"',
+      "src/runtime/site-integration-offscreen-initialization.ts":
+        'export * from "../../entrypoints/offscreen/helper.js"',
+      "entrypoints/background/helper.ts": "export {}",
+      "entrypoints/offscreen/helper.ts": "export {}",
+    })
+    expect(result.status).toBe(1)
+    expect(result.stderr).toContain("import entrypoints/background/helper.ts")
+    expect(result.stderr).toContain("import entrypoints/offscreen/helper.ts")
+  })
+
+  it("applies layer boundaries to assets outside the TypeScript graph", () => {
+    const result = check({
+      "src/domain/feature.ts":
+        'import definition from "@/src/site-integrations/demo/definition.json"',
+      "src/site-integrations/demo/definition.json": "{}",
+      "src/shared/feature.ts": 'import "../../entrypoints/options/options.css"',
+      "entrypoints/options/options.css": "",
+    })
+    expect(result.status).toBe(1)
+    expect(result.stderr).toContain(
+      "src/site-integrations/demo/definition.json"
+    )
+    expect(result.stderr).toContain("entrypoints/options/options.css")
+  })
+
+  it("rejects cross-runtime imports by resolved adapter, registry and initializer", () => {
+    const result = check({
+      "entrypoints/background/index.ts":
+        'import "../../src/site-integrations/demo/offscreen-runtime"',
+      "src/site-integrations/demo/offscreen-runtime.ts":
+        'export * from "@/src/runtime/generated/site-integration-background-registry"',
+      "src/runtime/generated/site-integration-background-registry.ts":
+        'const load = () => import("../site-integration-offscreen-initialization")',
+      "src/runtime/site-integration-offscreen-initialization.ts": "export {}",
+    })
+    expect(result.status).toBe(1)
+    expect(result.stderr).toContain(
+      "import src/site-integrations/demo/offscreen-runtime.ts"
+    )
+    expect(result.stderr).toContain(
+      "import src/runtime/generated/site-integration-background-registry.ts"
+    )
+    expect(result.stderr).toContain(
+      "import src/runtime/site-integration-offscreen-initialization.ts"
+    )
+  })
+
+  it("allows runtime-specific adapters and shared offscreen contracts", () => {
+    const result = check({
+      "entrypoints/background/index.ts": `import "@/src/runtime/offscreen-job-contracts"
+        import "@/src/runtime/background-site-integration-initialization"`,
+      "src/runtime/offscreen-job-contracts.ts": "export {}",
+      "src/runtime/background-site-integration-initialization.ts":
+        'import "../site-integrations/demo/background-runtime"',
+      "src/site-integrations/demo/background-runtime.ts": "export {}",
+    })
+    expect(result.status, result.stderr).toBe(0)
+  })
+
   it("checks domain ambient values, environment, clocks and randomness independently", () => {
     const result = check({
       "src/domain/feature.ts": `import logger from "external/logger.js"
