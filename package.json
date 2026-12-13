@@ -15,7 +15,7 @@
     "build": "pnpm generate:site-integrations && wxt build",
     "zip": "pnpm generate:site-integrations && wxt zip",
     "zip:firefox": "pnpm zip --browser firefox --mv3",
-    "type-check": "pnpm generate:site-integrations && tsc --noEmit",
+    "type-check": "pnpm check:site-integrations && tsc --noEmit",
     "lint": "pnpm check:site-integrations && pnpm check:architecture && eslint . --ext .ts,.tsx --config eslint.config.mjs --max-warnings=0",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,yml,yaml}\"",

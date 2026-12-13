@@ -57,7 +57,9 @@ pnpm build
 
 `pnpm type-check` runs the native TypeScript 7 compiler. Use `pnpm exec tsc --version` to check the compiler version. The `typescript7` dependency provides `tsc`. The `typescript` dependency supplies the TypeScript 6 API for ESLint and the architecture checker.
 
-Lint includes generated site-integration and module-boundary checks. Run the relevant browser tests for changes to downloads, settings, site integrations, or other visible behavior. For a prose or translation change, check formatting and follow any links or steps you changed.
+`pnpm lint` checks module boundaries and runs ESLint. Both `pnpm lint` and `pnpm type-check` report stale site-integration files without rewriting them. After editing a site definition, run `pnpm generate:site-integrations` and review the generated changes. If validation fails, fix the reported errors and run the generator again.
+
+Run the relevant browser tests for changes to downloads, settings, site integrations, or other visible behavior. For a prose or translation change, check formatting and follow any links or steps you changed.
 
 ## Code style
 

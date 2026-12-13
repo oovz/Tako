@@ -504,6 +504,8 @@ function generatePermissions(definitions) {
 }
 
 const definitions = readDefinitions()
+if (process.exitCode) process.exit(process.exitCode)
+
 writeOrCheck(
   path.join(generatedDir, "site-integration-catalog.ts"),
   generateCatalog(definitions)
@@ -535,5 +537,3 @@ if (fs.existsSync(obsoleteContentRegistry)) {
     )
   else fs.rmSync(obsoleteContentRegistry)
 }
-
-if (process.exitCode) process.exit(process.exitCode)

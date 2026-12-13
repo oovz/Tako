@@ -212,7 +212,20 @@ describe("generator definition policies", () => {
     )
   })
 
-  it("rejects schema-invalid definitions through the CLI", () => {
+  it("preserves generated files on schema failure, including pending cleanup", () => {
+    definition.shipped = true
+    saveDefinition()
+    const initial = generate()
+    expect(initial.status, initial.stderr).toBe(0)
+    const generated = path.join(workspace, "src/runtime/generated")
+    const catalog = path.join(generated, "site-integration-catalog.ts")
+    const original = fs.readFileSync(catalog, "utf8")
+    const obsolete = path.join(
+      generated,
+      "site-integration-content-registry.ts"
+    )
+    fs.writeFileSync(obsolete, "export {}")
+
     delete definition.englishName
     saveDefinition()
     const result = generate()
@@ -220,6 +233,8 @@ describe("generator definition policies", () => {
     expect(result.stderr).toContain(
       "Invalid src/site-integrations/tooling-site/definition.json"
     )
+    expect(fs.readFileSync(catalog, "utf8")).toBe(original)
+    expect(fs.existsSync(obsolete)).toBe(true)
   })
 
   it("generates registries and permissions for shipped runtime and probe providers", () => {
