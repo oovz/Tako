@@ -23,14 +23,13 @@ export default defineConfig(
   {
     ignores: [
       "node_modules",
-      ".output",
+      ".*",
+      "!.github/",
       "build",
       "dist",
       "coverage",
       "playwright-report",
       "test-results",
-      ".wxt",
-      ".env*",
       "*.config.js",
       "*.config.cjs",
       "*.config.mjs",
