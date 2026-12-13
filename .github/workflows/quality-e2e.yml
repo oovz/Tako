@@ -85,7 +85,8 @@ jobs:
           name: e2e-artifacts
           path: |
             test-results
-            .output
+            .output/chrome-mv3
+            .output/chrome-mv3-e2e-test
           if-no-files-found: ignore
   branded-browsers:
     # The Ubuntu 24.04 runner includes stable Google Chrome and Microsoft Edge.

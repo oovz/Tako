@@ -71,6 +71,6 @@ jobs:
           name: live-e2e-artifacts
           path: |
             test-results
-            .output
+            .output/chrome-mv3-live-test
           if-no-files-found: ignore
           retention-days: 7
