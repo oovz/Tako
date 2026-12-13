@@ -89,7 +89,7 @@ describe("scaffold argument interface", () => {
       "--english-name",
       "English name",
       "--contributors",
-      "Tester",
+      "One=Two",
       "--out-dir",
       "source",
       "--fixtures-dir",
@@ -99,7 +99,7 @@ describe("scaffold argument interface", () => {
       "--id=flag-site",
       "--name=Native name",
       "--english-name=English name",
-      "--contributor=Tester",
+      "--contributor=One=Two",
       "--out-dir=source",
       "--fixtures-dir=fixtures",
     ],
@@ -113,7 +113,7 @@ describe("scaffold argument interface", () => {
       id: "flag-site",
       name: "Native name",
       englishName: "English name",
-      contributors: ["Tester"],
+      contributors: ["One=Two"],
     })
     expect(
       JSON.parse(

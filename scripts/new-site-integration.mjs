@@ -44,13 +44,7 @@ function readOptionValue(args, index, option) {
   const arg = args[index]
   const equals = arg.indexOf("=")
   if (equals !== -1) {
-    return {
-      value:
-        option.key === "contributor"
-          ? arg.split("=")[1]
-          : arg.slice(equals + 1),
-      consumed: 0,
-    }
+    return { value: arg.slice(equals + 1), consumed: 0 }
   }
   if (index + 1 >= args.length || args[index + 1].startsWith("-")) {
     argumentError(`Missing value for ${option.name ?? arg} option.`)
